@@ -26,13 +26,16 @@ public class ShowtimeService {
     private final ShowtimeRepository showtimeRepository;
     private final MovieRepository movieRepository;
     private final CinemaRoomRepository cinemaRoomRepository;
+    private final SeatService seatService;
 
     public ShowtimeService(ShowtimeRepository showtimeRepository,
                             MovieRepository movieRepository,
-                            CinemaRoomRepository cinemaRoomRepository) {
+                            CinemaRoomRepository cinemaRoomRepository,
+                            SeatService seatService) {
         this.showtimeRepository = showtimeRepository;
         this.movieRepository = movieRepository;
         this.cinemaRoomRepository = cinemaRoomRepository;
+        this.seatService = seatService;
     }
 
     public List<Map<String, Object>> findByMovieId(Integer movieId) {
@@ -100,7 +103,13 @@ public class ShowtimeService {
         room.setTenPhong(tenPhong.trim());
         room.setTongChoNgoi(tongChoNgoi);
         room.setTrangThai((trangThai == null || trangThai.isBlank()) ? "Hoạt động" : trangThai.trim());
-        return cinemaRoomRepository.save(room);
+        CinemaRoom saved = cinemaRoomRepository.save(room);
+
+        // Tự sinh sơ đồ ghế khớp đúng tongChoNgoi ngay khi tạo phòng —
+        // không cần chạy tay script SQL nữa.
+        seatService.regenerateSeatsForRoom(saved.getRoomID(), tongChoNgoi);
+
+        return saved;
     }
 
     public CinemaRoom updateRoom(Integer roomId, String tenPhong, Integer tongChoNgoi, String trangThai) {
@@ -119,6 +128,20 @@ public class ShowtimeService {
                         && tenPhong.trim().equalsIgnoreCase(r.getTenPhong()));
         if (trung) {
             throw new IllegalStateException("Tên phòng chiếu này đã tồn tại!");
+        }
+
+        // Nếu tổng chỗ ngồi thay đổi (hoặc phòng đang thiếu/lệch ghế so với
+        // tongChoNgoi hiện tại) thì sinh lại sơ đồ ghế cho khớp. Chặn lại
+        // nếu phòng đã có vé được đặt, để không xoá mất ghế đang gắn với
+        // booking thật.
+        boolean capacityChanged = !tongChoNgoi.equals(room.getTongChoNgoi())
+                || seatService.countSeats(roomId) != room.getTongChoNgoi();
+        if (capacityChanged) {
+            if (seatService.hasBookedSeats(roomId)) {
+                throw new IllegalStateException(
+                        "Không thể đổi tổng chỗ ngồi: phòng '" + room.getTenPhong() + "' đang có vé đã đặt!");
+            }
+            seatService.regenerateSeatsForRoom(roomId, tongChoNgoi);
         }
 
         room.setTenPhong(tenPhong.trim());

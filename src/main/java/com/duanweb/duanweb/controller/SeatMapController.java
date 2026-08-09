@@ -87,18 +87,21 @@ public class SeatMapController {
             rowJson.put("seats", seatsJson);
             rowsOut.add(rowJson);
 
-            if (count != null && count >= 1) {
+            // QUAN TRỌNG: chỉ dừng GOM GỢI Ý (optionsOut) khi đã đủ 6, KHÔNG
+            // được break cả vòng lặp hàng ngoài — bug cũ ở đây từng làm mất
+            // hẳn các hàng phía sau (VD hàng B->J) khỏi rowsOut chỉ vì hàng
+            // đầu tiên đã sinh đủ 6 gợi ý.
+            if (count != null && count >= 1 && optionsOut.size() < 6) {
                 for (List<Integer> placement : clusterService.validPlacements(soGheList, sold, count)) {
+                    if (optionsOut.size() >= 6) break;
                     Map<String, Object> opt = new LinkedHashMap<>();
                     List<String> seatCodes = placement.stream().map(n -> hang + n).toList();
                     opt.put("row", hang);
                     opt.put("seats", seatCodes);
                     opt.put("label", "Hàng " + hang + " · Ghế " + String.join(", ", placement.stream().map(String::valueOf).toList()));
                     optionsOut.add(opt);
-                    if (optionsOut.size() >= 6) break;
                 }
             }
-            if (optionsOut.size() >= 6) break;
         }
 
         Map<String, Object> result = new LinkedHashMap<>();
