@@ -61,9 +61,14 @@
     `;
   }
 
+  function selectedPayMethod() {
+    const checked = document.querySelector('input[name="payMethod"]:checked');
+    return checked ? checked.value : '';
+  }
+
   function updatePayBtn() {
     const form = document.getElementById('payForm');
-    payBtn().disabled = !(form.checkValidity() && termsCheck().checked);
+    payBtn().disabled = !(form.checkValidity() && termsCheck().checked && selectedPayMethod());
   }
 
   document.getElementById('termsLink').addEventListener('click', (e) => {
@@ -74,6 +79,13 @@
 
   document.querySelectorAll('#payForm input').forEach((inp) => inp.addEventListener('input', updatePayBtn));
   termsCheck().addEventListener('change', updatePayBtn);
+  document.querySelectorAll('input[name="payMethod"]').forEach((inp) => {
+    inp.addEventListener('change', () => {
+      document.querySelectorAll('.pay-method-opt').forEach((opt) => opt.classList.remove('active'));
+      inp.closest('.pay-method-opt').classList.add('active');
+      updatePayBtn();
+    });
+  });
 
   document.getElementById('payForm').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -103,6 +115,21 @@
         payBtn().disabled = false;
         payBtn().textContent = 'Xác Nhận & Đặt Vé';
         return;
+      }
+
+      try {
+        const payRes = await fetch('/api/payments', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ bookingId: data.bookingId, phuongThuc: selectedPayMethod() }),
+        });
+        const payData = await payRes.json();
+        if (!payRes.ok || !payData.ok) {
+          alert('Đặt vé thành công nhưng ghi nhận thanh toán thất bại: ' + (payData.error || 'Không rõ lỗi') + '. Vui lòng liên hệ quầy vé.');
+        }
+      } catch (payErr) {
+        console.error(payErr);
+        alert('Đặt vé thành công nhưng ghi nhận thanh toán thất bại. Vui lòng liên hệ quầy vé.');
       }
 
       sessionStorage.setItem('email', email);

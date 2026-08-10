@@ -31,6 +31,28 @@
 
     <div id="bookingInfoPanel" class="booking-info-panel"></div>
 
+    <div class="pay-method-field">
+      <label>Phương thức thanh toán</label>
+      <div class="pay-method-grid" id="payMethodGrid">
+        <label class="pay-method-opt">
+          <input type="radio" name="payMethod" value="TienMat" />
+          <span>Tiền mặt tại quầy</span>
+        </label>
+        <label class="pay-method-opt">
+          <input type="radio" name="payMethod" value="ChuyenKhoan" />
+          <span>Chuyển khoản ngân hàng</span>
+        </label>
+        <label class="pay-method-opt">
+          <input type="radio" name="payMethod" value="Momo" />
+          <span>Ví MoMo</span>
+        </label>
+        <label class="pay-method-opt">
+          <input type="radio" name="payMethod" value="VNPay" />
+          <span>VNPay</span>
+        </label>
+      </div>
+    </div>
+
     <form id="payForm">
       <div class="pay-field">
         <label>Họ và tên</label>

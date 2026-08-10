@@ -552,6 +552,21 @@ body { background: #07070e; padding-bottom: 140px; }
 }
 .pay-field input:focus { border-color: rgba(212,164,76,0.5); }
 
+.pay-method-field { margin-bottom: 16px; }
+.pay-method-field > label { display: block; font-size: 0.8rem; color: #a8a8ba; margin-bottom: 8px; }
+.pay-method-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.pay-method-opt {
+  display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.1); background: #10101c; color: #ede9e4;
+  font-size: 0.85rem; cursor: pointer; transition: all 0.12s ease;
+}
+.pay-method-opt:hover { border-color: rgba(212,164,76,0.4); }
+.pay-method-opt input { accent-color: #d4a44c; margin: 0; }
+.pay-method-opt.active { border-color: #d4a44c; background: rgba(212,164,76,0.1); color: #d4a44c; }
+@media (max-width: 640px) {
+  .pay-method-grid { grid-template-columns: 1fr; }
+}
+
 .terms-check { display: flex; align-items: flex-start; gap: 8px; font-size: 0.8rem; color: #a8a8ba; margin: 14px 0 6px; cursor: pointer; }
 .terms-check input { margin-top: 3px; accent-color: #d4a44c; }
 .terms-check a { color: #d4a44c; text-decoration: underline; }

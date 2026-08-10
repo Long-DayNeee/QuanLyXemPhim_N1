@@ -79,6 +79,7 @@ public class AuthFilter implements Filter {
                 lowerURI.contains("/api/showtimes") ||
                 lowerURI.contains("/api/rooms") ||      // ✅ THÊM
                 lowerURI.contains("/api/bookings") ||   // ✅ THÊM
+                lowerURI.contains("/api/payments") ||   // ✅ THÊM - Thanh toán mô phỏng, dùng chung với đặt vé
                 lowerURI.contains("/api/admin/users") ||  // ✅ THÊM - Cho phép API user
                 lowerURI.contains("/api/admin/account") || // ✅ THÊM - Cho phép API admin
                 lowerURI.contains("/home/") ||          // ✅ THÊM - Cho phép trang home
