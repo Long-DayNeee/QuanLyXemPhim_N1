@@ -7,9 +7,12 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 @Repository
 public interface BookingRepository extends JpaRepository<Booking, Long> {
+
+    Optional<Booking> findByBookingIDAndUserID(Long bookingID, Integer userID);
 
     @Query(value = "SELECT s.RoomID AS RoomID, m.GiaVe AS GiaVe FROM Showtime s "
             + "JOIN Movie m ON s.MovieID = m.MovieID WHERE s.ShowTimeID = :showtimeId", nativeQuery = true)
@@ -32,6 +35,20 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
     @Query(value = "SELECT s.HangGhe, s.SoGhe, bs.DonGia FROM BookingSeat bs "
             + "JOIN Seat s ON bs.SeatID = s.SeatID WHERE bs.BookingID = :bookingId ORDER BY s.HangGhe, s.SoGhe", nativeQuery = true)
     List<Map<String, Object>> findBookingSeatRows(Long bookingId);
+
+    @Query(value = "SELECT b.BookingID AS \"group\", m.TieuDe AS title, "
+            + "sh.ThoiGianBatDau AS \"startTime\", "
+            + "string_agg(CONCAT(s.HangGhe, s.SoGhe), ',' ORDER BY s.HangGhe, s.SoGhe) AS seats, "
+            + "COUNT(bs.BookingSeatID) AS qty, SUM(bs.DonGia) AS total, b.TrangThai AS status "
+            + "FROM Booking b "
+            + "JOIN Showtime sh ON b.ShowTimeID = sh.ShowTimeID "
+            + "JOIN Movie m ON sh.MovieID = m.MovieID "
+            + "JOIN BookingSeat bs ON bs.BookingID = b.BookingID "
+            + "JOIN Seat s ON bs.SeatID = s.SeatID "
+            + "WHERE b.UserID = :userId "
+            + "GROUP BY b.BookingID, m.TieuDe, sh.ThoiGianBatDau, b.TrangThai "
+            + "ORDER BY sh.ThoiGianBatDau DESC", nativeQuery = true)
+    List<Map<String, Object>> findUserBookingHistoryRows(Integer userId);
 
     // Dùng cho màn hình Admin: lịch sử đặt vé + doanh thu (mỗi dòng = 1 booking,
     // Seats là danh sách ghế nối chuỗi, Total là tổng DonGia thực tế của các ghế trong booking đó)

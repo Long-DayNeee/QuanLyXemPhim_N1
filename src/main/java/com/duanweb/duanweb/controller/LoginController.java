@@ -49,8 +49,6 @@ public class LoginController {
                     + encode("Vui lòng nhập đầy đủ thông tin!");
         }
 
-        HttpSession session = request.getSession(true);
-
         //======================
         // Đăng nhập bảng USER
         //======================
@@ -58,13 +56,20 @@ public class LoginController {
         User user = authService.login(username, password);
 
         if (user != null) {
+            HttpSession session = createAuthenticatedSession(request);
+            String role = user.getRole() == null || user.getRole().isBlank()
+                    ? "USER"
+                    : user.getRole();
 
-            session.setAttribute("role", user.getRole());
+            session.setAttribute("accountType", "USER");
+            session.setAttribute("accountId", user.getId());
+            session.setAttribute("role", role);
             session.setAttribute("username", user.getUsername());
+            session.setAttribute("fullName", user.getFullName());
             session.setAttribute("email", user.getEmail());
             session.setMaxInactiveInterval(60 * 60);
 
-            if ("ADMIN".equalsIgnoreCase(user.getRole())) {
+            if ("ADMIN".equalsIgnoreCase(role)) {
                 return "redirect:/Admin/QuanLyPhim.html";
             }
 
@@ -78,9 +83,13 @@ public class LoginController {
         AdminAccount admin = authService.loginAdmin(username, password);
 
         if (admin != null) {
+            HttpSession session = createAuthenticatedSession(request);
 
+            session.setAttribute("accountType", "ADMIN");
+            session.setAttribute("accountId", admin.getAccountID());
             session.setAttribute("role", "ADMIN");
             session.setAttribute("username", admin.getUsername());
+            session.setAttribute("fullName", admin.getFullName());
             session.setAttribute("email", admin.getEmail());
             session.setAttribute("accountID", admin.getAccountID());
             session.setMaxInactiveInterval(60 * 60);
@@ -90,6 +99,14 @@ public class LoginController {
 
         return "redirect:/Login/login.html?error="
                 + encode("Sai tên đăng nhập hoặc mật khẩu!");
+    }
+
+    private HttpSession createAuthenticatedSession(HttpServletRequest request) {
+        HttpSession existingSession = request.getSession(false);
+        if (existingSession != null) {
+            existingSession.invalidate();
+        }
+        return request.getSession(true);
     }
 
     private String encode(String text) {

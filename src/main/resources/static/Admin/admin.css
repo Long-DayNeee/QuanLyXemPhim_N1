@@ -500,3 +500,21 @@ input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
 }
 .btn-emp-submit:hover { opacity: 0.9; }
 .emp-login-content .modal-actions .btn-secondary { border-radius: 12px; }
+
+/* Banner "Đang chỉnh sửa Phòng X" - chỉ dùng riêng cho form Phòng Chiếu */
+.editing-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: rgba(212, 164, 76, 0.15);
+  border: 1px solid rgba(212, 164, 76, 0.4);
+  color: #d4a44c;
+}
+.editing-banner::before {
+  content: "✏️";
+}

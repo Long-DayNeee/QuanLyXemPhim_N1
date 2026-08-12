@@ -5,10 +5,6 @@
     let filter = 'upcoming';
     let bookings = [];
     let movieLookup = {}; // title -> movie object (PosterUrl, AgeRate, GiaVe, ThoiLuong)
-    let currentPhone = '';
-
-    const savedPhone = sessionStorage.getItem('phone');
-    if (savedPhone) el('phone').value = savedPhone;
 
     function showToast(msg, type) {
         const t = el('toast');
@@ -26,17 +22,20 @@
         }
     }
 
-    async function fetchHistoryByPhone(phone) {
-        currentPhone = phone;
+    async function fetchHistory() {
         el('list').innerHTML = '<div class="empty"><p>Đang tải…</p></div>';
 
         if (Object.keys(movieLookup).length === 0) await loadMovieLookup();
 
         try {
-            const data = await fetch(`/api/history?phone=${encodeURIComponent(phone)}`).then((r) => r.json());
+            const response = await fetch('/api/history');
+            if (response.status === 401) throw new Error('Vui lòng đăng nhập để xem lịch sử.');
+            if (response.status === 403) throw new Error('Tài khoản không có quyền xem lịch sử người dùng.');
+            if (!response.ok) throw new Error('Không thể tải lịch sử vé.');
+            const data = await response.json();
             bookings = Array.isArray(data) ? data : [];
         } catch (e) {
-            showToast('Không kết nối được máy chủ, vui lòng thử lại.', 'err');
+            showToast(e.message || 'Không thể tải lịch sử vé.', 'err');
             bookings = [];
         }
         render();
@@ -147,10 +146,13 @@
     window.cancelGroup = async function (group) {
         if (!confirm('Bạn chắc chắn muốn hủy vé đặt này?')) return;
         try {
-            const res = await fetch(`/api/cancel_booking?group=${group}`).then((r) => r.json());
+            const response = await fetch(`/api/cancel_booking?group=${encodeURIComponent(group)}`, { method: 'POST' });
+            if (response.status === 401) { showToast('Phiên đăng nhập đã hết.', 'err'); return; }
+            if (response.status === 403) { showToast('Bạn không có quyền hủy vé này.', 'err'); return; }
+            const res = await response.json();
             if (res.ok) {
                 showToast('Đã hủy vé thành công.', 'ok');
-                fetchHistoryByPhone(currentPhone);
+                fetchHistory();
             } else {
                 showToast(res.error || 'Không thể hủy vé.', 'err');
             }
@@ -159,14 +161,5 @@
         }
     };
 
-    el('btn-view').addEventListener('click', () => {
-        const phoneInput = el('phone');
-        const phone = phoneInput.value.trim();
-        if (!phone) { showToast('Vui lòng nhập số điện thoại.', 'err'); return; }
-        if (!phoneInput.checkValidity()) { showToast(phoneInput.validationMessage, 'err'); return; }
-        sessionStorage.setItem('phone', phone);
-        fetchHistoryByPhone(phone);
-    });
-
-    if (savedPhone) fetchHistoryByPhone(savedPhone);
+    fetchHistory();
 })();

@@ -14,17 +14,26 @@ public class CheckAuthController {
     public Map<String, Object> checkAuth(HttpSession session) {
         Map<String, Object> response = new HashMap<>();
 
-        String role = (session != null) ? (String) session.getAttribute("role") : null;
-        String username = (session != null) ? (String) session.getAttribute("username") : null;
+        String role = (String) session.getAttribute("role");
+        String username = (String) session.getAttribute("username");
 
         if (role != null) {
             response.put("isLoggedIn", true);
             response.put("role", role);
             response.put("username", username);
+            response.put("accountType", session.getAttribute("accountType"));
+            response.put("accountId", getAccountId(session));
+            response.put("fullName", session.getAttribute("fullName"));
+            response.put("email", session.getAttribute("email"));
         } else {
             response.put("isLoggedIn", false);
         }
 
         return response; // Trả về dạng JSON cho Frontend
+    }
+
+    private Object getAccountId(HttpSession session) {
+        Object accountId = session.getAttribute("accountId");
+        return accountId != null ? accountId : session.getAttribute("accountID");
     }
 }

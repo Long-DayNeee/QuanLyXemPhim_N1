@@ -8,6 +8,7 @@ import com.duanweb.duanweb.Service.BookingService.SeatTakenException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import jakarta.servlet.http.HttpSession;
 
 import java.util.List;
 import java.util.Map;
@@ -33,8 +34,14 @@ public class BookingController {
 
     @GetMapping
     public ResponseEntity<?> get(@RequestParam(value = "bookingId", required = false) Long bookingId,
-                                  @RequestParam(value = "showtimeId", required = false) Integer showtimeId) {
+                                  @RequestParam(value = "showtimeId", required = false) Integer showtimeId,
+                                  HttpSession session) {
         if (bookingId != null) {
+            if (!isAdmin(session) && !bookingService.isOwnedBy(bookingId, sessionAccountId(session))) {
+                HttpStatus status = session.getAttribute("role") == null
+                        ? HttpStatus.UNAUTHORIZED : HttpStatus.FORBIDDEN;
+                return ResponseEntity.status(status).body(Map.of("error", "Không có quyền xem booking này"));
+            }
             Map<String, Object> detail = bookingService.findBookingDetail(bookingId);
             if (detail == null) {
                 return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", "Không tìm thấy booking"));
@@ -52,7 +59,7 @@ public class BookingController {
     }
 
     @PostMapping
-    public ResponseEntity<?> create(@RequestBody BookingRequest body) {
+    public ResponseEntity<?> create(@RequestBody BookingRequest body, HttpSession session) {
         int showtimeId = body.showtimeId() == null ? 0 : body.showtimeId();
         List<String> seats = body.seats();
         String customer = body.customer();
@@ -73,7 +80,8 @@ public class BookingController {
         }
 
         try {
-            BookingResult result = bookingService.createBooking(showtimeId, seats, customer, phone, email);
+            Integer userId = isUser(session) ? sessionAccountId(session) : null;
+            BookingResult result = bookingService.createBooking(showtimeId, seats, customer, phone, email, userId);
             return ResponseEntity.ok(Map.of(
                     "ok", true,
                     "bookingId", result.bookingId(),
@@ -89,7 +97,12 @@ public class BookingController {
 
 
     @GetMapping("/admin/bookings")
-    public ResponseEntity<?> getAdminBookings(@RequestParam(value = "movieId", required = false) Integer movieId) {
+    public ResponseEntity<?> getAdminBookings(@RequestParam(value = "movieId", required = false) Integer movieId,
+                                              HttpSession session) {
+        if (!isAdmin(session)) {
+            return ResponseEntity.status(session == null ? HttpStatus.UNAUTHORIZED : HttpStatus.FORBIDDEN)
+                    .body(Map.of("error", "Không có quyền truy cập dữ liệu Admin"));
+        }
         try {
             // 1. Lấy danh sách booking chi tiết từ Service (truyền null nếu không lọc movieId)
             List<Map<String, Object>> bookingList = bookingService.findAdminBookingHistory(movieId);
@@ -99,5 +112,22 @@ public class BookingController {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(Map.of("error", "Lỗi lấy dữ liệu lịch sử đặt vé"));
         }
+    }
+
+    private Integer sessionAccountId(HttpSession session) {
+        if (session == null) return null;
+        Object accountId = session.getAttribute("accountId");
+        return accountId instanceof Number ? ((Number) accountId).intValue() : null;
+    }
+
+    private boolean isUser(HttpSession session) {
+        return session != null && "USER".equalsIgnoreCase((String) session.getAttribute("accountType"))
+                && sessionAccountId(session) != null;
+    }
+
+    private boolean isAdmin(HttpSession session) {
+        return session != null && "ADMIN".equalsIgnoreCase((String) session.getAttribute("role"))
+                && (session.getAttribute("accountType") == null
+                || "ADMIN".equalsIgnoreCase((String) session.getAttribute("accountType")));
     }
 }

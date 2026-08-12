@@ -3,6 +3,8 @@ package com.duanweb.duanweb.controller;
 import com.duanweb.duanweb.Service.AuthService;
 import com.duanweb.duanweb.model.AdminAccount;
 import com.duanweb.duanweb.model.User;
+import com.duanweb.duanweb.dto.AdminAccountResponse;
+import com.duanweb.duanweb.dto.UserAccountResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -30,15 +32,15 @@ public class AdminAccountApiController {
     // ================= KHÁCH HÀNG =================
 
     @GetMapping("/customers")
-    public List<User> getCustomers() {
-        return authService.getCustomers();
+    public List<UserAccountResponse> getCustomers() {
+        return authService.getCustomers().stream().map(UserAccountResponse::from).toList();
     }
 
     // ================= NHÂN VIÊN =================
 
     @GetMapping("/staff")
-    public List<AdminAccount> getStaff() {
-        return authService.getAllAdmins();
+    public List<AdminAccountResponse> getStaff() {
+        return authService.getAllAdmins().stream().map(AdminAccountResponse::from).toList();
     }
 
     // ================= LẤY USER =================
@@ -56,7 +58,7 @@ public class AdminAccountApiController {
                     ));
         }
 
-        return ResponseEntity.ok(user);
+        return ResponseEntity.ok(UserAccountResponse.from(user));
     }
 
     // ================= LẤY ADMIN =================
@@ -74,7 +76,7 @@ public class AdminAccountApiController {
                     ));
         }
 
-        return ResponseEntity.ok(admin);
+        return ResponseEntity.ok(AdminAccountResponse.from(admin));
     }
 
     // ================= SỬA USER =================

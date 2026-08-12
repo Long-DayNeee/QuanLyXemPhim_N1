@@ -5,28 +5,49 @@ import com.duanweb.duanweb.Repository.AuthRepository;
 import com.duanweb.duanweb.model.AdminAccount;
 import com.duanweb.duanweb.model.User;
 import org.springframework.stereotype.Service;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 @Service
 public class AuthService {
 
     private final AuthRepository authRepository;
     private final AdminAccountRepository adminAccountRepository;
+    private final PasswordEncoder passwordEncoder;
 
     public AuthService(AuthRepository authRepository, AdminAccountRepository adminAccountRepository) {
         this.authRepository = authRepository;
         this.adminAccountRepository = adminAccountRepository;
+        this.passwordEncoder = new BCryptPasswordEncoder();
     }
 
     public User login(String username, String password) {
-        return authRepository.findByUsernameAndPassword(username, password).orElse(null);
+        User user = authRepository.findByUsername(username).orElse(null);
+        if (user == null || !passwordMatches(password, user.getPassword())) {
+            return null;
+        }
+        if (!isBcryptHash(user.getPassword())) {
+            user.setPassword(passwordEncoder.encode(password));
+            user = authRepository.save(user);
+        }
+        return user;
     }
 
     public AdminAccount loginAdmin(String username, String password) {
-        return adminAccountRepository.findByUsernameAndPassword(username, password).orElse(null);
+        AdminAccount admin = adminAccountRepository.findByUsername(username).orElse(null);
+        if (admin == null || !passwordMatches(password, admin.getPassword())) {
+            return null;
+        }
+        if (!isBcryptHash(admin.getPassword())) {
+            admin.setPassword(passwordEncoder.encode(password));
+            admin = adminAccountRepository.save(admin);
+        }
+        return admin;
     }
 
     public boolean checkUserExists(String value) {
@@ -38,10 +59,12 @@ public class AuthService {
     }
 
     public User register(User user) {
+        hashUserPassword(user);
         return authRepository.save(user);
     }
 
     public User addUser(User user) {
+        hashUserPassword(user);
         return authRepository.save(user);
     }
 
@@ -54,6 +77,10 @@ public class AuthService {
     }
 
     public AdminAccount addAdminAccount(AdminAccount account) {
+        if (account.getPassword() == null || account.getPassword().isBlank()) {
+            throw new IllegalArgumentException("Password is required");
+        }
+        account.setPassword(passwordEncoder.encode(account.getPassword()));
         return adminAccountRepository.save(account);
     }
 
@@ -91,9 +118,6 @@ public class AuthService {
         old.setEmail(account.getEmail());
         old.setRole(account.getRole());
 
-        // giữ mật khẩu cũ
-        old.setPassword(old.getPassword());
-
         return adminAccountRepository.save(old);
     }
     // ==========================
@@ -112,9 +136,6 @@ public class AuthService {
         old.setEmail(user.getEmail());
         old.setRole(user.getRole());
 
-        // giữ nguyên mật khẩu
-        old.setPassword(old.getPassword());
-
         return authRepository.save(old);
     }
 
@@ -124,6 +145,50 @@ public class AuthService {
 
     public AdminAccount getAdminById(int id) {
         return adminAccountRepository.findById(id).orElse(null);
+    }
+
+    public Optional<User> updateOwnUserProfile(Integer id, String fullName, String email, String phone) {
+        User user = authRepository.findById(id).orElse(null);
+        if (user == null) {
+            return Optional.empty();
+        }
+        if (authRepository.existsByEmailAndIdNot(email, id)) {
+            throw new IllegalArgumentException("Email đã được liên kết với tài khoản khác");
+        }
+        user.setFullName(fullName);
+        user.setEmail(email);
+        user.setPhone(phone);
+        return Optional.of(authRepository.save(user));
+    }
+
+    public Optional<AdminAccount> updateOwnAdminProfile(Integer id, String fullName, String email) {
+        AdminAccount admin = adminAccountRepository.findById(id).orElse(null);
+        if (admin == null) {
+            return Optional.empty();
+        }
+        admin.setFullName(fullName);
+        admin.setEmail(email);
+        return Optional.of(adminAccountRepository.save(admin));
+    }
+
+    public boolean changeUserPassword(Integer id, String currentPassword, String newPassword) {
+        User user = authRepository.findById(id).orElse(null);
+        if (user == null || !passwordEncoder.matches(currentPassword, user.getPassword())) {
+            return false;
+        }
+        user.setPassword(passwordEncoder.encode(newPassword));
+        authRepository.save(user);
+        return true;
+    }
+
+    public boolean changeAdminPassword(Integer id, String currentPassword, String newPassword) {
+        AdminAccount admin = adminAccountRepository.findById(id).orElse(null);
+        if (admin == null || !passwordEncoder.matches(currentPassword, admin.getPassword())) {
+            return false;
+        }
+        admin.setPassword(passwordEncoder.encode(newPassword));
+        adminAccountRepository.save(admin);
+        return true;
     }
 
     // ==========================
@@ -156,5 +221,25 @@ public class AuthService {
         stats.put("totalAdmin", adminCount);
 
         return stats;
+    }
+
+    private void hashUserPassword(User user) {
+        if (user.getPassword() == null || user.getPassword().isBlank()) {
+            throw new IllegalArgumentException("Password is required");
+        }
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
+    }
+
+    private boolean passwordMatches(String rawPassword, String storedPassword) {
+        if (rawPassword == null || storedPassword == null) {
+            return false;
+        }
+        return isBcryptHash(storedPassword)
+                ? passwordEncoder.matches(rawPassword, storedPassword)
+                : storedPassword.equals(rawPassword);
+    }
+
+    private boolean isBcryptHash(String password) {
+        return password != null && password.matches("^\\$2[ayb]\\$\\d{2}\\$.{53}$");
     }
 }

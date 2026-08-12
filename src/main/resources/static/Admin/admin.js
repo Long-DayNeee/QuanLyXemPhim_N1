@@ -419,11 +419,20 @@ document.addEventListener('DOMContentLoaded', () => {
   const openAddRoomBtn = document.getElementById('openAddRoom');
   const addRoomModal = document.getElementById('addRoomModal');
   const roomForm = document.getElementById('roomForm');
+  const roomEditingBanner = document.getElementById('roomEditingBanner');
+
+  function hideRoomEditingBanner() {
+    if (roomEditingBanner) {
+      roomEditingBanner.style.display = 'none';
+      roomEditingBanner.textContent = '';
+    }
+  }
 
   if (openAddRoomBtn && addRoomModal) {
     openAddRoomBtn.addEventListener('click', () => {
       if (roomForm) roomForm.reset();
       if (roomForm) delete roomForm.dataset.editing;
+      hideRoomEditingBanner();
       addRoomModal.style.display = addRoomModal.style.display === 'flex' ? 'none' : 'flex';
     });
   }
@@ -455,6 +464,7 @@ document.addEventListener('DOMContentLoaded', () => {
           alert(isEdit ? 'Cập nhật phòng chiếu thành công' : 'Thêm phòng chiếu thành công');
           roomForm.reset();
           delete roomForm.dataset.editing;
+          hideRoomEditingBanner();
           if (addRoomModal) addRoomModal.style.display = 'none';
           loadRoomOptionsAdd();
           loadRoomsTable();
@@ -509,6 +519,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (trangThaiInp) trangThaiInp.value = r.TrangThai;
     if (roomForm) roomForm.dataset.editing = id;
     if (addRoomModal) addRoomModal.style.display = 'flex';
+
+    if (roomEditingBanner) {
+      roomEditingBanner.textContent = `Đang chỉnh sửa ${r.TenPhong}`;
+      roomEditingBanner.style.display = 'flex';
+    }
+    if (addRoomModal) {
+      addRoomModal.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
 
   window.deleteRoomAdmin = async id => {

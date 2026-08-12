@@ -48,6 +48,7 @@ public class WebConfig implements WebMvcConfigurer {
                 .addPathPatterns(
                         "/Admin/**", "/Admin/*",
                         "/admin/**", "/admin/*",
+                        "/ADMIN/**", "/ADMIN/*",
                         "/api/admin/**"
                 );
     }

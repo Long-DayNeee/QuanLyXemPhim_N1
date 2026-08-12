@@ -51,6 +51,20 @@ public class MovieApiController {
         return ResponseEntity.ok(movies);
     }
 
+    @GetMapping("/{movieId}/related")
+    public ResponseEntity<?> getRelatedMovies(
+            @PathVariable Integer movieId) {
+
+        return ResponseEntity.ok(
+                movieApiService.getRelatedMovies(movieId)
+        );
+    }
+
+    @GetMapping("/top-revenue")
+    public ResponseEntity<List<Map<String, Object>>> getTopRevenueMovies() {
+        return ResponseEntity.ok(movieApiService.findTopRevenueMovies());
+    }
+
     @PostMapping
     public ResponseEntity<Map<String, Object>> createOrUpdate(HttpServletRequest req,
                                                               @RequestParam(value = "_method", required = false) String methodOverride,

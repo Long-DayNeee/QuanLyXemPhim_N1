@@ -2358,10 +2358,17 @@ footer::before {
   border-radius: 2px;
 }
 
-.related-products-container {
+.related-products-container,
+.related-movies-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 20px;
+}
+
+.related-loading {
+  grid-column: 1 / -1;
+  text-align: center;
+  opacity: 0.7;
 }
 
 
@@ -3075,4 +3082,101 @@ body.modal-open { overflow:hidden; }
 
 #bookingModal .modal-content {
   color: #000 !important;  /* chữ đen trên nền trắng */
+}
+
+/* ===== CSS CHO BỘ LỌC TÌM KIẾM VÀ COMBOBOX PHIM ===== */
+.product-filters-wrapper {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.search-box {
+  flex: 1;
+  min-width: 250px;
+  position: relative;
+}
+
+.search-box i {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-color);
+  opacity: 0.7;
+  pointer-events: none;
+  transition: var(--transition);
+}
+
+.search-box input,
+#genreSelect {
+  width: 100%;
+  padding: 12px 15px 12px 42px; /* Chừa khoảng trống cho icon kính lúp ở ô tìm kiếm */
+  border: 1px solid var(--input-border);
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  font-family: inherit;
+  outline: none;
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  box-shadow: var(--box-shadow);
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+#genreSelect option {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  padding: 12px 15px;
+  font-size: 0.95rem;
+}
+
+#genreSelect option:hover,
+#genreSelect option:checked {
+  background-color: var(--primary-color);
+  color: #fff;
+}
+
+/* Riêng combobox không cần chừa lề trái nhiều như ô input tìm kiếm */
+#genreSelect {
+  padding-left: 15px;
+  flex: 1;
+  min-width: 220px;
+}
+
+.search-box input:focus,
+#genreSelect:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(77, 207, 179, 0.25);
+}
+
+.search-box input:focus + i {
+  color: var(--accent-color);
+  opacity: 1;
+}
+
+/* Responsive cho thiết bị di động nhỏ */
+@media (max-width: 768px) {
+  .product-filters-wrapper {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .search-box, 
+  #genreSelect {
+    width: 100%;
+    min-width: 100%;
+  }
+}
+
+.no-trailer {
+    text-align: center;
+    padding: 50px 20px;
+    color: #aaa;
+    font-size: 16px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 10px;
 }

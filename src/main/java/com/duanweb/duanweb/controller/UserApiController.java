@@ -2,6 +2,7 @@ package com.duanweb.duanweb.controller;
 
 import com.duanweb.duanweb.Service.AuthService;
 import com.duanweb.duanweb.model.User;
+import com.duanweb.duanweb.dto.UserAccountResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -21,8 +22,8 @@ public class UserApiController {
 
     // ===== GET ALL =====
     @GetMapping
-    public List<User> getAllUsers() {
-        return authService.getAllUsers();
+    public List<UserAccountResponse> getAllUsers() {
+        return authService.getAllUsers().stream().map(UserAccountResponse::from).toList();
     }
 
     // ===== GET BY ID =====
@@ -33,7 +34,7 @@ public class UserApiController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
                     .body(Map.of("status", "error", "message", "Không tìm thấy user!"));
         }
-        return ResponseEntity.ok(user);
+        return ResponseEntity.ok(UserAccountResponse.from(user));
     }
 
     // ===== CREATE =====

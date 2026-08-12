@@ -8,7 +8,7 @@ import java.util.Optional;
 
 @Repository
 public interface AdminAccountRepository extends JpaRepository<AdminAccount, Integer> {
-    Optional<AdminAccount> findByUsernameAndPassword(String username, String password);
+    Optional<AdminAccount> findByUsername(String username);
 
     boolean existsByUsername(String username);
 

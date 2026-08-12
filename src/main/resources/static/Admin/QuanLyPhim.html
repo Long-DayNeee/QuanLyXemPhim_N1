@@ -281,6 +281,7 @@
 
       <button id="openAddRoom" class="btn-primary">Thêm Phòng Chiếu</button>
       <div id="addRoomModal" class="inline-add-showtime" style="display:none">
+        <div id="roomEditingBanner" class="editing-banner" style="display:none;"></div>
         <form id="roomForm">
           <label>Tên phòng: <input type="text" id="tenPhongInp" required placeholder="VD: Phòng 2"></label>
           <label>Tổng chỗ ngồi: <input type="number" id="tongChoNgoiInp" min="1" required placeholder="VD: 80"></label>
@@ -386,7 +387,7 @@
       </label>
 
       <label>Link trailer:
-        <input type="text" name="Trailer_ID" placeholder="URL hoặc file path">
+        <input type="text" name="Trailer_ID" placeholder="URL hoặc file path" required>
       </label>
     </div>
 

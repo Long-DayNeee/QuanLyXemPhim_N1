@@ -10,9 +10,11 @@ import java.util.Optional;
 @Repository
 public interface AuthRepository extends JpaRepository<User, Integer> {
 
-    Optional<User> findByUsernameAndPassword(String username, String password);
+    Optional<User> findByUsername(String username);
 
     boolean existsByUsernameOrEmail(String username, String email);
+
+    boolean existsByEmailAndIdNot(String email, Integer id);
 
     List<User> findByRole(String role);
 

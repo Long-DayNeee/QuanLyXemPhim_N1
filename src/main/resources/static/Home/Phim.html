@@ -246,6 +246,20 @@
 
 <section class="products">
   <div class="container">
+    <div class="product-filters-wrapper">
+      <!-- Ô tìm kiếm theo tên phim -->
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchMovieInput" placeholder="Nhập tên phim cần tìm..." />
+      </div>
+
+      <!-- Combobox lựa chọn thể loại chi tiết -->
+      <select id="genreSelect">
+        <option value="all">Tất cả thể loại</option>
+        <!-- Các option thể loại sẽ được JavaScript tự sinh dựa trên TheLoai thực tế của phim trong database -->
+      </select>
+    </div>
+    
     <div class="product-filters">
       <button class="filter-btn active" data-filter="all">Tất Cả thể loại</button>
       <button class="filter-btn" data-filter="SapChieu">Sắp chiếu</button>

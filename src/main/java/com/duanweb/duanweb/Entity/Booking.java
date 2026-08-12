@@ -21,6 +21,9 @@ public class Booking {
     @Column(name = "ShowTimeID")
     private Integer showTimeID;
 
+    @Column(name = "UserID", nullable = true)
+    private Integer userID;
+
     @Column(name = "TenKhachHang")
     private String tenKhachHang;
 
@@ -50,6 +53,14 @@ public class Booking {
 
     public void setShowTimeID(Integer showTimeID) {
         this.showTimeID = showTimeID;
+    }
+
+    public Integer getUserID() {
+        return userID;
+    }
+
+    public void setUserID(Integer userID) {
+        this.userID = userID;
     }
 
     public String getTenKhachHang() {

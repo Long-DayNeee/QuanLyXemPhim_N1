@@ -8,9 +8,13 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.LinkedHashMap;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 @Service
 public class MovieApiService {
@@ -28,6 +32,89 @@ public class MovieApiService {
     public Optional<Map<String, Object>> findByIdAsMap(Integer id) {
         return movieRepository.findById(id).map(this::toMap);
     }
+
+    public List<Map<String, Object>> findTopRevenueMovies() {
+        final int limit = 5;
+        List<Map<String, Object>> result = new ArrayList<>();
+        Set<Integer> selectedIds = new HashSet<>();
+
+        for (Map<String, Object> revenueRow : movieRepository.findMovieRevenueRanking()) {
+            if (result.size() == limit) {
+                break;
+            }
+            Integer movieId = ((Number) revenueRow.get("MovieID")).intValue();
+            movieRepository.findById(movieId).ifPresent(movie -> {
+                Map<String, Object> item = toMap(movie);
+                item.put("DoanhThu", revenueRow.get("DoanhThu"));
+                result.add(item);
+                selectedIds.add(movieId);
+            });
+        }
+
+        if (result.size() < limit) {
+            List<Movie> fallback = new ArrayList<>(movieRepository.findAll());
+            fallback.removeIf(movie -> selectedIds.contains(movie.getMovieID()));
+            Collections.shuffle(fallback);
+            fallback.stream().limit(limit - result.size()).forEach(movie -> {
+                Map<String, Object> item = toMap(movie);
+                item.put("DoanhThu", BigDecimal.ZERO);
+                result.add(item);
+            });
+        }
+        return result;
+    }
+
+    public List<Map<String, Object>> getRelatedMovies(Integer movieId) {
+
+    Movie currentMovie = movieRepository.findById(movieId)
+            .orElse(null);
+
+    if (currentMovie == null) {
+        return List.of();
+    }
+
+    Set<String> currentGenres = splitGenres(currentMovie.getTheLoai());
+
+    if (currentGenres.isEmpty()) {
+        return List.of();
+    }
+
+    List<Movie> allMovies = movieRepository.findAllByOrderByMovieIDDesc();
+
+    return allMovies.stream()
+            .filter(movie -> !movie.getMovieID().equals(movieId))
+            .filter(movie -> {
+                Set<String> movieGenres = splitGenres(movie.getTheLoai());
+
+                return currentGenres.stream()
+                        .anyMatch(movieGenres::contains);
+            })
+            .limit(5)
+            .map(this::toMap)
+            .toList();
+    }
+
+    private Set<String> splitGenres(String genreText) {
+
+    if (genreText == null || genreText.isBlank()) {
+        return Set.of();
+    }
+
+    Set<String> genres = new HashSet<>();
+
+    for (String genre : genreText.split(",")) {
+        String normalized = genre
+                .trim()
+                .toLowerCase(java.util.Locale.ROOT);
+
+        if (!normalized.isBlank()) {
+            genres.add(normalized);
+        }
+    }
+
+    return genres;
+}
+
 
     public String findPosterUrl(Integer id) {
         return movieRepository.findById(id).map(Movie::getPosterUrl).orElse("");

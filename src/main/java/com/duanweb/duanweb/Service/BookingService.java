@@ -58,8 +58,17 @@ public class BookingService {
         return detail;
     }
 
+    public boolean isOwnedBy(Long bookingId, Integer userId) {
+        return userId != null && bookingRepository.findByBookingIDAndUserID(bookingId, userId).isPresent();
+    }
+
+    public List<Map<String, Object>> findUserBookingHistory(Integer userId) {
+        return bookingRepository.findUserBookingHistoryRows(userId);
+    }
+
     @Transactional
-    public BookingResult createBooking(Integer showtimeId, List<String> seatCodes, String customer, String phone, String email) {
+    public BookingResult createBooking(Integer showtimeId, List<String> seatCodes, String customer,
+                                       String phone, String email, Integer userId) {
         List<Map<String, Object>> infoRows = bookingRepository.findShowtimeBookingInfo(showtimeId);
         if (infoRows.isEmpty()) {
             throw new InvalidBookingException("Suất chiếu không tồn tại");
@@ -96,6 +105,7 @@ public class BookingService {
 
         Booking booking = new Booking();
         booking.setShowTimeID(showtimeId);
+        booking.setUserID(userId);
         booking.setTenKhachHang(customer.trim());
         booking.setPhone(phone.trim());
         booking.setEmail(email == null ? "" : email.trim());
@@ -113,6 +123,17 @@ public class BookingService {
 
         BigDecimal total = price.multiply(BigDecimal.valueOf(seatIds.size()));
         return new BookingResult(savedBooking.getBookingID(), normalizedCodes, total);
+    }
+
+    @Transactional
+    public boolean cancelUserBooking(Long bookingId, Integer userId) {
+        Booking booking = bookingRepository.findByBookingIDAndUserID(bookingId, userId).orElse(null);
+        if (booking == null) {
+            return false;
+        }
+        booking.setTrangThai("DaHuy");
+        bookingRepository.save(booking);
+        return true;
     }
 
     // Lịch sử đặt vé cho Admin, dùng để hiển thị bảng vé + tính doanh thu.
