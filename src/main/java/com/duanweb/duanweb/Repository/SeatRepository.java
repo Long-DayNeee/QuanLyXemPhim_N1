@@ -8,6 +8,7 @@ import java.util.Map;
 
 public interface SeatRepository extends Repository<com.duanweb.duanweb.Entity.BookingSeat, Long> {
 
-    @Query(value = "SELECT SeatID, HangGhe, SoGhe FROM Seat WHERE RoomID = :roomId", nativeQuery = true)
+    @Query(value = "SELECT SeatID AS \"seatId\", HangGhe AS \"row\", SoGhe AS \"seatNumber\" "
+            + "FROM Seat WHERE RoomID = :roomId", nativeQuery = true)
     List<Map<String, Object>> findSeatRowsByRoomId(Integer roomId);
 }

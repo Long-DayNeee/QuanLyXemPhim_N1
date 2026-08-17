@@ -20,7 +20,7 @@ public interface MovieRepository extends JpaRepository<Movie,Integer> {
             + "JOIN Showtime sh ON sh.MovieID = m.MovieID "
             + "JOIN Booking b ON b.ShowTimeID = sh.ShowTimeID "
             + "JOIN BookingSeat bs ON bs.BookingID = b.BookingID "
-            + "WHERE b.TrangThai = 'DaDat' "
+            + "WHERE b.TrangThai IN ('DaDat', 'SUCCESS') "
             + "GROUP BY m.MovieID "
             + "HAVING SUM(bs.DonGia) > 0 "
             + "ORDER BY SUM(bs.DonGia) DESC, m.MovieID ASC", nativeQuery = true)

@@ -190,7 +190,7 @@
   window.addEventListener('DOMContentLoaded', async () => {
     /* ---------- 1. Lấy tham số trên URL ---------- */
     const p         = new URLSearchParams(location.search);
-    const bookingId = p.get('bookingId');
+    const bookingId = p.get('bookingId') || p.get('group');
     if (!bookingId) {
       alert('Thiếu bookingId'); return;
     }
@@ -201,19 +201,26 @@
     try {
       const res  = await fetch(url);
       const data = await res.json();
+      if (!res.ok || !data.bookingId) {
+        alert(data.error || 'Không tìm thấy hóa đơn');
+        return;
+      }
+      // Temporary compatibility for the legacy guard and timestamp line below.
+      data.BookingID = data.bookingId;
+      data.NgayDat = data.bookedAt;
 
       /* ---------- 3. Kiểm tra dữ liệu ---------- */
       if (!data.BookingID) { alert('Không tìm thấy hóa đơn'); return; }
 
-      const seats = data.Seats || [];
-      const total = Number(data.Total) || 0;
+      const seats = Array.isArray(data.seats) ? data.seats : [];
+      const total = Number(data.total) || 0;
       const qty   = seats.length || 1;
 
       /* ---------- 4. Gán dữ liệu vào DOM ---------- */
-      document.getElementById('MaHoaDon').textContent = '#' + data.BookingID;
-      document.getElementById('cName').textContent    = data.TenKhachHang || '';
-      document.getElementById('cPhone').textContent   = data.Phone || '';
-      document.getElementById('movieName').textContent= data.TieuDe || '';
+      document.getElementById('MaHoaDon').textContent = '#' + data.bookingId;
+      document.getElementById('cName').textContent    = data.customer || '';
+      document.getElementById('cPhone').textContent   = data.phone || '';
+      document.getElementById('movieName').textContent= data.movieTitle || '';
       document.getElementById('seats').textContent    = seats.join(', ');
       document.getElementById('quantity').textContent = qty;
 
@@ -225,7 +232,7 @@
           total.toLocaleString('vi-VN') + ' đ';
 
       /* ngày & giờ chiếu */
-      const dt = new Date(data.ThoiGianBatDau);
+      const dt = new Date(data.showtimeStart);
       document.getElementById('showDate').textContent =
           dt.toLocaleDateString('vi-VN');
       document.getElementById('showTime').textContent =

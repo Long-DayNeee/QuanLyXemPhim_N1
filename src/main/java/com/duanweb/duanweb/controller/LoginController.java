@@ -73,7 +73,7 @@ public class LoginController {
                 return "redirect:/Admin/QuanLyPhim.html";
             }
 
-            return "redirect:/Home/index.html";
+            return "redirect:/Home/index.html?welcome=1";
         }
 
         //=========================

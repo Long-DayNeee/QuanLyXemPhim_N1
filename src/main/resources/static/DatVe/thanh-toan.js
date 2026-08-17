@@ -1,18 +1,26 @@
 (function () {
   const params = new URLSearchParams(window.location.search);
   const movieId = params.get('movieId');
-  const showtimeId = params.get('showtimeId');
+  const showtimeId = Number(params.get('showtimeId'));
   const time = params.get('time') || '--:--';
   const date = params.get('date') || '';
-  const seats = (params.get('seats') || '').split(',').filter(Boolean);
+  const seats = (params.get('seats') || '').split(',').map((seat) => seat.trim()).filter(Boolean);
+  const form = document.getElementById('payForm');
+  const termsCheck = document.getElementById('termsCheck');
+  const payBtn = document.getElementById('payBtn');
+  let isSubmitting = false;
+  let isBookingContextValid = false;
 
-  const termsCheck = () => document.getElementById('termsCheck');
-  const payBtn = () => document.getElementById('payBtn');
-
-  if (!movieId || !showtimeId || seats.length === 0) {
+  if (!Number.isInteger(showtimeId) || showtimeId <= 0 || seats.length === 0) {
     document.querySelector('.flow-page').innerHTML =
-      '<p style="padding:40px;text-align:center;color:#a8a8ba">Thiếu thông tin đặt vé. <a href="/Home/Phim.html" style="color:#d4a44c">Quay lại chọn phim</a></p>';
+      '<p class="booking-message">Thiếu thông tin đặt vé. <a href="/Home/Phim.html">Quay lại chọn phim</a></p>';
     return;
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>'"]/g, (character) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+    }[character]));
   }
 
   function formatDateVN(dateStr) {
@@ -24,97 +32,131 @@
     return `${d}/${m}/${y} (${days[dt.getDay()]})`;
   }
 
+  async function fetchJson(url) {
+    const response = await fetch(url, { headers: { Accept: 'application/json' } });
+    const text = await response.text();
+    let data = null;
+    try {
+      data = text ? JSON.parse(text) : {};
+    } catch (_) {
+      data = { error: 'Máy chủ trả về dữ liệu không hợp lệ' };
+    }
+    return { response, data };
+  }
+
+  function updatePayBtn() {
+    payBtn.disabled = isSubmitting || !isBookingContextValid || !(form.checkValidity() && termsCheck.checked);
+  }
+
   async function loadInfo() {
     let movie = {};
-    try {
-      movie = await fetch(`/api/movies?movieId=${movieId}`).then((r) => r.json());
-    } catch (e) {
-      console.warn('Không tải được thông tin phim', e);
-    }
-
     let seatmap = {};
     try {
-      seatmap = await fetch(`/api/seatmap/${showtimeId}?count=0`).then((r) => r.json());
-    } catch (e) {
-      console.warn('Không tải được thông tin phòng chiếu', e);
+      const requests = [fetchJson(`/api/seatmap/${encodeURIComponent(showtimeId)}?count=0`)];
+      if (movieId) requests.push(fetchJson(`/api/movies?movieId=${encodeURIComponent(movieId)}`));
+      const [seatmapResult, movieResult] = await Promise.all(requests);
+
+      if (!seatmapResult.response.ok || !seatmapResult.data || seatmapResult.data.error) {
+        throw new Error(seatmapResult.data?.error || 'Không tìm thấy suất chiếu');
+      }
+      seatmap = seatmapResult.data;
+      if (movieResult?.response.ok && movieResult.data && !movieResult.data.error) {
+        movie = movieResult.data;
+      }
+      isBookingContextValid = true;
+    } catch (error) {
+      console.error('Unable to load payment context', error);
+      document.getElementById('bookingInfoPanel').innerHTML =
+        '<p class="booking-message booking-message--compact booking-message--error">Không thể xác thực suất chiếu. Vui lòng quay lại chọn ghế.</p>';
+      updatePayBtn();
+      return;
     }
 
-    const price = Number(movie.GiaVe) || 0;
+    const price = Number(seatmap.price) || 0;
     const total = price * seats.length;
     const durationMin = Number(movie.ThoiLuong) || 120;
     const [hh, mm] = time.split(':').map(Number);
     let endLabel = '--:--';
-    if (!isNaN(hh) && !isNaN(mm)) {
+    if (!Number.isNaN(hh) && !Number.isNaN(mm)) {
       const endDate = new Date(2000, 0, 1, hh, mm + durationMin);
       endLabel = `${String(endDate.getHours()).padStart(2, '0')}:${String(endDate.getMinutes()).padStart(2, '0')}`;
     }
 
     document.getElementById('bookingInfoPanel').innerHTML = `
-      <div class="info-row"><span>Phim</span><b>${movie.TieuDe || '—'}</b></div>
-      <div class="info-row"><span>Phòng chiếu</span><b>Phòng ${seatmap.roomId ?? '—'}</b></div>
+      <div class="info-row"><span>Phim</span><b>${escapeHtml(movie.TieuDe || '—')}</b></div>
+      <div class="info-row"><span>Phòng chiếu</span><b>Phòng ${escapeHtml(seatmap.roomId ?? '—')}</b></div>
       <div class="info-row"><span>Số lượng</span><b>Người lớn - ${seats.length}</b></div>
-      <div class="info-row"><span>Ghế ngồi</span><b>${seats.join(', ')}</b></div>
-      <div class="info-row"><span>Ngày chiếu</span><b>${formatDateVN(date)}</b></div>
-      <div class="info-row"><span>Lịch chiếu phim</span><b>${time} ~ ${endLabel}</b></div>
+      <div class="info-row"><span>Ghế ngồi</span><b>${escapeHtml(seats.join(', '))}</b></div>
+      <div class="info-row"><span>Ngày chiếu</span><b>${escapeHtml(formatDateVN(date))}</b></div>
+      <div class="info-row"><span>Lịch chiếu phim</span><b>${escapeHtml(time)} ~ ${endLabel}</b></div>
       <div class="info-row"><span>Rạp chiếu</span><b>EVL Cinemas — Số 31 LK20B Khu đô thị Văn Phú, phường Phú La, quận Hà Đông</b></div>
-      <div class="info-row"><span>Tổng tiền</span><b style="color:#d4a44c;font-size:1.1rem">${total.toLocaleString('vi-VN')}đ</b></div>
+      <div class="info-row"><span>Tổng tiền</span><b class="booking-total">${total.toLocaleString('vi-VN')}đ</b></div>
     `;
+    updatePayBtn();
   }
 
-  function updatePayBtn() {
-    const form = document.getElementById('payForm');
-    payBtn().disabled = !(form.checkValidity() && termsCheck().checked);
-  }
-
-  document.getElementById('termsLink').addEventListener('click', (e) => {
-    e.preventDefault();
+  document.getElementById('termsLink').addEventListener('click', (event) => {
+    event.preventDefault();
     const box = document.getElementById('termsBox');
     box.style.display = box.style.display === 'none' ? 'block' : 'none';
   });
 
-  document.querySelectorAll('#payForm input').forEach((inp) => inp.addEventListener('input', updatePayBtn));
-  termsCheck().addEventListener('change', updatePayBtn);
+  form.querySelectorAll('input').forEach((input) => {
+    input.addEventListener('input', updatePayBtn);
+    input.addEventListener('change', updatePayBtn);
+  });
 
-  document.getElementById('payForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (payBtn().disabled) return;
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (isSubmitting || !isBookingContextValid || !form.checkValidity() || !termsCheck.checked) {
+      updatePayBtn();
+      return;
+    }
 
     const customer = document.getElementById('customer').value.trim();
     const phone = document.getElementById('phone').value.trim();
     const email = document.getElementById('email').value.trim();
+    const receiptWindow = window.open('', '_blank');
 
-    payBtn().disabled = true;
-    payBtn().textContent = 'Đang xử lý…';
+    isSubmitting = true;
+    payBtn.textContent = 'Đang xử lý…';
+    updatePayBtn();
 
     try {
-      const res = await fetch('/api/bookings', {
+      const response = await fetch('/api/bookings', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ showtimeId: Number(showtimeId), seats, customer, phone, email }),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ showtimeId, seats, customer, phone, email })
       });
-      const data = await res.json();
+      const text = await response.text();
+      let data = {};
+      try {
+        data = text ? JSON.parse(text) : {};
+      } catch (_) {
+        data = { error: 'Máy chủ trả về dữ liệu không hợp lệ' };
+      }
 
-      if (!res.ok || !data.ok) {
-        if (data.conflictSeats) {
-          alert('Đặt vé thất bại: ' + data.conflictSeats.join(', ') + ' vừa bị người khác đặt trước.');
-        } else {
-          alert('Đặt vé thất bại: ' + (data.error || 'Không rõ lỗi'));
-        }
-        payBtn().disabled = false;
-        payBtn().textContent = 'Xác Nhận & Đặt Vé';
+      if (!response.ok || !data.ok || !Number.isInteger(Number(data.bookingId))) {
+        if (receiptWindow) receiptWindow.close();
+        const conflict = Array.isArray(data.conflictSeats) ? `: ${data.conflictSeats.join(', ')}` : '';
+        alert(`Đặt vé thất bại${conflict}. ${data.error || 'Vui lòng thử lại.'}`);
         return;
       }
 
       sessionStorage.setItem('email', email);
       sessionStorage.setItem('phone', phone);
       sessionStorage.setItem('justBooked', '1');
-      window.open(`/HoaDon.html?bookingId=${data.bookingId}`, '_blank');
-      window.location.href = '/History/LichSuDatVeNguoiDung.html';
-    } catch (err) {
-      console.error(err);
-      alert('Có lỗi xảy ra, vui lòng thử lại.');
-      payBtn().disabled = false;
-      payBtn().textContent = 'Xác Nhận & Đặt Vé';
+      const receiptUrl = `/HoaDon.html?bookingId=${encodeURIComponent(data.bookingId)}`;
+      if (receiptWindow) receiptWindow.location.replace(receiptUrl);
+      window.location.assign('/History/LichSuDatVeNguoiDung.html');
+    } catch (error) {
+      console.error('Payment submission failed', error);
+      if (receiptWindow) receiptWindow.close();
+      alert('Có lỗi kết nối xảy ra, vui lòng thử lại.');
+    } finally {
+      isSubmitting = false;
+      payBtn.textContent = 'Xác Nhận & Đặt Vé';
+      updatePayBtn();
     }
   });
 

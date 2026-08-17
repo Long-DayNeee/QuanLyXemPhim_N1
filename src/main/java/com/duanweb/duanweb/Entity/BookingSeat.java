@@ -10,21 +10,21 @@ import jakarta.persistence.Table;
 import java.math.BigDecimal;
 
 @Entity
-@Table(name = "BookingSeat")
+@Table(name = "bookingseat")
 public class BookingSeat {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "BookingSeatID")
+    @Column(name = "bookingseatid")
     private Long bookingSeatID;
 
-    @Column(name = "BookingID")
+    @Column(name = "bookingid")
     private Long bookingID;
 
-    @Column(name = "SeatID")
+    @Column(name = "seatid")
     private Integer seatID;
 
-    @Column(name = "DonGia")
+    @Column(name = "dongia")
     private BigDecimal donGia;
 
     public Long getBookingSeatID() {

@@ -97,6 +97,7 @@ html, body {
 
 .login-submit { width: 100%; padding: 14px; border-radius: 12px; border: none; font-size: 0.9rem; font-weight: 700; font-family: inherit; cursor: pointer; transition: opacity 0.15s ease; }
 .login-submit:hover { opacity: 0.9; }
+.login-submit:disabled { cursor: wait; opacity: 0.68; }
 .login-submit-red { background: #c0162e; color: #fff; }
 .login-submit-gold { background: linear-gradient(135deg, #b8860b, #d4a44c); color: #0a0800; }
 

@@ -2,14 +2,18 @@ package com.duanweb.duanweb.Service;
 
 import com.duanweb.duanweb.Entity.Booking;
 import com.duanweb.duanweb.Entity.BookingSeat;
+import com.duanweb.duanweb.Entity.Showtime;
 import com.duanweb.duanweb.Repository.BookingRepository;
 import com.duanweb.duanweb.Repository.BookingSeatRepository;
 import com.duanweb.duanweb.Repository.SeatRepository;
+import com.duanweb.duanweb.Repository.ShowtimeRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.jdbc.core.JdbcTemplate;
 
 import java.math.BigDecimal;
+import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -27,35 +31,52 @@ import java.util.stream.Collectors;
 @Service
 public class BookingService {
 
+    private static final Logger log = LoggerFactory.getLogger(BookingService.class);
+    private static final int MAX_SEATS_PER_BOOKING = 8;
+
     private final BookingRepository bookingRepository;
     private final BookingSeatRepository bookingSeatRepository;
     private final SeatRepository seatRepository;
+    private final ShowtimeRepository showtimeRepository;
 
-    public BookingService(BookingRepository bookingRepository, BookingSeatRepository bookingSeatRepository, SeatRepository seatRepository) {
+    public BookingService(BookingRepository bookingRepository, BookingSeatRepository bookingSeatRepository,
+                          SeatRepository seatRepository, ShowtimeRepository showtimeRepository) {
         this.bookingRepository = bookingRepository;
         this.bookingSeatRepository = bookingSeatRepository;
         this.seatRepository = seatRepository;
+        this.showtimeRepository = showtimeRepository;
     }
 
     public List<String> findBookedSeatCodes(Integer showtimeId) {
         return bookingRepository.findBookedSeatRows(showtimeId).stream().map(BookingService::seatCode).toList();
     }
 
-    public Map<String, Object> findBookingDetail(Long bookingId) {
+    public BookingDetailResponse findBookingDetail(Long bookingId) {
         List<Map<String, Object>> headers = bookingRepository.findBookingHeader(bookingId);
         if (headers.isEmpty()) {
             return null;
         }
 
-        Map<String, Object> detail = new LinkedHashMap<>(headers.get(0));
+        Map<String, Object> header = headers.get(0);
         List<Map<String, Object>> seats = bookingRepository.findBookingSeatRows(bookingId);
-        detail.put("seats", seats.stream().map(BookingService::seatCode).toList());
         BigDecimal total = seats.stream()
-                .map(row -> (BigDecimal) row.get("DonGia"))
-                .filter(Objects::nonNull)
+                .map(row -> toBigDecimal(row.get("unitPrice")))
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
-        detail.put("total", total);
-        return detail;
+        List<String> seatCodes = seats.stream()
+                .map(row -> stringValue(row.get("row")) + numberValue(row.get("seatNumber")))
+                .toList();
+
+        return new BookingDetailResponse(
+                longValue(header.get("bookingId")),
+                stringValue(header.get("customer")),
+                stringValue(header.get("phone")),
+                stringValue(header.get("email")),
+                stringValue(header.get("bookingStatus")),
+                toLocalDateTime(header.get("bookedAt")),
+                stringValue(header.get("movieTitle")),
+                toLocalDateTime(header.get("showtimeStart")),
+                seatCodes,
+                total);
     }
 
     public boolean isOwnedBy(Long bookingId, Integer userId) {
@@ -69,18 +90,29 @@ public class BookingService {
     @Transactional
     public BookingResult createBooking(Integer showtimeId, List<String> seatCodes, String customer,
                                        String phone, String email, Integer userId) {
-        List<Map<String, Object>> infoRows = bookingRepository.findShowtimeBookingInfo(showtimeId);
+        if (seatCodes == null || seatCodes.isEmpty() || seatCodes.size() > MAX_SEATS_PER_BOOKING) {
+            throw new InvalidBookingException("Số lượng vé phải từ 1 đến " + MAX_SEATS_PER_BOOKING);
+        }
+
+        // This lock is deliberately acquired before checking occupied seats. A
+        // BookingSeat-only lock misses the first concurrent booking for a seat.
+        List<Map<String, Object>> infoRows = bookingRepository.findShowtimeBookingInfoForUpdate(showtimeId);
         if (infoRows.isEmpty()) {
             throw new InvalidBookingException("Suất chiếu không tồn tại");
         }
         Map<String, Object> info = infoRows.get(0);
-        Integer roomId = ((Number) info.get("RoomID")).intValue();
-        BigDecimal price = (BigDecimal) info.get("GiaVe");
+        Integer roomId = numberValue(info.get("roomId"));
+        BigDecimal price = toBigDecimal(info.get("price"));
 
         Map<String, Integer> seatsByCode = seatRepository.findSeatRowsByRoomId(roomId).stream()
-                .collect(Collectors.toMap(BookingService::seatCode, row -> ((Number) row.get("SeatID")).intValue()));
+                .collect(Collectors.toMap(BookingService::seatCode, row -> numberValue(row.get("seatId"))));
 
-        List<String> normalizedCodes = seatCodes.stream().map(code -> code == null ? "" : code.trim().toUpperCase()).toList();
+        List<String> normalizedCodes = seatCodes.stream()
+                .map(code -> code == null ? "" : code.trim().toUpperCase())
+                .toList();
+        if (new HashSet<>(normalizedCodes).size() != normalizedCodes.size()) {
+            throw new InvalidBookingException("Danh sách ghế có mã bị trùng lặp");
+        }
         List<Integer> seatIds = new ArrayList<>();
         for (String code : normalizedCodes) {
             Integer seatId = seatsByCode.get(code);
@@ -100,6 +132,8 @@ public class BookingService {
                 .map(BookingService::seatCode)
                 .toList();
         if (!conflictSeats.isEmpty()) {
+            log.warn("Booking rejected because seats are already occupied: showtimeId={}, seats={}",
+                    showtimeId, conflictSeats);
             throw new SeatTakenException("Ghế đã được đặt", conflictSeats);
         }
 
@@ -122,18 +156,44 @@ public class BookingService {
         }
 
         BigDecimal total = price.multiply(BigDecimal.valueOf(seatIds.size()));
+        log.info("Booking created: bookingId={}, showtimeId={}, seatCount={}, userId={}",
+                savedBooking.getBookingID(), showtimeId, seatIds.size(), userId);
         return new BookingResult(savedBooking.getBookingID(), normalizedCodes, total);
     }
 
     @Transactional
-    public boolean cancelUserBooking(Long bookingId, Integer userId) {
-        Booking booking = bookingRepository.findByBookingIDAndUserID(bookingId, userId).orElse(null);
+    public CancellationResult cancelUserBooking(Long bookingId, Integer userId) {
+        Booking booking = bookingRepository.findLockedBookingByBookingIDAndUserID(bookingId, userId).orElse(null);
         if (booking == null) {
-            return false;
+            log.warn("Cancellation rejected because booking is not owned or does not exist: bookingId={}, userId={}",
+                    bookingId, userId);
+            return CancellationResult.NOT_FOUND;
+        }
+        if (isCancelled(booking.getTrangThai())) {
+            log.info("Cancellation is idempotent because booking is already cancelled: bookingId={}", bookingId);
+            return CancellationResult.ALREADY_CANCELLED;
+        }
+        if (!isCancellable(booking.getTrangThai())) {
+            log.warn("Cancellation rejected because of booking status: bookingId={}, status={}",
+                    bookingId, booking.getTrangThai());
+            return CancellationResult.NOT_ALLOWED;
+        }
+
+        Showtime showtime = showtimeRepository.findById(booking.getShowTimeID()).orElse(null);
+        if (showtime == null || showtime.getThoiGianBatDau() == null) {
+            log.error("Cannot cancel booking because showtime is missing: bookingId={}, showtimeId={}",
+                    bookingId, booking.getShowTimeID());
+            return CancellationResult.NOT_ALLOWED;
+        }
+        LocalDateTime cancellationDeadline = showtime.getThoiGianBatDau().minusDays(1);
+        if (LocalDateTime.now().isAfter(cancellationDeadline)) {
+            log.warn("Cancellation rejected after deadline: bookingId={}, deadline={}", bookingId, cancellationDeadline);
+            return CancellationResult.TOO_LATE;
         }
         booking.setTrangThai("DaHuy");
         bookingRepository.save(booking);
-        return true;
+        log.info("Booking cancelled: bookingId={}, userId={}", bookingId, userId);
+        return CancellationResult.CANCELLED;
     }
 
     // Lịch sử đặt vé cho Admin, dùng để hiển thị bảng vé + tính doanh thu.
@@ -143,7 +203,41 @@ public class BookingService {
     }
 
     private static String seatCode(Map<String, Object> row) {
-        return String.valueOf(row.get("HangGhe")) + row.get("SoGhe");
+        return stringValue(row.get("row")) + numberValue(row.get("seatNumber"));
+    }
+
+    private static boolean isCancellable(String status) {
+        return "DaDat".equals(status) || "PENDING".equals(status) || "SUCCESS".equals(status);
+    }
+
+    private static boolean isCancelled(String status) {
+        return "DaHuy".equals(status) || "CANCELLED".equals(status);
+    }
+
+    private static String stringValue(Object value) {
+        return value == null ? "" : String.valueOf(value);
+    }
+
+    private static long longValue(Object value) {
+        return value instanceof Number number ? number.longValue() : Long.parseLong(String.valueOf(value));
+    }
+
+    private static int numberValue(Object value) {
+        return value instanceof Number number ? number.intValue() : Integer.parseInt(String.valueOf(value));
+    }
+
+    private static BigDecimal toBigDecimal(Object value) {
+        if (value == null) return BigDecimal.ZERO;
+        if (value instanceof BigDecimal decimal) return decimal;
+        if (value instanceof Number number) return new BigDecimal(number.toString());
+        return new BigDecimal(String.valueOf(value));
+    }
+
+    private static LocalDateTime toLocalDateTime(Object value) {
+        if (value == null) return null;
+        if (value instanceof LocalDateTime dateTime) return dateTime;
+        if (value instanceof Timestamp timestamp) return timestamp.toLocalDateTime();
+        return LocalDateTime.parse(String.valueOf(value));
     }
 
     private static final Pattern SEAT_CODE_PATTERN = Pattern.compile("^([A-Za-z]+)(\\d+)$");
@@ -174,8 +268,8 @@ public class BookingService {
     private void validateSeatArrangement(Integer roomId, Integer showtimeId, List<String> seatCodes) {
         Map<String, List<Integer>> rowSeatNumbers = new TreeMap<>();
         for (Map<String, Object> r : seatRepository.findSeatRowsByRoomId(roomId)) {
-            String hang = String.valueOf(r.get("HangGhe"));
-            int soGhe = ((Number) r.get("SoGhe")).intValue();
+            String hang = stringValue(r.get("row"));
+            int soGhe = numberValue(r.get("seatNumber"));
             rowSeatNumbers.computeIfAbsent(hang, k -> new ArrayList<>()).add(soGhe);
         }
         rowSeatNumbers.values().forEach(Collections::sort);
@@ -193,8 +287,8 @@ public class BookingService {
 
         Map<String, Set<Integer>> soldByRow = new TreeMap<>();
         for (Map<String, Object> r : bookingRepository.findBookedSeatRows(showtimeId)) {
-            String hang = String.valueOf(r.get("HangGhe"));
-            int soGhe = ((Number) r.get("SoGhe")).intValue();
+            String hang = stringValue(r.get("row"));
+            int soGhe = numberValue(r.get("seatNumber"));
             soldByRow.computeIfAbsent(hang, k -> new HashSet<>()).add(soGhe);
         }
 
@@ -392,6 +486,15 @@ public class BookingService {
     }
 
     public record BookingResult(Long bookingId, List<String> seats, BigDecimal total) {
+    }
+
+    public record BookingDetailResponse(Long bookingId, String customer, String phone, String email,
+                                        String bookingStatus, LocalDateTime bookedAt, String movieTitle,
+                                        LocalDateTime showtimeStart, List<String> seats, BigDecimal total) {
+    }
+
+    public enum CancellationResult {
+        CANCELLED, ALREADY_CANCELLED, NOT_FOUND, NOT_ALLOWED, TOO_LATE
     }
 
     public static class InvalidBookingException extends RuntimeException {

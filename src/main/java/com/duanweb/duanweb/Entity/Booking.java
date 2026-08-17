@@ -10,33 +10,33 @@ import jakarta.persistence.Table;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "Booking")
+@Table(name = "booking")
 public class Booking {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "BookingID")
+    @Column(name = "bookingid")
     private Long bookingID;
 
-    @Column(name = "ShowTimeID")
+    @Column(name = "showtimeid")
     private Integer showTimeID;
 
-    @Column(name = "UserID", nullable = true)
+    @Column(name = "userid", nullable = true)
     private Integer userID;
 
-    @Column(name = "TenKhachHang")
+    @Column(name = "tenkhachhang")
     private String tenKhachHang;
 
-    @Column(name = "Email")
+    @Column(name = "email")
     private String email;
 
-    @Column(name = "Phone")
+    @Column(name = "phone")
     private String phone;
 
-    @Column(name = "TrangThai")
+    @Column(name = "trangthai")
     private String trangThai;
 
-    @Column(name = "NgayDat")
+    @Column(name = "ngaydat")
     private LocalDateTime ngayDat;
 
     public Long getBookingID() {

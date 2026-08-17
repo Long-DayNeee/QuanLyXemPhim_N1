@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="/styles.css" />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/cinema-theme.css" />
+  <link rel="stylesheet" href="/Home/welcome-promo.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,700&display=swap" rel="stylesheet"/>
   <link rel="icon" type="image/x-icon" href="/img/favicon.png" />
@@ -176,7 +177,37 @@
   </div>
 </div>
 
+<div id="welcomePromo" class="welcome-promo" hidden aria-hidden="true">
+  <section class="welcome-promo__dialog" role="dialog" aria-modal="true" aria-labelledby="welcomePromoTitle" aria-describedby="welcomePromoDescription" tabindex="-1">
+    <button type="button" class="welcome-promo__close" data-welcome-close aria-label="Đóng thông báo chào mừng">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+        <path d="M18 6 6 18M6 6l12 12" stroke-linecap="round" />
+      </svg>
+    </button>
+
+    <div class="welcome-promo__media">
+      <img class="welcome-promo__image" data-welcome-image alt="" decoding="async" referrerpolicy="no-referrer" />
+    </div>
+
+    <div class="welcome-promo__content">
+      <p class="welcome-promo__eyebrow">Trending Now</p>
+      <h2 id="welcomePromoTitle" class="welcome-promo__title">Chào mừng bạn trở lại</h2>
+      <p id="welcomePromoDescription" class="welcome-promo__description">
+        Một tựa phim mới đang chờ bạn. Khám phá các suất chiếu nổi bật và chọn trải nghiệm tiếp theo của mình.
+      </p>
+      <div class="welcome-promo__actions">
+        <a href="/Home/Phim.html" class="welcome-promo__action welcome-promo__action--primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z" /></svg>
+          Xem phim ngay
+        </a>
+        <button type="button" class="welcome-promo__action welcome-promo__action--secondary" data-welcome-close>Để sau</button>
+      </div>
+    </div>
+  </section>
+</div>
+
 <script src="/script.js"></script>
+<script src="/Home/welcome-promo.js"></script>
 <script>
   (async function () {
     let slides = [];

@@ -1,6 +1,7 @@
 package com.duanweb.duanweb.controller;
 
 import com.duanweb.duanweb.Service.BookingService;
+import com.duanweb.duanweb.Service.BookingService.CancellationResult;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -35,11 +36,18 @@ public class UserBookingController {
         if (userId == null) {
             return unauthorized(session);
         }
-        if (!bookingService.cancelUserBooking(bookingId, userId)) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(Map.of("ok", false, "error", "Không tìm thấy booking thuộc tài khoản này"));
-        }
-        return ResponseEntity.ok(Map.of("ok", true));
+
+        CancellationResult result = bookingService.cancelUserBooking(bookingId, userId);
+        return switch (result) {
+            case CANCELLED -> ResponseEntity.ok(Map.of("ok", true));
+            case ALREADY_CANCELLED -> ResponseEntity.ok(Map.of("ok", true, "alreadyCancelled", true));
+            case NOT_FOUND -> ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(Map.of("ok", false, "error", "Booking was not found for this account"));
+            case TOO_LATE -> ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY)
+                    .body(Map.of("ok", false, "error", "Tickets can only be cancelled at least 24 hours before showtime"));
+            case NOT_ALLOWED -> ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body(Map.of("ok", false, "error", "This booking cannot be cancelled in its current state"));
+        };
     }
 
     private Integer requireUserId(HttpSession session) {
@@ -53,6 +61,7 @@ public class UserBookingController {
     private ResponseEntity<?> unauthorized(HttpSession session) {
         HttpStatus status = session == null || session.getAttribute("role") == null
                 ? HttpStatus.UNAUTHORIZED : HttpStatus.FORBIDDEN;
-        return ResponseEntity.status(status).body(Map.of("error", "Yêu cầu tài khoản USER đã đăng nhập"));
+        return ResponseEntity.status(status)
+                .body(Map.of("ok", false, "error", "A logged-in user account is required"));
     }
 }

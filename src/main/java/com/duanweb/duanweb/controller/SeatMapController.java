@@ -43,8 +43,8 @@ public class SeatMapController {
             return ResponseEntity.badRequest().body(Map.of("error", "Suất chiếu không tồn tại"));
         }
         Map<String, Object> info = infoRows.get(0);
-        Integer roomId = ((Number) info.get("RoomID")).intValue();
-        BigDecimal price = (BigDecimal) info.get("GiaVe");
+        Integer roomId = ((Number) info.get("roomId")).intValue();
+        BigDecimal price = (BigDecimal) info.get("price");
 
         List<Map<String, Object>> seatRows = seatRepository.findSeatRowsByRoomId(roomId);
         Set<String> bookedCodes = new HashSet<>(bookingService.findBookedSeatCodes(showtimeId));
@@ -52,11 +52,11 @@ public class SeatMapController {
         // Gom theo HangGhe, giữ SoGhe đã sort tăng dần
         Map<String, List<Map<String, Object>>> byRow = new TreeMap<>();
         for (Map<String, Object> row : seatRows) {
-            String hang = String.valueOf(row.get("HangGhe"));
+            String hang = String.valueOf(row.get("row"));
             byRow.computeIfAbsent(hang, k -> new ArrayList<>()).add(row);
         }
         for (List<Map<String, Object>> rowSeats : byRow.values()) {
-            rowSeats.sort(Comparator.comparingInt(r -> ((Number) r.get("SoGhe")).intValue()));
+            rowSeats.sort(Comparator.comparingInt(r -> ((Number) r.get("seatNumber")).intValue()));
         }
 
         List<Map<String, Object>> rowsOut = new ArrayList<>();
@@ -67,15 +67,15 @@ public class SeatMapController {
             List<Map<String, Object>> rowSeats = entry.getValue();
 
             List<Integer> soGheList = rowSeats.stream()
-                    .map(r -> ((Number) r.get("SoGhe")).intValue()).toList();
+                    .map(r -> ((Number) r.get("seatNumber")).intValue()).toList();
             Set<Integer> sold = rowSeats.stream()
-                    .filter(r -> bookedCodes.contains(hang + r.get("SoGhe")))
-                    .map(r -> ((Number) r.get("SoGhe")).intValue())
+                    .filter(r -> bookedCodes.contains(hang + r.get("seatNumber")))
+                    .map(r -> ((Number) r.get("seatNumber")).intValue())
                     .collect(Collectors.toSet());
 
             List<Map<String, Object>> seatsJson = new ArrayList<>();
             for (Map<String, Object> r : rowSeats) {
-                int soGhe = ((Number) r.get("SoGhe")).intValue();
+                int soGhe = ((Number) r.get("seatNumber")).intValue();
                 Map<String, Object> seatJson = new LinkedHashMap<>();
                 seatJson.put("seatId", hang + soGhe);
                 seatJson.put("soGhe", soGhe);

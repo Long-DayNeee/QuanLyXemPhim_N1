@@ -93,18 +93,21 @@
         shown.forEach((b) => {
             const movie = movieLookup[b.title] || {};
             const show = new Date(b.startTime);
-            const canCancel = Date.now() <= show.getTime() - 86400000;
+            const isCancelled = ['DAHUY', 'CANCELLED'].includes(String(b.status || '').toUpperCase());
+            const canCancel = !isCancelled && Date.now() <= show.getTime() - 86400000;
             const isUpcoming = show.getTime() >= Date.now();
             const rating = movie.AgeRate != null ? `${movie.AgeRate}+` : '—';
             const ratingBg = movie.AgeRate >= 18 ? '#c0162e' : movie.AgeRate >= 16 ? '#e07830' : '#4caf8a';
             const seatsArr = Array.isArray(b.seats) ? b.seats : String(b.seats || '').split(',').filter(Boolean);
-            const total = (Number(movie.GiaVe) || 0) * (Number(b.qty) || seatsArr.length);
+            const total = Number(b.total) || (Number(movie.GiaVe) || 0) * (Number(b.qty) || seatsArr.length);
             const durationMin = Number(movie.ThoiLuong) || 0;
             const endTime = durationMin
                 ? new Date(show.getTime() + durationMin * 60000).toTimeString().slice(0, 5)
                 : '';
 
-            const st = isUpcoming
+            const st = isCancelled
+                ? { text: 'Đã hủy', color: '#c65b5b', bg: 'rgba(198,91,91,0.12)' }
+                : isUpcoming
                 ? { text: 'Sắp chiếu', color: '#4caf8a', bg: 'rgba(76,175,138,0.12)' }
                 : { text: 'Đã chiếu', color: '#7a7a90', bg: 'rgba(255,255,255,0.06)' };
 

@@ -5,7 +5,7 @@
 
   if (!movieId) {
     document.querySelector('.content').innerHTML =
-        '<p style="padding:40px;text-align:center;color:#a8a8ba">Thiếu movieId. <a href="/Home/Phim.html" style="color:#d4a44c">Quay lại chọn phim</a></p>';
+        '<p class="booking-message">Thiếu movieId. <a href="/Home/Phim.html">Quay lại chọn phim</a></p>';
     return;
   }
 
@@ -94,7 +94,7 @@
     const row = el('dateRow');
     if (dates.length === 0) {
       row.innerHTML = '';
-      el('showtimeGrid').innerHTML = '<p style="color:#7a7a90">Phim này chưa có suất chiếu nào. Vui lòng quay lại sau.</p>';
+      el('showtimeGrid').innerHTML = '<p class="booking-message booking-message--compact">Phim này chưa có suất chiếu nào. Vui lòng quay lại sau.</p>';
       return;
     }
     row.innerHTML = '';
@@ -121,7 +121,7 @@
     const grid = el('showtimeGrid');
     grid.innerHTML = '';
     if (!showsOfDate.length) {
-      grid.innerHTML = '<p style="color:#7a7a90">Không có suất chiếu ngày này.</p>';
+      grid.innerHTML = '<p class="booking-message booking-message--compact">Không có suất chiếu ngày này.</p>';
       return;
     }
     showsOfDate

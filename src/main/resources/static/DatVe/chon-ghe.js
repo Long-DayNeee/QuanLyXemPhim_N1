@@ -31,7 +31,7 @@
 
   if (!movieId || !showtimeId) {
     document.querySelector('.flow-page').innerHTML =
-      '<p style="padding:40px;text-align:center;color:#a8a8ba">Thiếu thông tin suất chiếu. <a href="/Home/Phim.html" style="color:#d4a44c">Quay lại chọn phim</a></p>';
+      '<p class="booking-message">Thiếu thông tin suất chiếu. <a href="/Home/Phim.html">Quay lại chọn phim</a></p>';
     return;
   }
 
@@ -106,7 +106,7 @@
       // (bảng Seat không có dòng nào ứng với RoomID của suất chiếu) ->
       // báo rõ thay vì để trắng màn hình khó hiểu.
       el('seatmapInner').innerHTML =
-        '<p style="padding:24px;text-align:center;color:#a8a8ba">'
+        '<p class="booking-message booking-message--compact">'
         + 'Phòng chiếu này (RoomID ' + (seatmap.roomId ?? '?') + ') chưa có sơ đồ ghế trong hệ thống. '
         + 'Vui lòng liên hệ quản trị viên để thêm ghế cho phòng, hoặc chọn suất chiếu khác.</p>';
       el('ruleNote').textContent = '';
@@ -506,8 +506,8 @@
     const total = seatsSorted.length * seatPrice();
     const hasVip = seatsSorted.some((id) => VIP_ROWS.has(seatRow(id)));
 
-    el('bbSeatsLine').innerHTML = `Ghế đã chọn: <span style="color:var(--gold);">${seatsSorted.join(', ')}</span>`
-      + (hasVip ? ' <span style="font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;background:rgba(212,164,76,.15);color:var(--gold);margin-left:4px;">có VIP</span>' : '');
+    el('bbSeatsLine').innerHTML = `Ghế đã chọn: <span class="selected-seat-list">${seatsSorted.join(', ')}</span>`
+      + (hasVip ? ' <span class="vip-tag">có VIP</span>' : '');
     el('bbCountLine').textContent = `${selectedSeats.size}/${count} vé`;
     el('bbTotal').textContent = `Tổng: ${fmt(total)}`;
 

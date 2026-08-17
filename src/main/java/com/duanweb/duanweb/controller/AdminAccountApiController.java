@@ -40,7 +40,7 @@ public class AdminAccountApiController {
 
     @GetMapping("/staff")
     public List<AdminAccountResponse> getStaff() {
-        return authService.getAllAdmins().stream().map(AdminAccountResponse::from).toList();
+        return authService.getStaffs().stream().map(AdminAccountResponse::from).toList();
     }
 
     // ================= LẤY USER =================
