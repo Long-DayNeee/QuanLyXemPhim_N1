@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/cinema-theme.css" />
   <link rel="stylesheet" href="/Home/welcome-promo.css" />
+  <link rel="stylesheet" href="/Home/netflix-home.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,700&display=swap" rel="stylesheet"/>
   <link rel="icon" type="image/x-icon" href="/img/favicon.png" />
@@ -19,7 +20,7 @@
           rel="stylesheet"
   />
 </head>
-<body class="home-page">
+<body id="top" class="home-page">
 <header class="site-nav">
   <div class="container">
     <div class="logo">
@@ -31,7 +32,7 @@
     <nav>
       <ul class="menu">
         <li><a href="/Home/index.html" class="active">Trang Chủ</a></li>
-        <li><a href="/Home/GioiThieu.html">Trung Tâm Dịch Vụ</a></li>
+        <li><a href="/Home/GioiThieu.html">Top Phim</a></li>
         <li><a href="/Home/Phim.html">Phim</a></li>
       </ul>
     </nav>
@@ -91,15 +92,97 @@
   </div>
 </section>
 
+<section class="home-interest" aria-labelledby="homeInterestTitle">
+  <div class="container">
+    <h2 id="homeInterestTitle" class="home-interest__title">Bạn đang quan tâm gì?</h2>
+    <div class="home-interest__list" role="list" aria-label="Thể loại phim phổ biến">
+      <a class="home-interest__chip" role="listitem" href="/Home/Phim.html" aria-label="Xem phim Hành Động">Hành Động</a>
+      <a class="home-interest__chip" role="listitem" href="/Home/Phim.html" aria-label="Xem phim Tình Cảm">Tình Cảm</a>
+      <a class="home-interest__chip" role="listitem" href="/Home/Phim.html" aria-label="Xem phim Kinh Dị">Kinh Dị</a>
+      <a class="home-interest__chip" role="listitem" href="/Home/Phim.html" aria-label="Xem phim Viễn Tưởng">Viễn Tưởng</a>
+      <a class="home-interest__chip" role="listitem" href="/Home/Phim.html" aria-label="Xem phim Hoạt Hình">Hoạt Hình</a>
+      <a class="home-interest__chip" role="listitem" href="/Home/Phim.html" aria-label="Xem phim Hài Hước">Hài Hước</a>
+    </div>
+  </div>
+</section>
+
 <section class="featured-products">
   <div class="container">
-    <div class="section-heading">
-      <p class="eyebrow">Đang Chiếu</p>
-      <h2 class="section-title">Các Phim Khởi Chiếu</h2>
-    </div>
-    <div class="products-grid" id="homeProductsGrid">
-      <!-- K.Long-note: sản phẩm sẽ được thêm vào đây bằng JavaScript -->
-    </div>
+    <!-- Hàng 1: Phim Hot -->
+    <section class="home-movie-row" data-home-movie-row aria-labelledby="homeMoviesHotTitle">
+      <div class="section-heading home-movie-row__heading">
+        <p class="eyebrow">Được Yêu Thích</p>
+        <h2 class="section-title" id="homeMoviesHotTitle">Phim Hot</h2>
+      </div>
+      <div class="home-movie-row__carousel">
+        <button type="button" class="home-movie-row__arrow home-movie-row__arrow--prev" data-home-carousel-direction="-1" aria-label="Xem phim Hot trước" aria-controls="homeMoviesHotViewport">
+          <i class="fas fa-chevron-left" aria-hidden="true"></i>
+        </button>
+        <div class="home-movie-row__viewport" id="homeMoviesHotViewport" data-home-movie-viewport role="region" aria-label="Danh sách Phim Hot" tabindex="0">
+          <div class="products-grid home-movie-row__track" data-home-movie-track role="list"></div>
+        </div>
+        <button type="button" class="home-movie-row__arrow home-movie-row__arrow--next" data-home-carousel-direction="1" aria-label="Xem phim Hot tiếp theo" aria-controls="homeMoviesHotViewport">
+          <i class="fas fa-chevron-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- Hàng 2: Mới Cập Nhật -->
+    <section class="home-movie-row" data-home-movie-row aria-labelledby="homeMoviesNewTitle">
+      <div class="section-heading home-movie-row__heading">
+        <p class="eyebrow">Vừa Lên Sóng</p>
+        <h2 class="section-title" id="homeMoviesNewTitle">Mới Cập Nhật</h2>
+      </div>
+      <div class="home-movie-row__carousel">
+        <button type="button" class="home-movie-row__arrow home-movie-row__arrow--prev" data-home-carousel-direction="-1" aria-label="Xem phim Mới Cập Nhật trước" aria-controls="homeMoviesNewViewport">
+          <i class="fas fa-chevron-left" aria-hidden="true"></i>
+        </button>
+        <div class="home-movie-row__viewport" id="homeMoviesNewViewport" data-home-movie-viewport role="region" aria-label="Danh sách phim Mới Cập Nhật" tabindex="0">
+          <div class="products-grid home-movie-row__track" data-home-movie-track role="list"></div>
+        </div>
+        <button type="button" class="home-movie-row__arrow home-movie-row__arrow--next" data-home-carousel-direction="1" aria-label="Xem phim Mới Cập Nhật tiếp theo" aria-controls="homeMoviesNewViewport">
+          <i class="fas fa-chevron-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- Hàng 3: Hành Động -->
+    <section class="home-movie-row" data-home-movie-row aria-labelledby="homeMoviesActionTitle">
+      <div class="section-heading home-movie-row__heading">
+        <p class="eyebrow">Nhịp Độ Cao</p>
+        <h2 class="section-title" id="homeMoviesActionTitle">Hành Động</h2>
+      </div>
+      <div class="home-movie-row__carousel">
+        <button type="button" class="home-movie-row__arrow home-movie-row__arrow--prev" data-home-carousel-direction="-1" aria-label="Xem phim Hành Động trước" aria-controls="homeMoviesActionViewport">
+          <i class="fas fa-chevron-left" aria-hidden="true"></i>
+        </button>
+        <div class="home-movie-row__viewport" id="homeMoviesActionViewport" data-home-movie-viewport role="region" aria-label="Danh sách phim Hành Động" tabindex="0">
+          <div class="products-grid home-movie-row__track" data-home-movie-track role="list"></div>
+        </div>
+        <button type="button" class="home-movie-row__arrow home-movie-row__arrow--next" data-home-carousel-direction="1" aria-label="Xem phim Hành Động tiếp theo" aria-controls="homeMoviesActionViewport">
+          <i class="fas fa-chevron-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- Hàng 4: Tình Cảm -->
+    <section class="home-movie-row" data-home-movie-row aria-labelledby="homeMoviesRomanceTitle">
+      <div class="section-heading home-movie-row__heading">
+        <p class="eyebrow">Cảm Xúc</p>
+        <h2 class="section-title" id="homeMoviesRomanceTitle">Tình Cảm</h2>
+      </div>
+      <div class="home-movie-row__carousel">
+        <button type="button" class="home-movie-row__arrow home-movie-row__arrow--prev" data-home-carousel-direction="-1" aria-label="Xem phim Tình Cảm trước" aria-controls="homeMoviesRomanceViewport">
+          <i class="fas fa-chevron-left" aria-hidden="true"></i>
+        </button>
+        <div class="home-movie-row__viewport" id="homeMoviesRomanceViewport" data-home-movie-viewport role="region" aria-label="Danh sách phim Tình Cảm" tabindex="0">
+          <div class="products-grid home-movie-row__track" data-home-movie-track role="list"></div>
+        </div>
+        <button type="button" class="home-movie-row__arrow home-movie-row__arrow--next" data-home-carousel-direction="1" aria-label="Xem phim Tình Cảm tiếp theo" aria-controls="homeMoviesRomanceViewport">
+          <i class="fas fa-chevron-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
 
     <div class="view-all">
       <a href="/Home/Phim.html" class="btn">Xem Tất Cả Phim</a>
@@ -118,6 +201,11 @@
     </div>
   </div>
 </section>
+
+<a class="home-back-to-top" href="#top" aria-label="Trở về đầu trang">
+  <i class="fas fa-arrow-up" aria-hidden="true"></i>
+  <span>ĐẦU TRANG</span>
+</a>
 
 <footer>
   <div class="container">
@@ -226,17 +314,28 @@
     // 1) Lấy dữ liệu phim thật từ API thay vì mảng hard-code
     async function loadSlides() {
       try {
-        const res = await fetch('/api/movies');
+        const res = await fetch('/api/movies', {
+          credentials: 'same-origin',
+          headers: { Accept: 'application/json' }
+        });
         if (!res.ok) throw new Error('API movies lỗi ' + res.status);
         const list = await res.json();
+        if (!Array.isArray(list)) throw new Error('API movies không trả về mảng dữ liệu');
 
         const today = new Date();
         today.setHours(0, 0, 0, 0);
 
         const dangChieu = list.filter(m => {
-          if (!m.NgayChieu) return false;
-          const [dd, mm, yyyy] = m.NgayChieu.split('/');
-          const premiere = new Date(`${yyyy}-${mm}-${dd}`);
+          const releaseDate = m.NgayKhoiChieu ?? m.NgayChieu ?? m.premiere;
+          if (!releaseDate) return false;
+          const raw = String(releaseDate).trim();
+          const premiere = raw.includes('/')
+            ? (() => {
+                const [day, month, year] = raw.split('/').map(Number);
+                return new Date(year, month - 1, day);
+              })()
+            : new Date(raw);
+          if (Number.isNaN(premiere.getTime())) return false;
           premiere.setHours(0, 0, 0, 0);
           return premiere <= today;
         });

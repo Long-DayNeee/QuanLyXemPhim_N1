@@ -26,8 +26,8 @@ public class AuthService {
         this.passwordEncoder = new BCryptPasswordEncoder();
     }
 
-    public User login(String username, String password) {
-        User user = authRepository.findByUsername(username).orElse(null);
+    public User login(String identifier, String password) {
+        User user = findUserByIdentifier(identifier).orElse(null);
         if (user == null || !passwordMatches(password, user.getPassword())) {
             return null;
         }
@@ -38,8 +38,8 @@ public class AuthService {
         return user;
     }
 
-    public AdminAccount loginAdmin(String username, String password) {
-        AdminAccount admin = adminAccountRepository.findByUsername(username).orElse(null);
+    public AdminAccount loginAdmin(String identifier, String password) {
+        AdminAccount admin = findAdminByIdentifier(identifier).orElse(null);
         if (admin == null || !passwordMatches(password, admin.getPassword())) {
             return null;
         }
@@ -228,6 +228,26 @@ public class AuthService {
             throw new IllegalArgumentException("Password is required");
         }
         user.setPassword(passwordEncoder.encode(user.getPassword()));
+    }
+
+    /**
+     * An identifier containing '@' is treated as an email; every other value
+     * is looked up as a username. This keeps the two database queries distinct.
+     */
+    private Optional<User> findUserByIdentifier(String identifier) {
+        return isEmailIdentifier(identifier)
+                ? authRepository.findByEmail(identifier)
+                : authRepository.findByUsername(identifier);
+    }
+
+    private Optional<AdminAccount> findAdminByIdentifier(String identifier) {
+        return isEmailIdentifier(identifier)
+                ? adminAccountRepository.findByEmail(identifier)
+                : adminAccountRepository.findByUsername(identifier);
+    }
+
+    private boolean isEmailIdentifier(String identifier) {
+        return identifier != null && identifier.contains("@");
     }
 
     private boolean passwordMatches(String rawPassword, String storedPassword) {

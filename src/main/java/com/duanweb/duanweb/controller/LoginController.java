@@ -37,14 +37,14 @@ public class LoginController {
 
     @PostMapping("/login")
     public String login(
-            @RequestParam(required = false) String username,
+            @RequestParam(required = false) String identifier,
             @RequestParam(required = false) String password,
             HttpServletRequest request) {
 
-        username = username == null ? "" : username.trim();
+        identifier = identifier == null ? "" : identifier.trim();
         password = password == null ? "" : password.trim();
 
-        if (username.isEmpty() || password.isEmpty()) {
+        if (identifier.isEmpty() || password.isEmpty()) {
             return "redirect:/Login/login.html?error="
                     + encode("Vui lòng nhập đầy đủ thông tin!");
         }
@@ -53,7 +53,7 @@ public class LoginController {
         // Đăng nhập bảng USER
         //======================
 
-        User user = authService.login(username, password);
+        User user = authService.login(identifier, password);
 
         if (user != null) {
             HttpSession session = createAuthenticatedSession(request);
@@ -80,7 +80,7 @@ public class LoginController {
         // Đăng nhập bảng ADMINACCOUNT
         //=========================
 
-        AdminAccount admin = authService.loginAdmin(username, password);
+        AdminAccount admin = authService.loginAdmin(identifier, password);
 
         if (admin != null) {
             HttpSession session = createAuthenticatedSession(request);
@@ -98,7 +98,7 @@ public class LoginController {
         }
 
         return "redirect:/Login/login.html?error="
-                + encode("Sai tên đăng nhập hoặc mật khẩu!");
+                + encode("Sai Email hoặc Tên đăng nhập, hoặc mật khẩu!");
     }
 
     private HttpSession createAuthenticatedSession(HttpServletRequest request) {

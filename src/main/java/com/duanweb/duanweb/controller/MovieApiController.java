@@ -95,7 +95,7 @@ public class MovieApiController {
 
     private ResponseEntity<Map<String, Object>> createMovie(HttpServletRequest req) throws IOException {
         MovieData data = readMovieData(req, 0);
-        if (!StringUtils.hasText(data.tieuDe())) {
+        if (!StringUtils.hasText(data.getTieuDe())) {
             return ResponseEntity.badRequest().body(Map.of("error", "Missing title"));
         }
         Integer id = movieApiService.create(data);
@@ -107,7 +107,7 @@ public class MovieApiController {
             return ResponseEntity.badRequest().body(Map.of("error", "Missing id"));
         }
         MovieData data = readMovieData(req, movieId);
-        if (!StringUtils.hasText(data.tieuDe())) {
+        if (!StringUtils.hasText(data.getTieuDe())) {
             return ResponseEntity.badRequest().body(Map.of("error", "Missing title"));
         }
         movieApiService.update(movieId, data);

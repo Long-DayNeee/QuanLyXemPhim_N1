@@ -12,6 +12,8 @@ public interface AuthRepository extends JpaRepository<User, Integer> {
 
     Optional<User> findByUsername(String username);
 
+    Optional<User> findByEmail(String email);
+
     boolean existsByUsernameOrEmail(String username, String email);
 
     boolean existsByEmailAndIdNot(String email, Integer id);

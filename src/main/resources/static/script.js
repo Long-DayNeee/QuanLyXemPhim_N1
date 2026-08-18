@@ -662,6 +662,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const filterBtns = document.querySelectorAll(".filter-btn");
 
   const products = [];
+  let movieLoadFailed = false;
   // Product data
   // const products = [
   //   {
@@ -1015,52 +1016,122 @@ document.addEventListener("DOMContentLoaded", async () => {
   // }
 
   function displayProducts(items) {
-    const productsContainer = document.getElementById("productsContainer") || document.getElementById("homeProductsGrid");
-    if (!productsContainer) return;
+    const productsContainer = document.getElementById("productsContainer");
+    const homeMovieRows = Array.from(document.querySelectorAll("[data-home-movie-row]"));
+    if (!productsContainer && homeMovieRows.length === 0) return;
 
-    productsContainer.innerHTML = "";
+    const renderMovieCards = (container, movies, isHomeMovieCarousel) => {
+      container.innerHTML = "";
 
-    items.forEach((product) => {
-      const productElement = document.createElement("div");
-      productElement.classList.add("product-card");
-      productElement.setAttribute("data-aos", "fade-up");
-      productElement.setAttribute("data-category", product.category.join(" "));
+      movies.forEach((product) => {
+        const productElement = document.createElement("div");
+        productElement.classList.add("product-card");
+        productElement.setAttribute("data-aos", "fade-up");
+        productElement.setAttribute("data-category", product.category.join(" "));
+        if (isHomeMovieCarousel) {
+          productElement.classList.add("home-movie-card");
+          productElement.setAttribute("role", "listitem");
+        }
 
-      productElement.innerHTML = `
-                <div class="product-image">
-                    <img src="${product.image}" alt="${product.name}">
-                </div>
-                <div class="product-info">
-                    <h3>${product.name}</h3>
-                    <p class="price">${product.price}</p>
-                    <p class="description">${product.description}</p>
-                    <a href="/ChiTietSanPham.html?movieId=${product.id}" class="btn-secondary">Xem Chi Tiết</a>
-                </div>
-            `;
+        productElement.innerHTML = `
+                  <div class="product-image">
+                      <img src="${product.image}" alt="${product.name}" loading="lazy" decoding="async">
+                      ${isHomeMovieCarousel ? `
+                        <span class="movie-card-subtitle">SUB</span>
+                        <div class="movie-card-hover-info" aria-hidden="true">
+                          <strong>${product.name}</strong>
+                          <span>${product.description}</span>
+                          <span class="movie-card-hover-info__action">Xem chi tiết</span>
+                        </div>` : ""}
+                  </div>
+                  <div class="product-info">
+                      <h3>${product.name}</h3>
+                      ${isHomeMovieCarousel ? `<p class="movie-card-origin">${product.origin}</p>` : ""}
+                      <p class="price">${product.price}</p>
+                      <p class="description">${product.description}</p>
+                      <a href="/ChiTietSanPham.html?movieId=${product.id}" class="btn-secondary">Xem Chi Tiết</a>
+                  </div>
+              `;
 
-      productsContainer.appendChild(productElement);
-    });
+        container.appendChild(productElement);
+      });
+    };
+
+    if (productsContainer) {
+      renderMovieCards(productsContainer, items, false);
+    }
+
+    if (homeMovieRows.length > 0) {
+      // One shared mock array for all four Home carousels; do not mutate `products`.
+      const carouselRepeatCount = Math.max(3, Math.ceil(12 / Math.max(items.length, 1)));
+      const carouselMovies = Array.from({ length: carouselRepeatCount }, () => items).flat();
+      homeMovieRows.forEach((row) => {
+        const track = row.querySelector("[data-home-movie-track]");
+        if (track) renderMovieCards(track, carouselMovies, true);
+      });
+    }
 
     observeVisibleCards();
   }
 
+  function showMovieLoadError() {
+    const containers = [
+      document.getElementById("productsContainer"),
+      ...document.querySelectorAll("[data-home-movie-track]")
+    ].filter(Boolean);
+
+    containers.forEach((container) => {
+      container.innerHTML = '<p class="movie-load-error" role="alert">Không thể tải danh sách phim. Vui lòng thử lại.</p>';
+    });
+  }
+
+  function parseMoviePremiere(value) {
+    if (!value) return null;
+
+    const raw = String(value).trim();
+    if (raw.includes('/')) {
+      const [day, month, year] = raw.split('/').map(Number);
+      const date = new Date(year, month - 1, day);
+      return Number.isNaN(date.getTime()) ? null : date;
+    }
+
+    const date = new Date(raw);
+    return Number.isNaN(date.getTime()) ? null : date;
+  }
+
   async function fetchMovies() {
+    movieLoadFailed = false;
     try {
-      const res = await fetch('/api/movies');
+      const res = await fetch('/api/movies', {
+        credentials: 'same-origin',
+        headers: { Accept: 'application/json' }
+      });
+
+      if (!res.ok) {
+        const detail = await res.text();
+        throw new Error(`GET /api/movies failed (${res.status}): ${detail}`);
+      }
+
       const list = await res.json();
+      if (!Array.isArray(list)) {
+        throw new Error('GET /api/movies did not return an array.');
+      }
 
       const today = new Date();
       today.setHours(0, 0, 0, 0);
 
       products.length = 0;
       list.forEach(m => {
-        const cats = [];
-        if (m.NgayChieu) {
-          // const premiere = new Date(m.NgayChieu);
-          const [dd, mm, yyyy] = m.NgayChieu.split('/');
-          const premiere = new Date(`${yyyy}-${mm}-${dd}`);
-          premiere.setHours(0, 0, 0, 0);
+        const movieId = m.MovieID ?? m.movieId ?? m.id;
+        if (movieId == null) {
+          console.warn('Bỏ qua phim không có mã định danh:', m);
+          return;
+        }
 
+        const cats = [];
+        const premiere = parseMoviePremiere(m.NgayKhoiChieu ?? m.NgayChieu ?? m.premiere);
+        if (premiere) {
+          premiere.setHours(0, 0, 0, 0);
           cats.push(premiere <= today ? 'DangChieu' : 'SapChieu');
         } else {
           cats.push('SapChieu');  // hoặc không push gì
@@ -1068,11 +1139,12 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (parseInt(m.DoTuoi, 10) === 0) cats.push('KhongGioiHan');
 
         products.push({
-          id: m.MovieID,
-          name: m.TieuDe,
-          price: (+m.GiaVe).toLocaleString('vi-VN') + 'đ',
-          image: m.PosterUrl || '/api/placeholder?width=300',
-          description: '<b>Độ tuổi:</b> ' + (m.DoTuoi || '—'),
+          id: movieId,
+          name: m.TieuDe ?? m.title ?? 'Chưa có tiêu đề',
+          price: Number(m.GiaVe ?? m.price ?? 0).toLocaleString('vi-VN') + 'đ',
+          image: m.PosterUrl || m.posterUrl || '/api/placeholder?width=300',
+          origin: m.QuocGia ?? m.country ?? m.NgonNgu ?? 'Đang cập nhật',
+          description: '<b>Độ tuổi:</b> ' + (m.DoTuoi ?? m.ageRate ?? '—'),
           trailerID: m.TrailerID || m.Trailer_ID || m.trailerID || '',
           features: [
             `Đạo diễn: ${m.DaoDien}`,
@@ -1085,6 +1157,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
       });
     } catch (e) {
+      movieLoadFailed = true;
+      products.length = 0;
+      showMovieLoadError();
       console.error('fetchMovies lỗi:', e);
     }
   }
@@ -1096,6 +1171,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   let searchTerm = "";
 
   function applyMovieFilters() {
+    if (movieLoadFailed) return;
+
     const query = searchTerm.trim().toLocaleLowerCase("vi");
     const filtered = products.filter(product => {
       const categories = Array.isArray(product.category) ? product.category : [product.category];
@@ -1749,4 +1826,70 @@ function attachBookingEvents() {
 document.addEventListener('DOMContentLoaded', () => {
   const movieId = new URLSearchParams(location.search).get('movieId');
   if (movieId) loadMovieDetails(movieId);
+});
+
+/* Four independent Home carousels. Each control resolves its own row before scrolling. */
+document.addEventListener("DOMContentLoaded", () => {
+  const movieRows = Array.from(document.querySelectorAll("[data-home-movie-row]"));
+  if (movieRows.length === 0) return;
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const updateControls = (row) => {
+    const viewport = row.querySelector("[data-home-movie-viewport]");
+    const previousButton = row.querySelector('[data-home-carousel-direction="-1"]');
+    const nextButton = row.querySelector('[data-home-carousel-direction="1"]');
+    if (!viewport || !previousButton || !nextButton) return;
+
+    const maxScrollLeft = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+    const hasOverflow = maxScrollLeft > 2;
+    row.classList.toggle("has-movie-overflow", hasOverflow);
+    previousButton.disabled = !hasOverflow || viewport.scrollLeft <= 2;
+    nextButton.disabled = !hasOverflow || viewport.scrollLeft >= maxScrollLeft - 2;
+  };
+
+  document.addEventListener("click", (event) => {
+    const control = event.target instanceof Element
+      ? event.target.closest("[data-home-carousel-direction]")
+      : null;
+    if (!control || control.disabled) return;
+
+    const row = control.closest("[data-home-movie-row]");
+    const viewport = row?.querySelector("[data-home-movie-viewport]");
+    const direction = Number(control.dataset.homeCarouselDirection);
+    if (!row || !viewport || !Number.isFinite(direction)) return;
+
+    viewport.scrollBy({
+      left: Math.max(260, Math.round(viewport.clientWidth * 0.88)) * direction,
+      behavior: prefersReducedMotion.matches ? "auto" : "smooth"
+    });
+  });
+
+  movieRows.forEach((row) => {
+    const viewport = row.querySelector("[data-home-movie-viewport]");
+    const track = row.querySelector("[data-home-movie-track]");
+    if (!viewport || !track) return;
+
+    viewport.addEventListener("scroll", () => updateControls(row), { passive: true });
+    new MutationObserver(() => window.requestAnimationFrame(() => updateControls(row)))
+      .observe(track, { childList: true });
+
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(() => updateControls(row)).observe(viewport);
+    } else {
+      window.addEventListener("resize", () => updateControls(row));
+    }
+
+    viewport.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      const direction = event.key === "ArrowLeft" ? -1 : 1;
+      viewport.scrollBy({
+        left: Math.max(260, Math.round(viewport.clientWidth * 0.88)) * direction,
+        behavior: prefersReducedMotion.matches ? "auto" : "smooth"
+      });
+    });
+
+    updateControls(row);
+  });
 });
