@@ -2995,11 +2995,11 @@
 }
 
 body {
-  font-family: 'DM Sans', system-ui, sans-serif;
+  font-family: var(--app-font);
 }
 
 h1, h2, h3, .DanhHieu {
-  font-family: 'Playfair Display', Georgia, serif !important;
+  font-family: var(--app-font) !important;
 }
 
 /* --- Banner đầu trang --- */
@@ -3137,7 +3137,7 @@ h1, h2, h3, .DanhHieu {
 .hero p {
   color: #ede9e4 !important;
   text-shadow: none;
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--app-font);
 }
 .hero .btn,
 .hero .btn-secondary {
@@ -3321,7 +3321,7 @@ h1, h2, h3, .DanhHieu {
   animation: fadeIn 0.8s ease-out both;
 }
 .movie-hero-title {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--app-font);
   font-weight: 700;
   font-size: clamp(2.4rem, 6vw, 4.5rem);
   line-height: 1.1;
@@ -3398,7 +3398,7 @@ h1, h2, h3, .DanhHieu {
   cursor: pointer;
   font-size: 0.7rem;
   font-weight: 600;
-  font-family: "DM Sans", sans-serif;
+  font-family: var(--app-font);
   color: rgba(255, 255, 255, 0.35);
   letter-spacing: 1px;
   display: flex;
@@ -4083,4 +4083,84 @@ h1, h2, h3, .DanhHieu {
         border-left: 0;
         border-top: 1px solid rgba(255, 255, 255, .08);
     }
+}
+
+/* Phân trang danh sách phim. */
+#productsContainer {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.movie-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 42px auto 0;
+}
+
+.movie-pagination[hidden] {
+  display: none;
+}
+
+.movie-pagination__button {
+  min-width: 40px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  color: #ede9e4;
+  background: rgba(255, 255, 255, 0.07);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.movie-pagination__button:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.14);
+  transform: translateY(-2px);
+}
+
+.movie-pagination__button.is-active {
+  border-color: #e50914;
+  color: #fff;
+  background: #e50914;
+  box-shadow: 0 8px 20px rgba(229, 9, 20, 0.32);
+}
+
+.movie-pagination__button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.movie-pagination__ellipsis {
+  min-width: 24px;
+  color: rgba(237, 233, 228, 0.58);
+  text-align: center;
+}
+
+@media (max-width: 1023px) {
+  #productsContainer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  #productsContainer {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .movie-pagination {
+    gap: 6px;
+    margin-top: 32px;
+  }
+
+  .movie-pagination__button {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 10px;
+  }
 }

@@ -1,0 +1,47 @@
+/* Nền tảng hiển thị dùng chung cho toàn bộ giao diện EVL. */
+:root {
+  --app-font: "Inter", "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --app-background: #141414;
+  --app-text: #ffffff;
+  --app-text-muted: #b3b3b3;
+  color-scheme: dark;
+}
+
+html {
+  background-color: var(--app-background);
+  font-family: var(--app-font);
+  text-rendering: optimizeLegibility;
+}
+
+body:not(.receipt-page) {
+  background-color: var(--app-background);
+  color: var(--app-text);
+  font-family: var(--app-font) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body:not(.receipt-page) :where(button, input, select, textarea) {
+  font-family: inherit;
+}
+
+body:not(.receipt-page) :where(h1, h2, h3, h4, h5, h6) {
+  color: var(--app-text);
+  font-family: var(--app-font) !important;
+  font-weight: 700;
+}
+
+body:not(.receipt-page) :where(p:not([class]), .text-muted, .description) {
+  color: var(--app-text-muted);
+}
+
+body:not(.receipt-page) :where(input, select, textarea) {
+  color: var(--app-text);
+}
+
+/* Hóa đơn là biểu mẫu in nên tiếp tục dùng nền sáng và typography riêng. */
+body.receipt-page {
+  background: #ffffff;
+  color: #000000;
+  color-scheme: light;
+}

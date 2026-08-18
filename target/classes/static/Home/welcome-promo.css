@@ -1,0 +1,235 @@
+:root {
+  --welcome-promo-bg: #141414;
+  --welcome-promo-surface: #181818;
+  --welcome-promo-elevated: #232323;
+  --welcome-promo-border: #404040;
+  --welcome-promo-text: #ffffff;
+  --welcome-promo-muted: #b3b3b3;
+  --welcome-promo-red: #e50914;
+  --welcome-promo-red-hover: #f40612;
+}
+
+body.welcome-promo-open {
+  overflow: hidden;
+}
+
+.welcome-promo[hidden] {
+  display: none !important;
+}
+
+.welcome-promo {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.welcome-promo.is-visible {
+  opacity: 1;
+}
+
+.welcome-promo__dialog {
+  position: relative;
+  width: min(100%, 760px);
+  overflow: hidden;
+  border: 1px solid var(--welcome-promo-border);
+  border-radius: 4px;
+  color: var(--welcome-promo-text);
+  background: var(--welcome-promo-surface);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+  font-family: var(--app-font);
+  transform: translateY(20px) scale(0.98);
+  transition: transform 0.22s ease;
+}
+
+.welcome-promo.is-visible .welcome-promo__dialog {
+  animation: welcome-promo-enter 0.28s ease-out both;
+  transform: translateY(0) scale(1);
+}
+
+.welcome-promo__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 4px;
+  color: var(--welcome-promo-text);
+  background: rgba(20, 20, 20, 0.82);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.welcome-promo__close:hover {
+  border-color: var(--welcome-promo-text);
+  background: var(--welcome-promo-elevated);
+  transform: scale(1.05);
+}
+
+.welcome-promo__close:focus-visible,
+.welcome-promo__action:focus-visible {
+  outline: 2px solid var(--welcome-promo-text);
+  outline-offset: 3px;
+}
+
+.welcome-promo__media {
+  position: relative;
+  height: clamp(210px, 36vw, 330px);
+  overflow: hidden;
+  background: var(--welcome-promo-elevated);
+}
+
+.welcome-promo__media::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.04) 20%, var(--welcome-promo-surface) 100%);
+}
+
+.welcome-promo__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.welcome-promo__content {
+  padding: 0 clamp(24px, 5vw, 44px) clamp(28px, 5vw, 42px);
+  margin-top: -16px;
+}
+
+.welcome-promo__eyebrow {
+  margin: 0 0 8px;
+  color: var(--welcome-promo-red);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.welcome-promo__title {
+  margin: 0;
+  color: var(--welcome-promo-text);
+  font-family: var(--app-font) !important;
+  font-size: clamp(1.75rem, 4vw, 2.45rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.welcome-promo__description {
+  max-width: 590px;
+  margin: 14px 0 0;
+  color: var(--welcome-promo-muted);
+  font-size: 0.975rem;
+  line-height: 1.6;
+}
+
+.welcome-promo__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.welcome-promo__action {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 20px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.welcome-promo__action:hover {
+  transform: translateY(-1px);
+}
+
+.welcome-promo__action--primary {
+  color: var(--welcome-promo-text);
+  background: var(--welcome-promo-red);
+}
+
+.welcome-promo__action--primary:hover {
+  background: var(--welcome-promo-red-hover);
+}
+
+.welcome-promo__action--secondary {
+  border-color: #808080;
+  color: var(--welcome-promo-text);
+  background: transparent;
+}
+
+.welcome-promo__action--secondary:hover {
+  border-color: var(--welcome-promo-text);
+  background: var(--welcome-promo-elevated);
+}
+
+@keyframes welcome-promo-enter {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 560px) {
+  .welcome-promo {
+    padding: 14px;
+  }
+
+  .welcome-promo__media {
+    height: 210px;
+  }
+
+  .welcome-promo__content {
+    padding: 0 22px 28px;
+  }
+
+  .welcome-promo__actions {
+    flex-direction: column;
+  }
+
+  .welcome-promo__action {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-promo,
+  .welcome-promo__dialog,
+  .welcome-promo__action,
+  .welcome-promo__close {
+    transition: none;
+  }
+
+  .welcome-promo.is-visible .welcome-promo__dialog {
+    animation: none;
+  }
+}

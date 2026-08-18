@@ -1,0 +1,4166 @@
+/*!*!*!* ============================================================*!*!*/
+/*!*!*   cinema-theme.css*!*!*/
+/*!*!*   Theme lấy từ cinema-app-frontend, CHỈ áp dụng cho Phim.html*!*!*/
+/*!*!*   (chỉ có tác dụng khi file này được <link> vào trang này)*!*!*/
+/*!*!*   ============================================================ *!*!*!*/
+
+/*!*!*@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap');*!*!*/
+
+/*!*!*!* --- Ghi đè biến màu gốc bằng bảng màu cinema-app (cả light & dark toggle) --- *!*!*!*/
+/*!*!*:root,*!*!*/
+/*!*!*[data-theme="dark"] {*!*!*/
+/*!*!*  --primary-color: #d4a44c;      !* gold *!*!*!*/
+/*!*!*  --secondary-color: #c0162e;    !* red *!*!*!*/
+/*!*!*  --accent-color: #f0c96b;       !* gold light *!*!*!*/
+/*!*!*  --light-color: #10101c;        !* surface *!*!*!*/
+/*!*!*  --dark-color: #ede9e4;         !* text chính *!*!*!*/
+/*!*!*  --text-color: #7a7a90;         !* text phụ / muted *!*!*!*/
+/*!*!*  --bg-color: #07070e;*!*!*/
+/*!*!*  --card-bg: #10101c;*!*!*/
+/*!*!*  --header-bg: #07070ecc;*!*!*/
+/*!*!*  --footer-bg: #07070e;*!*!*/
+/*!*!*  --footer-text: #ede9e4;*!*!*/
+/*!*!*  --footer-link: #7a7a90;*!*!*/
+/*!*!*  --border-color: rgba(255,255,255,0.07);*!*!*/
+/*!*!*  --shadow-color: rgba(0,0,0,0.5);*!*!*/
+/*!*!*  --box-shadow: 0 10px 30px rgba(0,0,0,0.45);*!*!*/
+/*!*!*  --banner-text-color: #ede9e4;*!*!*/
+/*!*!*}*!*!*/
+
+/*!*!*body {*!*!*/
+/*!*!*  font-family: 'DM Sans', system-ui, sans-serif;*!*!*/
+/*!*!*}*!*!*/
+
+/*!*!*h1, h2, h3, .DanhHieu {*!*!*/
+/*!*!*  font-family: 'Playfair Display', Georgia, serif !important;*!*!*/
+/*!*!*}*!*!*/
+
+/*!*!*!* --- Banner đầu trang --- *!*!*!*/
+/*!*!*.page-banner {*!*!*/
+/*!*!*  background: linear-gradient(to bottom, rgba(7,7,14,0.4), #07070e), #10101c;*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.page-banner h1,*!*!*/
+/*!*!*.page-banner p {*!*!*/
+/*!*!*  color: #ede9e4 !important;*!*!*/
+/*!*!*}*!*!*/
+
+/*!*!*!* --- Bộ lọc thể loại --- *!*!*!*/
+/*!*!*.filter-btn {*!*!*/
+/*!*!*  border-color: rgba(255,255,255,0.15);*!*!*/
+/*!*!*  color: #ede9e4;*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.filter-btn:hover,*!*!*/
+/*!*!*.filter-btn.active {*!*!*/
+/*!*!*  color: #fff;*!*!*/
+/*!*!*}*!*!*/
+
+/*!*!*!* --- Thẻ phim (product-card) --- *!*!*!*/
+/*!*!*.product-card {*!*!*/
+/*!*!*  background-color: #10101c;*!*!*/
+/*!*!*  border: 1px solid rgba(255,255,255,0.07);*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.product-card::before {*!*!*/
+/*!*!*  background: linear-gradient(to right, #d4a44c, #c0162e);*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.product-info h3 {*!*!*/
+/*!*!*  color: #ede9e4;*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.product-info .price {*!*!*/
+/*!*!*  color: #d4a44c;*!*!*/
+/*!*!*  font-weight: 600;*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.product-info .description {*!*!*/
+/*!*!*  color: rgba(237,233,228,0.65);*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.product-info .btn-secondary {*!*!*/
+/*!*!*  background: #c0162e;*!*!*/
+/*!*!*  color: #fff;*!*!*/
+/*!*!*  border-radius: 999px;*!*!*/
+/*!*!*  border: none;*!*!*/
+/*!*!*  padding: 8px 18px;*!*!*/
+/*!*!*  transition: background 0.2s ease;*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.product-info .btn-secondary:hover {*!*!*/
+/*!*!*  background: #a11226;*!*!*/
+/*!*!*}*!*!*/
+
+/*!*!*!* --- Modal đặt vé (booking) --- *!*!*!*/
+/*!*!*.modal-content,*!*!*/
+/*!*!*#bookingModal .modal-content {*!*!*/
+/*!*!*  background-color: #10101c !important;*!*!*/
+/*!*!*  color: #ede9e4 !important;*!*!*/
+/*!*!*  border: 1px solid rgba(255,255,255,0.08);*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.modal-content h2 {*!*!*/
+/*!*!*  color: #ede9e4;*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.modal-content .close {*!*!*/
+/*!*!*  color: #7a7a90;*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.modal-content .close:hover {*!*!*/
+/*!*!*  color: #ede9e4;*!*!*/
+/*!*!*}*!*!*/
+
+/*!*!*!* Date tabs *!*!*!*/
+/*!*!*.date-tabs li {*!*!*/
+/*!*!*  background: #18182a;*!*!*/
+/*!*!*  color: #ede9e4;*!*!*/
+/*!*!*  border-color: transparent;*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.date-tabs li:hover {*!*!*/
+/*!*!*  background: #20203a;*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.date-tabs li.active {*!*!*/
+/*!*!*  background: #c0162e;*!*!*/
+/*!*!*  border-color: #c0162e;*!*!*/
+/*!*!*  color: #fff;*!*!*/
+/*!*!*}*!*!*/
+
+/*!*!*!* Suất chiếu *!*!*!*/
+/*!*!*.showtime-btn {*!*!*/
+/*!*!*  background: #18182a;*!*!*/
+/*!*!*  border: 1px solid rgba(255,255,255,0.08);*!*!*/
+/*!*!*  color: #ede9e4;*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.showtime-btn:hover,*!*!*/
+/*!*!*.showtime-btn.active,*!*!*/
+/*!*!*.showtime-btn.selected {*!*!*/
+/*!*!*  background: rgba(212,164,76,0.15);*!*!*/
+/*!*!*  border-color: #d4a44c;*!*!*/
+/*!*!*  color: #d4a44c;*!*!*/
+/*!*!*}*!*!*/
+
+/*!*!*!* Sơ đồ ghế *!*!*!*/
+/*!*!*.seat,*!*!*/
+/*!*!*#seat-map button {*!*!*/
+/*!*!*  background: #18182a;*!*!*/
+/*!*!*  color: #ede9e4;*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.seat.free { background: #18182a; }*!*!*/
+/*!*!*.seat.selected,*!*!*/
+/*!*!*#seat-map button.selected { background: #d4a44c; color: #07070e; }*!*!*/
+/*!*!*.seat.booked,*!*!*/
+/*!*!*#seat-map button.booked { background: #3a3a4a; color: #7a7a90; }*!*!*/
+/*!*!*.seat:hover:not(.booked):not(.selected) { background: rgba(212,164,76,0.25); }*!*!*/
+
+/*!*!*!* Form đặt vé *!*!*!*/
+/*!*!*#booking-form label { color: #ede9e4; }*!*!*/
+/*!*!*#booking-form input[type="number"],*!*!*/
+/*!*!*#booking-form input[readonly] {*!*!*/
+/*!*!*  background: #18182a;*!*!*/
+/*!*!*  border: 1px solid rgba(255,255,255,0.1);*!*!*/
+/*!*!*  color: #ede9e4;*!*!*/
+/*!*!*}*!*!*/
+/*!*!*#total_price { color: #d4a44c; }*!*!*/
+/*!*!*#booking-form button {*!*!*/
+/*!*!*  background: #c0162e;*!*!*/
+/*!*!*  border-radius: 999px;*!*!*/
+/*!*!*}*!*!*/
+/*!*!*#booking-form button:hover { background: #a11226; }*!*!*/
+
+/*!*!*!* ============================================================*!*!*/
+/*!*!*   Phần riêng cho index.html (trang chủ)*!*!*/
+/*!*!*   ============================================================ *!*!*!*/
+
+/*!*!*!* --- Hero banner đầu trang chủ --- *!*!*!*/
+/*!*!*.hero {*!*!*/
+/*!*!*  background: linear-gradient(to bottom, rgba(7,7,14,0.35), #07070e), #10101c;*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.hero h2,*!*!*/
+/*!*!*.hero p {*!*!*/
+/*!*!*  color: #ede9e4 !important;*!*!*/
+/*!*!*  text-shadow: none;*!*!*/
+/*!*!*  font-family: 'Playfair Display', Georgia, serif;*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.hero .btn,*!*!*/
+/*!*!*.hero .btn-secondary {*!*!*/
+/*!*!*  color: #fff !important;*!*!*/
+/*!*!*}*!*!*/
+
+/*!*!*!* --- Panel "Phim nổi bật" (ThongTinSanPhamNoiBat) --- *!*!*!*/
+/*!*!*.ThongTinSanPhamNoiBat {*!*!*/
+/*!*!*  background: #07070e;*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.SanPhamNoiBat-text {*!*!*/
+/*!*!*  background: rgba(16,16,28,0.92);*!*!*/
+/*!*!*  color: #ede9e4;*!*!*/
+/*!*!*  border: 1px solid rgba(255,255,255,0.07);*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.SanPhamNoiBat-text .subtitle {*!*!*/
+/*!*!*  color: #d4a44c;*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.SanPhamNoiBat-text .features li::before {*!*!*/
+/*!*!*  color: #d4a44c;*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.SanPhamNoiBat-text h3 {*!*!*/
+/*!*!*  color: #d4a44c;*!*!*/
+/*!*!*}*!*!*/
+
+/*!*!*!* --- Dấu ngoặc kép trang trí trong testimonial --- *!*!*!*/
+/*!*!*.testimonial-content::before {*!*!*/
+/*!*!*  color: rgba(212,164,76,0.25);*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.testimonial-content::after {*!*!*/
+/*!*!*  color: rgba(192,22,46,0.25);*!*!*/
+/*!*!*}*!*!*/
+
+/*!*!*!* --- Badge kiểu cinema-app (dùng cho movie-card & hero) --- *!*!*!*/
+/*!*!*.badge {*!*!*/
+/*!*!*  display: inline-flex;*!*!*/
+/*!*!*  align-items: center;*!*!*/
+/*!*!*  padding: 2px 10px;*!*!*/
+/*!*!*  border-radius: 4px;*!*!*/
+/*!*!*  font-size: 0.72rem;*!*!*/
+/*!*!*  font-weight: 600;*!*!*/
+/*!*!*  background: rgba(255,255,255,0.08);*!*!*/
+/*!*!*  color: rgba(237,233,228,0.75);*!*!*/
+/*!*!*  border: 1px solid rgba(255,255,255,0.1);*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.badge-gold {*!*!*/
+/*!*!*  background: rgba(212,164,76,0.15);*!*!*/
+/*!*!*  color: #d4a44c;*!*!*/
+/*!*!*  border-color: rgba(212,164,76,0.3);*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.badge-red {*!*!*/
+/*!*!*  background: rgba(192,22,46,0.2);*!*!*/
+/*!*!*  color: #f06070;*!*!*/
+/*!*!*  border-color: rgba(192,22,46,0.3);*!*!*/
+/*!*!*}*!*!*/
+
+/*!*!*!* --- Badge thể loại đè lên poster phim --- *!*!*!*/
+/*!*!*.movie-poster { position: relative; }*!*!*/
+/*!*!*.movie-badges {*!*!*/
+/*!*!*  position: absolute;*!*!*/
+/*!*!*  top: 10px;*!*!*/
+/*!*!*  left: 10px;*!*!*/
+/*!*!*  display: flex;*!*!*/
+/*!*!*  gap: 6px;*!*!*/
+/*!*!*  flex-wrap: wrap;*!*!*/
+/*!*!*  max-width: calc(100% - 20px);*!*!*/
+/*!*!*}*!*!*/
+
+/*!*!*!* --- Hàng meta (thời lượng / giá) trong movie-card --- *!*!*!*/
+/*!*!*.movie-meta-row {*!*!*/
+/*!*!*  display: flex;*!*!*/
+/*!*!*  align-items: center;*!*!*/
+/*!*!*  justify-content: space-between;*!*!*/
+/*!*!*  font-size: 0.85rem;*!*!*/
+/*!*!*  margin: 6px 0 12px;*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.movie-duration { color: #7a7a90; }*!*!*/
+/*!*!*.movie-price { color: #d4a44c; font-weight: 600; }*!*!*/
+
+/*!*!*!* --- Tiêu đề section kiểu eyebrow + heading (thay cho .section-title đơn) --- *!*!*!*/
+/*!*!*.section-heading {*!*!*/
+/*!*!*  display: flex;*!*!*/
+/*!*!*  align-items: baseline;*!*!*/
+/*!*!*  justify-content: space-between;*!*!*/
+/*!*!*  flex-wrap: wrap;*!*!*/
+/*!*!*  gap: 10px;*!*!*/
+/*!*!*  margin-bottom: 40px;*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.section-heading .eyebrow {*!*!*/
+/*!*!*  font-size: 0.75rem;*!*!*/
+/*!*!*  font-weight: 700;*!*!*/
+/*!*!*  letter-spacing: 0.12em;*!*!*/
+/*!*!*  text-transform: uppercase;*!*!*/
+/*!*!*  color: #d4a44c;*!*!*/
+/*!*!*  margin-bottom: 6px;*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.section-heading .section-title {*!*!*/
+/*!*!*  margin-bottom: 0;*!*!*/
+/*!*!*  text-align: left;*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.section-heading .section-title::after {*!*!*/
+/*!*!*  display: none;*!*!*/
+/*!*!*}*!*!*/
+
+/*!*!*!* --- Badge + nút CTA trong panel Hot phim (thay cho .subtitle) --- *!*!*!*/
+/*!*!*.hero-badges {*!*!*/
+/*!*!*  display: flex;*!*!*/
+/*!*!*  gap: 8px;*!*!*/
+/*!*!*  flex-wrap: wrap;*!*!*/
+/*!*!*  margin-bottom: 16px;*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.hero-cta {*!*!*/
+/*!*!*  display: flex;*!*!*/
+/*!*!*  align-items: center;*!*!*/
+/*!*!*  gap: 20px;*!*!*/
+/*!*!*  flex-wrap: wrap;*!*!*/
+/*!*!*  margin-top: 10px;*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.hero-cta h3 { margin: 0; color: #d4a44c; }*!*!*/
+
+/*!*!*!* ============================================================*!*!*/
+/*!*!*   Nav cố định + Hero full-màn-hình (giống HomeView của cinema-app)*!*!*/
+/*!*!*   Chỉ áp dụng cho index.html qua class .home-page trên <body>*!*!*/
+/*!*!*   ============================================================ *!*!*!*/
+
+/*!*!*.home-page header.site-nav {*!*!*/
+/*!*!*  position: fixed;*!*!*/
+/*!*!*  top: 0; left: 0; right: 0;*!*!*/
+/*!*!*  z-index: 1000;*!*!*/
+/*!*!*  background: linear-gradient(to bottom, rgba(7,7,14,0.95) 0%, rgba(7,7,14,0) 100%);*!*!*/
+/*!*!*  box-shadow: none;*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.home-page header.site-nav .menu a {*!*!*/
+/*!*!*  color: rgba(237,233,228,0.75);*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.home-page header.site-nav .menu a:hover,*!*!*/
+/*!*!*.home-page header.site-nav .menu a.active {*!*!*/
+/*!*!*  color: #ede9e4;*!*!*/
+/*!*!*}*!*!*/
+
+/*!*!*.movie-hero {*!*!*/
+/*!*!*  position: relative;*!*!*/
+/*!*!*  min-height: 100vh;*!*!*/
+/*!*!*  min-height: 100dvh;*!*!*/
+/*!*!*  overflow: hidden;*!*!*/
+/*!*!*  display: flex;*!*!*/
+/*!*!*  align-items: flex-end;*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.movie-hero-bg {*!*!*/
+/*!*!*  position: absolute;*!*!*/
+/*!*!*  inset: 0;*!*!*/
+/*!*!*  width: 100%;*!*!*/
+/*!*!*  height: 100%;*!*!*/
+/*!*!*  object-fit: cover;*!*!*/
+/*!*!*  animation: heroKenBurns 16s ease-out forwards;*!*!*/
+/*!*!*}*!*!*/
+/*!*!*@keyframes heroKenBurns {*!*!*/
+/*!*!*  from { transform: scale(1.12); }*!*!*/
+/*!*!*  to   { transform: scale(1); }*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.movie-hero-overlay {*!*!*/
+/*!*!*  position: absolute;*!*!*/
+/*!*!*  inset: 0;*!*!*/
+/*!*!*  background:*!*!*/
+/*!*!*    linear-gradient(to right, rgba(7,7,14,0.92) 0%, rgba(7,7,14,0.55) 50%, rgba(7,7,14,0.15) 100%),*!*!*/
+/*!*!*    linear-gradient(to top, #07070e 0%, transparent 45%);*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.movie-hero-content {*!*!*/
+/*!*!*  position: relative;*!*!*/
+/*!*!*  z-index: 2;*!*!*/
+/*!*!*  padding: 0 48px 80px;*!*!*/
+/*!*!*  max-width: 720px;*!*!*/
+/*!*!*}*!*!*/
+
+/*!*!*!* --- Nối dài hệ thống animate-text/delay có sẵn trong styles.css --- *!*!*!*/
+/*!*!*.delay-3 { animation-delay: 0.9s; }*!*!*/
+/*!*!*.delay-4 { animation-delay: 1.2s; }*!*!*/
+
+/*!*!*!* Nav mờ dần vào khi tải trang *!*!*!*/
+/*!*!*.home-page header.site-nav {*!*!*/
+/*!*!*  animation: fadeIn 0.8s ease-out both;*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.movie-hero-title {*!*!*/
+/*!*!*  font-family: 'Playfair Display', Georgia, serif;*!*!*/
+/*!*!*  font-weight: 700;*!*!*/
+/*!*!*  font-size: clamp(2.4rem, 6vw, 4.5rem);*!*!*/
+/*!*!*  line-height: 1.1;*!*!*/
+/*!*!*  color: #ede9e4;*!*!*/
+/*!*!*  margin: 16px 0;*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.movie-hero-meta {*!*!*/
+/*!*!*  display: flex;*!*!*/
+/*!*!*  align-items: center;*!*!*/
+/*!*!*  gap: 12px;*!*!*/
+/*!*!*  font-size: 0.9rem;*!*!*/
+/*!*!*  color: #7a7a90;*!*!*/
+/*!*!*  margin-bottom: 20px;*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.movie-hero-desc {*!*!*/
+/*!*!*  font-size: 1rem;*!*!*/
+/*!*!*  line-height: 1.7;*!*!*/
+/*!*!*  color: rgba(237,233,228,0.75);*!*!*/
+/*!*!*  max-width: 560px;*!*!*/
+/*!*!*  margin-bottom: 32px;*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.movie-hero-cta {*!*!*/
+/*!*!*  display: flex;*!*!*/
+/*!*!*  flex-wrap: wrap;*!*!*/
+/*!*!*  gap: 16px;*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.btn-play,*!*!*/
+/*!*!*.btn-outline {*!*!*/
+/*!*!*  display: inline-flex;*!*!*/
+/*!*!*  align-items: center;*!*!*/
+/*!*!*  gap: 10px;*!*!*/
+/*!*!*  padding: 14px 32px;*!*!*/
+/*!*!*  border-radius: 999px;*!*!*/
+/*!*!*  font-weight: 600;*!*!*/
+/*!*!*  font-size: 0.9rem;*!*!*/
+/*!*!*  transition: all 0.2s ease;*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.btn-play {*!*!*/
+/*!*!*  background: #c0162e;*!*!*/
+/*!*!*  color: #fff;*!*!*/
+/*!*!*  border: none;*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.btn-play:hover {*!*!*/
+/*!*!*  background: #a11226;*!*!*/
+/*!*!*  transform: translateY(-2px);*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.btn-outline {*!*!*/
+/*!*!*  background: transparent;*!*!*/
+/*!*!*  color: #ede9e4;*!*!*/
+/*!*!*  border: 1px solid rgba(255,255,255,0.2);*!*!*/
+/*!*!*}*!*!*/
+/*!*!*.btn-outline:hover {*!*!*/
+/*!*!*  background: rgba(255,255,255,0.06);*!*!*/
+/*!*!*}*!*!*/
+
+/*!*!*@media (max-width: 768px) {*!*!*/
+/*!*!*  .movie-hero-content { padding: 0 20px 60px; }*!*!*/
+/*!*!*}*!*!*/
+
+/*!*!*!* Admin modal *!*!*!*/
+/*!*!*.admin-btn { background: #c0162e; }*!*!*/
+/*!*!*.admin-btn:hover { background: #a11226; }*!*!*/
+/*!*!*#adminModal .modal-content {*!*!*/
+/*!*!*  background-color: #10101c !important;*!*!*/
+/*!*!*  color: #ede9e4 !important;*!*!*/
+/*!*!*}*!*!*/
+/*!*!*#adminCodeInput {*!*!*/
+/*!*!*  background: #18182a;*!*!*/
+/*!*!*  border: 1px solid rgba(255,255,255,0.1);*!*!*/
+/*!*!*  color: #ede9e4;*!*!*/
+/*!*!*}*!*!*/
+
+/*!*!*!* ============================================================*!*!*/
+/*!*!*   Style bộ nút Admin & Đăng Nhập (Nav Auth)*!*!*/
+/*!*!*   ============================================================ *!*!*!*/
+/*!*!*.nav-auth {*!*!*/
+/*!*!*  display: flex;*!*!*/
+/*!*!*  align-items: center;*!*!*/
+/*!*!*  gap: 12px;*!*!*/
+/*!*!*}*!*!*/
+
+/*!*!*!* Nút Admin *!*!*!*/
+/*!*!*.btn-admin-pill {*!*!*/
+/*!*!*  display: inline-flex;*!*!*/
+/*!*!*  align-items: center;*!*!*/
+/*!*!*  gap: 6px;*!*!*/
+/*!*!*  background: rgba(255, 255, 255, 0.08);*!*!*/
+/*!*!*  color: #ede9e4;*!*!*/
+/*!*!*  border: 1px solid rgba(255, 255, 255, 0.15);*!*!*/
+/*!*!*  padding: 8px 18px;*!*!*/
+/*!*!*  border-radius: 999px;*!*!*/
+/*!*!*  font-size: 0.88rem;*!*!*/
+/*!*!*  font-weight: 500;*!*!*/
+/*!*!*  cursor: pointer;*!*!*/
+/*!*!*  transition: all 0.25s ease;*!*!*/
+/*!*!*  outline: none;*!*!*/
+/*!*!*}*!*!*/
+
+/*!*!*.btn-admin-pill i {*!*!*/
+/*!*!*  font-size: 0.8rem;*!*!*/
+/*!*!*  color: #d4a44c; !* Icon khóa màu vàng kim *!*!*!*/
+/*!*!*}*!*!*/
+
+/*!*!*.btn-admin-pill:hover {*!*!*/
+/*!*!*  background: rgba(212, 164, 76, 0.15);*!*!*/
+/*!*!*  border-color: #d4a44c;*!*!*/
+/*!*!*  color: #d4a44c;*!*!*/
+/*!*!*  transform: translateY(-2px);*!*!*/
+/*!*!*}*!*!*/
+
+/*!*!*!* Nút Đăng Nhập *!*!*!*/
+/*!*!*.btn-login-pill {*!*!*/
+/*!*!*  display: inline-flex;*!*!*/
+/*!*!*  align-items: center;*!*!*/
+/*!*!*  background: #c0162e; !* Màu đỏ chủ đạo *!*!*!*/
+/*!*!*  color: #ffffff !important;*!*!*/
+/*!*!*  padding: 8px 20px;*!*!*/
+/*!*!*  border-radius: 999px;*!*!*/
+/*!*!*  font-size: 0.88rem;*!*!*/
+/*!*!*  font-weight: 600;*!*!*/
+/*!*!*  text-decoration: none;*!*!*/
+/*!*!*  transition: all 0.25s ease;*!*!*/
+/*!*!*  box-shadow: 0 4px 12px rgba(192, 22, 46, 0.35);*!*!*/
+/*!*!*}*!*!*/
+
+/*!*!*.btn-login-pill:hover {*!*!*/
+/*!*!*  background: #e01b35;*!*!*/
+/*!*!*  transform: translateY(-2px);*!*!*/
+/*!*!*  box-shadow: 0 6px 16px rgba(192, 22, 46, 0.55);*!*!*/
+/*!*!*}*!*!*/
+
+/*!*!* ============================================================*!*/
+/*!*   cinema-theme.css*!*/
+/*!*   Theme lấy từ cinema-app-frontend, CHỈ áp dụng cho Phim.html*!*/
+/*!*   (chỉ có tác dụng khi file này được <link> vào trang này)*!*/
+/*!*   ============================================================ *!*!*/
+
+
+
+
+/*!*@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap');*!*/
+
+/*!*!* --- Ghi đè biến màu gốc bằng bảng màu cinema-app (cả light & dark toggle) --- *!*!*/
+/*!*:root,*!*/
+/*!*[data-theme="dark"] {*!*/
+/*!*  --primary-color: #d4a44c;      !* gold *!*!*/
+/*!*  --secondary-color: #c0162e;    !* red *!*!*/
+/*!*  --accent-color: #f0c96b;       !* gold light *!*!*/
+/*!*  --light-color: #10101c;        !* surface *!*!*/
+/*!*  --dark-color: #ede9e4;         !* text chính *!*!*/
+/*!*  --text-color: #7a7a90;         !* text phụ / muted *!*!*/
+/*!*  --bg-color: #07070e;*!*/
+/*!*  --card-bg: #10101c;*!*/
+/*!*  --header-bg: #07070ecc;*!*/
+/*!*  --footer-bg: #07070e;*!*/
+/*!*  --footer-text: #ede9e4;*!*/
+/*!*  --footer-link: #7a7a90;*!*/
+/*!*  --border-color: rgba(255,255,255,0.07);*!*/
+/*!*  --shadow-color: rgba(0,0,0,0.5);*!*/
+/*!*  --box-shadow: 0 10px 30px rgba(0,0,0,0.45);*!*/
+/*!*  --banner-text-color: #ede9e4;*!*/
+/*!*}*!*/
+
+/*!*body {*!*/
+/*!*  font-family: 'DM Sans', system-ui, sans-serif;*!*/
+/*!*}*!*/
+
+/*!*h1, h2, h3, .DanhHieu {*!*/
+/*!*  font-family: 'Playfair Display', Georgia, serif !important;*!*/
+/*!*}*!*/
+
+/*!*!* --- Banner đầu trang --- *!*!*/
+/*!*.page-banner {*!*/
+/*!*  background: linear-gradient(to bottom, rgba(7,7,14,0.4), #07070e), #10101c;*!*/
+/*!*}*!*/
+/*!*.page-banner h1,*!*/
+/*!*.page-banner p {*!*/
+/*!*  color: #ede9e4 !important;*!*/
+/*!*}*!*/
+
+/*!*!* --- Bộ lọc thể loại --- *!*!*/
+/*!*.filter-btn {*!*/
+/*!*  border-color: rgba(255,255,255,0.15);*!*/
+/*!*  color: #ede9e4;*!*/
+/*!*}*!*/
+/*!*.filter-btn:hover,*!*/
+/*!*.filter-btn.active {*!*/
+/*!*  color: #fff;*!*/
+/*!*}*!*/
+
+/*!*!* --- Thẻ phim (product-card) --- *!*!*/
+/*!*.product-card {*!*/
+/*!*  background-color: #10101c;*!*/
+/*!*  border: 1px solid rgba(255,255,255,0.07);*!*/
+/*!*}*!*/
+/*!*.product-card::before {*!*/
+/*!*  background: linear-gradient(to right, #d4a44c, #c0162e);*!*/
+/*!*}*!*/
+/*!*.product-info h3 {*!*/
+/*!*  color: #ede9e4;*!*/
+/*!*}*!*/
+/*!*.product-info .price {*!*/
+/*!*  color: #d4a44c;*!*/
+/*!*  font-weight: 600;*!*/
+/*!*}*!*/
+/*!*.product-info .description {*!*/
+/*!*  color: rgba(237,233,228,0.65);*!*/
+/*!*}*!*/
+/*!*.product-info .btn-secondary {*!*/
+/*!*  background: #c0162e;*!*/
+/*!*  color: #fff;*!*/
+/*!*  border-radius: 999px;*!*/
+/*!*  border: none;*!*/
+/*!*  padding: 8px 18px;*!*/
+/*!*  transition: background 0.2s ease;*!*/
+/*!*}*!*/
+/*!*.product-info .btn-secondary:hover {*!*/
+/*!*  background: #a11226;*!*/
+/*!*}*!*/
+
+/*!*!* --- Modal đặt vé (booking) --- *!*!*/
+/*!*.modal-content,*!*/
+/*!*#bookingModal .modal-content {*!*/
+/*!*  background-color: #10101c !important;*!*/
+/*!*  color: #ede9e4 !important;*!*/
+/*!*  border: 1px solid rgba(255,255,255,0.08);*!*/
+/*!*}*!*/
+/*!*.modal-content h2 {*!*/
+/*!*  color: #ede9e4;*!*/
+/*!*}*!*/
+/*!*.modal-content .close {*!*/
+/*!*  color: #7a7a90;*!*/
+/*!*}*!*/
+/*!*.modal-content .close:hover {*!*/
+/*!*  color: #ede9e4;*!*/
+/*!*}*!*/
+
+/*!*!* Date tabs *!*!*/
+/*!*.date-tabs li {*!*/
+/*!*  background: #18182a;*!*/
+/*!*  color: #ede9e4;*!*/
+/*!*  border-color: transparent;*!*/
+/*!*}*!*/
+/*!*.date-tabs li:hover {*!*/
+/*!*  background: #20203a;*!*/
+/*!*}*!*/
+/*!*.date-tabs li.active {*!*/
+/*!*  background: #c0162e;*!*/
+/*!*  border-color: #c0162e;*!*/
+/*!*  color: #fff;*!*/
+/*!*}*!*/
+
+/*!*!* Suất chiếu *!*!*/
+/*!*.showtime-btn {*!*/
+/*!*  background: #18182a;*!*/
+/*!*  border: 1px solid rgba(255,255,255,0.08);*!*/
+/*!*  color: #ede9e4;*!*/
+/*!*}*!*/
+/*!*.showtime-btn:hover,*!*/
+/*!*.showtime-btn.active,*!*/
+/*!*.showtime-btn.selected {*!*/
+/*!*  background: rgba(212,164,76,0.15);*!*/
+/*!*  border-color: #d4a44c;*!*/
+/*!*  color: #d4a44c;*!*/
+/*!*}*!*/
+
+/*!*!* Sơ đồ ghế *!*!*/
+/*!*.seat,*!*/
+/*!*#seat-map button {*!*/
+/*!*  background: #18182a;*!*/
+/*!*  color: #ede9e4;*!*/
+/*!*}*!*/
+/*!*.seat.free { background: #18182a; }*!*/
+/*!*.seat.selected,*!*/
+/*!*#seat-map button.selected { background: #d4a44c; color: #07070e; }*!*/
+/*!*.seat.booked,*!*/
+/*!*#seat-map button.booked { background: #3a3a4a; color: #7a7a90; }*!*/
+/*!*.seat:hover:not(.booked):not(.selected) { background: rgba(212,164,76,0.25); }*!*/
+
+/*!*!* Form đặt vé *!*!*/
+/*!*#booking-form label { color: #ede9e4; }*!*/
+/*!*#booking-form input[type="number"],*!*/
+/*!*#booking-form input[readonly] {*!*/
+/*!*  background: #18182a;*!*/
+/*!*  border: 1px solid rgba(255,255,255,0.1);*!*/
+/*!*  color: #ede9e4;*!*/
+/*!*}*!*/
+/*!*#total_price { color: #d4a44c; }*!*/
+/*!*#booking-form button {*!*/
+/*!*  background: #c0162e;*!*/
+/*!*  border-radius: 999px;*!*/
+/*!*}*!*/
+/*!*#booking-form button:hover { background: #a11226; }*!*/
+
+/*!*!* ============================================================*!*/
+/*!*   Phần riêng cho index.html (trang chủ)*!*/
+/*!*   ============================================================ *!*!*/
+
+/*!*!* --- Hero banner đầu trang chủ --- *!*!*/
+/*!*.hero {*!*/
+/*!*  background: linear-gradient(to bottom, rgba(7,7,14,0.35), #07070e), #10101c;*!*/
+/*!*}*!*/
+/*!*.hero h2,*!*/
+/*!*.hero p {*!*/
+/*!*  color: #ede9e4 !important;*!*/
+/*!*  text-shadow: none;*!*/
+/*!*  font-family: 'Playfair Display', Georgia, serif;*!*/
+/*!*}*!*/
+/*!*.hero .btn,*!*/
+/*!*.hero .btn-secondary {*!*/
+/*!*  color: #fff !important;*!*/
+/*!*}*!*/
+
+/*!*!* --- Panel "Phim nổi bật" (ThongTinSanPhamNoiBat) --- *!*!*/
+/*!*.ThongTinSanPhamNoiBat {*!*/
+/*!*  background: #07070e;*!*/
+/*!*}*!*/
+/*!*.SanPhamNoiBat-text {*!*/
+/*!*  background: rgba(16,16,28,0.92);*!*/
+/*!*  color: #ede9e4;*!*/
+/*!*  border: 1px solid rgba(255,255,255,0.07);*!*/
+/*!*}*!*/
+/*!*.SanPhamNoiBat-text .subtitle {*!*/
+/*!*  color: #d4a44c;*!*/
+/*!*}*!*/
+/*!*.SanPhamNoiBat-text .features li::before {*!*/
+/*!*  color: #d4a44c;*!*/
+/*!*}*!*/
+/*!*.SanPhamNoiBat-text h3 {*!*/
+/*!*  color: #d4a44c;*!*/
+/*!*}*!*/
+
+/*!*!* --- Dấu ngoặc kép trang trí trong testimonial --- *!*!*/
+/*!*.testimonial-content::before {*!*/
+/*!*  color: rgba(212,164,76,0.25);*!*/
+/*!*}*!*/
+/*!*.testimonial-content::after {*!*/
+/*!*  color: rgba(192,22,46,0.25);*!*/
+/*!*}*!*/
+
+/*!*!* --- Badge kiểu cinema-app (dùng cho movie-card & hero) --- *!*!*/
+/*!*.badge {*!*/
+/*!*  display: inline-flex;*!*/
+/*!*  align-items: center;*!*/
+/*!*  padding: 2px 10px;*!*/
+/*!*  border-radius: 4px;*!*/
+/*!*  font-size: 0.72rem;*!*/
+/*!*  font-weight: 600;*!*/
+/*!*  background: rgba(255,255,255,0.08);*!*/
+/*!*  color: rgba(237,233,228,0.75);*!*/
+/*!*  border: 1px solid rgba(255,255,255,0.1);*!*/
+/*!*}*!*/
+/*!*.badge-gold {*!*/
+/*!*  background: rgba(212,164,76,0.15);*!*/
+/*!*  color: #d4a44c;*!*/
+/*!*  border-color: rgba(212,164,76,0.3);*!*/
+/*!*}*!*/
+/*!*.badge-red {*!*/
+/*!*  background: rgba(192,22,46,0.2);*!*/
+/*!*  color: #f06070;*!*/
+/*!*  border-color: rgba(192,22,46,0.3);*!*/
+/*!*}*!*/
+
+/*!*!* --- Badge thể loại đè lên poster phim --- *!*!*/
+/*!*.movie-poster { position: relative; }*!*/
+/*!*.movie-badges {*!*/
+/*!*  position: absolute;*!*/
+/*!*  top: 10px;*!*/
+/*!*  left: 10px;*!*/
+/*!*  display: flex;*!*/
+/*!*  gap: 6px;*!*/
+/*!*  flex-wrap: wrap;*!*/
+/*!*  max-width: calc(100% - 20px);*!*/
+/*!*}*!*/
+
+/*!*!* --- Hàng meta (thời lượng / giá) trong movie-card --- *!*!*/
+/*!*.movie-meta-row {*!*/
+/*!*  display: flex;*!*/
+/*!*  align-items: center;*!*/
+/*!*  justify-content: space-between;*!*/
+/*!*  font-size: 0.85rem;*!*/
+/*!*  margin: 6px 0 12px;*!*/
+/*!*}*!*/
+/*!*.movie-duration { color: #7a7a90; }*!*/
+/*!*.movie-price { color: #d4a44c; font-weight: 600; }*!*/
+
+/*!*!* --- Tiêu đề section kiểu eyebrow + heading (thay cho .section-title đơn) --- *!*!*/
+/*!*.section-heading {*!*/
+/*!*  display: flex;*!*/
+/*!*  align-items: baseline;*!*/
+/*!*  justify-content: space-between;*!*/
+/*!*  flex-wrap: wrap;*!*/
+/*!*  gap: 10px;*!*/
+/*!*  margin-bottom: 40px;*!*/
+/*!*}*!*/
+/*!*.section-heading .eyebrow {*!*/
+/*!*  font-size: 0.75rem;*!*/
+/*!*  font-weight: 700;*!*/
+/*!*  letter-spacing: 0.12em;*!*/
+/*!*  text-transform: uppercase;*!*/
+/*!*  color: #d4a44c;*!*/
+/*!*  margin-bottom: 6px;*!*/
+/*!*}*!*/
+/*!*.section-heading .section-title {*!*/
+/*!*  margin-bottom: 0;*!*/
+/*!*  text-align: left;*!*/
+/*!*}*!*/
+/*!*.section-heading .section-title::after {*!*/
+/*!*  display: none;*!*/
+/*!*}*!*/
+
+/*!*!* --- Badge + nút CTA trong panel Hot phim (thay cho .subtitle) --- *!*!*/
+/*!*.hero-badges {*!*/
+/*!*  display: flex;*!*/
+/*!*  gap: 8px;*!*/
+/*!*  flex-wrap: wrap;*!*/
+/*!*  margin-bottom: 16px;*!*/
+/*!*}*!*/
+/*!*.hero-cta {*!*/
+/*!*  display: flex;*!*/
+/*!*  align-items: center;*!*/
+/*!*  gap: 20px;*!*/
+/*!*  flex-wrap: wrap;*!*/
+/*!*  margin-top: 10px;*!*/
+/*!*}*!*/
+/*!*.hero-cta h3 { margin: 0; color: #d4a44c; }*!*/
+
+/*!*!* ============================================================*!*/
+/*!*   Nav cố định + Hero full-màn-hình (giống HomeView của cinema-app)*!*/
+/*!*   Chỉ áp dụng cho index.html qua class .home-page trên <body>*!*/
+/*!*   ============================================================ *!*!*/
+
+/*!*.home-page header.site-nav {*!*/
+/*!*  position: fixed;*!*/
+/*!*  top: 0; left: 0; right: 0;*!*/
+/*!*  z-index: 1000;*!*/
+/*!*  background: linear-gradient(to bottom, rgba(7,7,14,0.95) 0%, rgba(7,7,14,0) 100%);*!*/
+/*!*  box-shadow: none;*!*/
+/*!*}*!*/
+/*!*.home-page header.site-nav .menu a {*!*/
+/*!*  color: rgba(237,233,228,0.75);*!*/
+/*!*}*!*/
+/*!*.home-page header.site-nav .menu a:hover,*!*/
+/*!*.home-page header.site-nav .menu a.active {*!*/
+/*!*  color: #ede9e4;*!*/
+/*!*}*!*/
+
+/*!*.movie-hero {*!*/
+/*!*  position: relative;*!*/
+/*!*  min-height: 100vh;*!*/
+/*!*  min-height: 100dvh;*!*/
+/*!*  overflow: hidden;*!*/
+/*!*  display: flex;*!*/
+/*!*  align-items: flex-end;*!*/
+/*!*}*!*/
+/*!*.movie-hero-bg {*!*/
+/*!*  position: absolute;*!*/
+/*!*  inset: 0;*!*/
+/*!*  width: 100%;*!*/
+/*!*  height: 100%;*!*/
+/*!*  object-fit: cover;*!*/
+/*!*  animation: heroKenBurns 16s ease-out forwards;*!*/
+/*!*}*!*/
+/*!*@keyframes heroKenBurns {*!*/
+/*!*  from { transform: scale(1.12); }*!*/
+/*!*  to   { transform: scale(1); }*!*/
+/*!*}*!*/
+/*!*.movie-hero-overlay {*!*/
+/*!*  position: absolute;*!*/
+/*!*  inset: 0;*!*/
+/*!*  background:*!*/
+/*!*          linear-gradient(to right, rgba(7,7,14,0.92) 0%, rgba(7,7,14,0.55) 50%, rgba(7,7,14,0.15) 100%),*!*/
+/*!*          linear-gradient(to top, #07070e 0%, transparent 45%);*!*/
+/*!*}*!*/
+/*!*.movie-hero-content {*!*/
+/*!*  position: relative;*!*/
+/*!*  z-index: 2;*!*/
+/*!*  padding: 0 48px 80px;*!*/
+/*!*  max-width: 720px;*!*/
+/*!*}*!*/
+
+/*!*!* --- Nối dài hệ thống animate-text/delay có sẵn trong styles.css --- *!*!*/
+/*!*.delay-3 { animation-delay: 0.9s; }*!*/
+/*!*.delay-4 { animation-delay: 1.2s; }*!*/
+
+/*!*!* Nav mờ dần vào khi tải trang *!*!*/
+/*!*.home-page header.site-nav {*!*/
+/*!*  animation: fadeIn 0.8s ease-out both;*!*/
+/*!*}*!*/
+/*!*.movie-hero-title {*!*/
+/*!*  font-family: 'Playfair Display', Georgia, serif;*!*/
+/*!*  font-weight: 700;*!*/
+/*!*  font-size: clamp(2.4rem, 6vw, 4.5rem);*!*/
+/*!*  line-height: 1.1;*!*/
+/*!*  color: #ede9e4;*!*/
+/*!*  margin: 16px 0;*!*/
+/*!*}*!*/
+/*!*.movie-hero-meta {*!*/
+/*!*  display: flex;*!*/
+/*!*  align-items: center;*!*/
+/*!*  gap: 12px;*!*/
+/*!*  font-size: 0.9rem;*!*/
+/*!*  color: #7a7a90;*!*/
+/*!*  margin-bottom: 20px;*!*/
+/*!*}*!*/
+/*!*.movie-hero-desc {*!*/
+/*!*  font-size: 1rem;*!*/
+/*!*  line-height: 1.7;*!*/
+/*!*  color: rgba(237,233,228,0.75);*!*/
+/*!*  max-width: 560px;*!*/
+/*!*  margin-bottom: 32px;*!*/
+/*!*}*!*/
+/*!*.movie-hero-cta {*!*/
+/*!*  display: flex;*!*/
+/*!*  flex-wrap: wrap;*!*/
+/*!*  gap: 16px;*!*/
+/*!*}*!*/
+/*!*.btn-play,*!*/
+/*!*.btn-outline {*!*/
+/*!*  display: inline-flex;*!*/
+/*!*  align-items: center;*!*/
+/*!*  gap: 10px;*!*/
+/*!*  padding: 14px 32px;*!*/
+/*!*  border-radius: 999px;*!*/
+/*!*  font-weight: 600;*!*/
+/*!*  font-size: 0.9rem;*!*/
+/*!*  transition: all 0.2s ease;*!*/
+/*!*}*!*/
+/*!*.btn-play {*!*/
+/*!*  background: #c0162e;*!*/
+/*!*  color: #fff;*!*/
+/*!*  border: none;*!*/
+/*!*}*!*/
+/*!*.btn-play:hover {*!*/
+/*!*  background: #a11226;*!*/
+/*!*  transform: translateY(-2px);*!*/
+/*!*}*!*/
+/*!*.btn-outline {*!*/
+/*!*  background: transparent;*!*/
+/*!*  color: #ede9e4;*!*/
+/*!*  border: 1px solid rgba(255,255,255,0.2);*!*/
+/*!*}*!*/
+/*!*.btn-outline:hover {*!*/
+/*!*  background: rgba(255,255,255,0.06);*!*/
+/*!*}*!*/
+
+/*!*@media (max-width: 768px) {*!*/
+/*!*  .movie-hero-content { padding: 0 20px 60px; }*!*/
+/*!*}*!*/
+
+/*!*!* Dots carousel hero (01/02/03) *!*!*/
+/*!*.hero-dots {*!*/
+/*!*  position: absolute;*!*/
+/*!*  z-index: 3;*!*/
+/*!*  right: 6%;*!*/
+/*!*  bottom: 56px;*!*/
+/*!*  display: flex;*!*/
+/*!*  flex-direction: column;*!*/
+/*!*  gap: 10px;*!*/
+/*!*  align-items: flex-end;*!*/
+/*!*}*!*/
+/*!*.hero-dot {*!*/
+/*!*  background: none;*!*/
+/*!*  border: none;*!*/
+/*!*  cursor: pointer;*!*/
+/*!*  font-size: 0.7rem;*!*/
+/*!*  font-weight: 600;*!*/
+/*!*  font-family: "DM Sans", sans-serif;*!*/
+/*!*  color: rgba(255, 255, 255, 0.35);*!*/
+/*!*  letter-spacing: 1px;*!*/
+/*!*  display: flex;*!*/
+/*!*  align-items: center;*!*/
+/*!*  padding: 4px 0;*!*/
+/*!*  transition: color 0.2s ease;*!*/
+/*!*}*!*/
+/*!*.hero-dot:hover { color: rgba(255, 255, 255, 0.7); }*!*/
+/*!*.hero-dot.active { color: #fff; }*!*/
+/*!*.hero-dot::after {*!*/
+/*!*  content: "";*!*/
+/*!*  display: inline-block;*!*/
+/*!*  width: 24px;*!*/
+/*!*  height: 2px;*!*/
+/*!*  background: rgba(255, 255, 255, 0.2);*!*/
+/*!*  margin-left: 8px;*!*/
+/*!*  transition: all 0.2s ease;*!*/
+/*!*}*!*/
+/*!*.hero-dot.active::after {*!*/
+/*!*  width: 32px;*!*/
+/*!*  background: #d4a44c;*!*/
+/*!*}*!*/
+/*!*.movie-hero-content.hero-fade-out {*!*/
+/*!*  opacity: 0;*!*/
+/*!*  transition: opacity 0.2s ease;*!*/
+/*!*}*!*/
+/*!*.movie-hero-content {*!*/
+/*!*  transition: opacity 0.2s ease;*!*/
+/*!*}*!*/
+/*!*@media (max-width: 768px) {*!*/
+/*!*  .hero-dots { display: none; }*!*/
+/*!*}*!*/
+
+/*!*!* Admin modal *!*!*/
+/*!*.admin-btn { background: #c0162e; }*!*/
+/*!*.admin-btn:hover { background: #a11226; }*!*/
+/*!*#adminModal .modal-content {*!*/
+/*!*  background-color: #10101c !important;*!*/
+/*!*  color: #ede9e4 !important;*!*/
+/*!*}*!*/
+/*!*#adminCodeInput {*!*/
+/*!*  background: #18182a;*!*/
+/*!*  border: 1px solid rgba(255,255,255,0.1);*!*/
+/*!*  color: #ede9e4;*!*/
+/*!*}*!*/
+
+/*!*!* ============================================================*!*/
+/*!*   Style bộ nút Admin & Đăng Nhập (Nav Auth)*!*/
+/*!*   ============================================================ *!*!*/
+/*!*.nav-auth {*!*/
+/*!*  display: flex;*!*/
+/*!*  align-items: center;*!*/
+/*!*  gap: 12px;*!*/
+/*!*}*!*/
+
+/*!*!* Nút Admin *!*!*/
+/*!*.btn-admin-pill {*!*/
+/*!*  display: inline-flex;*!*/
+/*!*  align-items: center;*!*/
+/*!*  gap: 6px;*!*/
+/*!*  background: rgba(255, 255, 255, 0.08);*!*/
+/*!*  color: #ede9e4;*!*/
+/*!*  border: 1px solid rgba(255, 255, 255, 0.15);*!*/
+/*!*  padding: 8px 18px;*!*/
+/*!*  border-radius: 999px;*!*/
+/*!*  font-size: 0.88rem;*!*/
+/*!*  font-weight: 500;*!*/
+/*!*  cursor: pointer;*!*/
+/*!*  transition: all 0.25s ease;*!*/
+/*!*  outline: none;*!*/
+/*!*}*!*/
+
+/*!*.btn-admin-pill i {*!*/
+/*!*  font-size: 0.8rem;*!*/
+/*!*  color: #d4a44c; !* Icon khóa màu vàng kim *!*!*/
+/*!*}*!*/
+
+/*!*.btn-admin-pill:hover {*!*/
+/*!*  background: rgba(212, 164, 76, 0.15);*!*/
+/*!*  border-color: #d4a44c;*!*/
+/*!*  color: #d4a44c;*!*/
+/*!*  transform: translateY(-2px);*!*/
+/*!*}*!*/
+
+/*!*!* Nút Đăng Nhập *!*!*/
+/*!*.btn-login-pill {*!*/
+/*!*  display: inline-flex;*!*/
+/*!*  align-items: center;*!*/
+/*!*  background: #c0162e; !* Màu đỏ chủ đạo *!*!*/
+/*!*  color: #ffffff !important;*!*/
+/*!*  padding: 8px 20px;*!*/
+/*!*  border-radius: 999px;*!*/
+/*!*  font-size: 0.88rem;*!*/
+/*!*  font-weight: 600;*!*/
+/*!*  text-decoration: none;*!*/
+/*!*  transition: all 0.25s ease;*!*/
+/*!*  box-shadow: 0 4px 12px rgba(192, 22, 46, 0.35);*!*/
+/*!*}*!*/
+
+/*!*.btn-login-pill:hover {*!*/
+/*!*  background: #e01b35;*!*/
+/*!*  transform: translateY(-2px);*!*/
+/*!*  box-shadow: 0 6px 16px rgba(192, 22, 46, 0.55);*!*/
+/*!*}*!*/
+/*!*!* ============================================================*!*/
+/*!*   HỆ THỐNG CHỌN GHẾ MỚI (seat-engine.js + booking-flow.js)*!*/
+/*!*   ============================================================ *!*!*/
+
+/*!*!* ----- Bộ chọn số vé ----- *!*!*/
+/*!*.qty-picker {*!*/
+/*!*  display: flex;*!*/
+/*!*  align-items: center;*!*/
+/*!*  justify-content: space-between;*!*/
+/*!*  gap: 12px;*!*/
+/*!*  padding: 12px 14px;*!*/
+/*!*  background: #10101c;*!*/
+/*!*  border: 1px solid rgba(255,255,255,0.08);*!*/
+/*!*  border-radius: 10px;*!*/
+/*!*  margin: 14px 0;*!*/
+/*!*}*!*/
+/*!*.qty-picker .qty-label { font-size: 0.85rem; color: #a8a8ba; }*!*/
+/*!*.qty-stepper { display: flex; align-items: center; gap: 14px; }*!*/
+/*!*.qty-stepper button {*!*/
+/*!*  width: 30px; height: 30px;*!*/
+/*!*  border-radius: 50%;*!*/
+/*!*  border: 1px solid rgba(255,255,255,0.15);*!*/
+/*!*  background: transparent;*!*/
+/*!*  color: #ede9e4;*!*/
+/*!*  font-size: 1rem;*!*/
+/*!*  cursor: pointer;*!*/
+/*!*  transition: background 0.15s ease;*!*/
+/*!*}*!*/
+/*!*.qty-stepper button:hover { background: rgba(255,255,255,0.08); }*!*/
+/*!*.qty-stepper span { min-width: 16px; text-align: center; font-weight: 700; color: #d4a44c; }*!*/
+
+/*!*!* ----- Danh sách lựa chọn ghế (option) ----- *!*!*/
+/*!*.seat-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }*!*/
+/*!*.seat-options-empty { font-size: 0.82rem; color: #7a7a90; margin: 8px 0; }*!*/
+/*!*.seat-option-btn {*!*/
+/*!*  display: flex;*!*/
+/*!*  align-items: center;*!*/
+/*!*  gap: 10px;*!*/
+/*!*  padding: 10px 14px;*!*/
+/*!*  background: #10101c;*!*/
+/*!*  border: 1px solid rgba(255,255,255,0.08);*!*/
+/*!*  border-radius: 10px;*!*/
+/*!*  color: #ede9e4;*!*/
+/*!*  font-family: inherit;*!*/
+/*!*  font-size: 0.85rem;*!*/
+/*!*  cursor: pointer;*!*/
+/*!*  text-align: left;*!*/
+/*!*  transition: all 0.15s ease;*!*/
+/*!*}*!*/
+/*!*.seat-option-btn:hover { border-color: rgba(212,164,76,0.4); }*!*/
+/*!*.seat-option-btn.active {*!*/
+/*!*  border-color: #d4a44c;*!*/
+/*!*  background: rgba(212,164,76,0.1);*!*/
+/*!*}*!*/
+/*!*.seat-option-tag {*!*/
+/*!*  flex-shrink: 0;*!*/
+/*!*  font-size: 0.7rem;*!*/
+/*!*  font-weight: 700;*!*/
+/*!*  color: #0d0d16;*!*/
+/*!*  background: #d4a44c;*!*/
+/*!*  padding: 3px 8px;*!*/
+/*!*  border-radius: 999px;*!*/
+/*!*}*!*/
+/*!*.seat-option-btn.active .seat-option-tag { background: #c0162e; color: #fff; }*!*/
+
+/*!*!* ----- Sơ đồ ghế dạng cụm 2-4-2-4 ----- *!*!*/
+/*!*#seat-map-wrapper { margin: 10px 0; }*!*/
+/*!*.seat-grid-2424 {*!*/
+/*!*  display: flex;*!*/
+/*!*  flex-direction: column;*!*/
+/*!*  align-items: center;*!*/
+/*!*  gap: 6px;*!*/
+/*!*  padding: 16px 10px;*!*/
+/*!*  background: #0a0a12;*!*/
+/*!*  border-radius: 12px;*!*/
+/*!*  border: 1px solid rgba(255,255,255,0.06);*!*/
+/*!*  overflow-x: auto;*!*/
+/*!*}*!*/
+/*!*.seat-row { display: flex; align-items: center; gap: 4px; }*!*/
+/*!*.seat-row-label {*!*/
+/*!*  width: 18px;*!*/
+/*!*  text-align: center;*!*/
+/*!*  font-size: 0.7rem;*!*/
+/*!*  color: #7a7a90;*!*/
+/*!*  flex-shrink: 0;*!*/
+/*!*}*!*/
+/*!*.seat-aisle { width: 14px; flex-shrink: 0; }*!*/
+
+/*!*.seat2 {*!*/
+/*!*  width: 26px;*!*/
+/*!*  height: 26px;*!*/
+/*!*  border-radius: 6px;*!*/
+/*!*  display: flex;*!*/
+/*!*  align-items: center;*!*/
+/*!*  justify-content: center;*!*/
+/*!*  font-size: 0.65rem;*!*/
+/*!*  font-weight: 600;*!*/
+/*!*  flex-shrink: 0;*!*/
+/*!*}*!*/
+/*!*.seat2.is-free {*!*/
+/*!*  background: #16162a;*!*/
+/*!*  border: 1px solid rgba(255,255,255,0.1);*!*/
+/*!*  color: #7a7a90;*!*/
+/*!*}*!*/
+/*!*.seat2.is-selected {*!*/
+/*!*  background: #c0162e;*!*/
+/*!*  border: 1px solid #c0162e;*!*/
+/*!*  color: #fff;*!*/
+/*!*}*!*/
+/*!*.seat2.is-booked {*!*/
+/*!*  background: repeating-linear-gradient(45deg, #1c1c2e, #1c1c2e 3px, #26263c 3px, #26263c 6px);*!*/
+/*!*  border: 1px solid rgba(255,255,255,0.05);*!*/
+/*!*  color: transparent;*!*/
+/*!*  position: relative;*!*/
+/*!*}*!*/
+/*!*.seat2.is-booked::before,*!*/
+/*!*.seat2.is-booked::after {*!*/
+/*!*  content: "";*!*/
+/*!*  position: absolute;*!*/
+/*!*  width: 60%;*!*/
+/*!*  height: 1.5px;*!*/
+/*!*  background: rgba(255,255,255,0.3);*!*/
+/*!*  top: 50%; left: 50%;*!*/
+/*!*}*!*/
+/*!*.seat2.is-booked::before { transform: translate(-50%, -50%) rotate(45deg); }*!*/
+/*!*.seat2.is-booked::after { transform: translate(-50%, -50%) rotate(-45deg); }*!*/
+
+/*!*.legend { display: flex; gap: 16px; align-items: center; margin-top: 12px; font-size: 0.75rem; color: #a8a8ba; flex-wrap: wrap; }*!*/
+/*!*.legend .seat2 { width: 16px; height: 16px; margin-right: 4px; }*!*/
+
+/*!*!* ----- Bảng thông tin vé ----- *!*!*/
+/*!*.booking-info-panel {*!*/
+/*!*  margin: 16px 0;*!*/
+/*!*  padding: 14px 16px;*!*/
+/*!*  background: rgba(212,164,76,0.06);*!*/
+/*!*  border: 1px solid rgba(212,164,76,0.2);*!*/
+/*!*  border-radius: 10px;*!*/
+/*!*}*!*/
+/*!*.booking-info-panel .info-row {*!*/
+/*!*  display: flex;*!*/
+/*!*  justify-content: space-between;*!*/
+/*!*  gap: 12px;*!*/
+/*!*  padding: 6px 0;*!*/
+/*!*  border-bottom: 1px dashed rgba(255,255,255,0.08);*!*/
+/*!*  font-size: 0.82rem;*!*/
+/*!*}*!*/
+/*!*.booking-info-panel .info-row:last-child { border-bottom: none; }*!*/
+/*!*.booking-info-panel .info-row span { color: #7a7a90; }*!*/
+/*!*.booking-info-panel .info-row b { color: #ede9e4; text-align: right; font-weight: 600; }*!*/
+
+/*!*!* ----- Điều khoản ----- *!*!*/
+/*!*.terms-check {*!*/
+/*!*  display: flex;*!*/
+/*!*  align-items: flex-start;*!*/
+/*!*  gap: 8px;*!*/
+/*!*  font-size: 0.8rem;*!*/
+/*!*  color: #a8a8ba;*!*/
+/*!*  margin: 14px 0 6px;*!*/
+/*!*  cursor: pointer;*!*/
+/*!*}*!*/
+/*!*.terms-check input { margin-top: 3px; accent-color: #d4a44c; }*!*/
+/*!*.terms-check a { color: #d4a44c; text-decoration: underline; }*!*/
+/*!*.terms-box {*!*/
+/*!*  background: #10101c;*!*/
+/*!*  border: 1px solid rgba(255,255,255,0.08);*!*/
+/*!*  border-radius: 8px;*!*/
+/*!*  padding: 12px 16px;*!*/
+/*!*  margin-bottom: 12px;*!*/
+/*!*  font-size: 0.78rem;*!*/
+/*!*  color: #a8a8ba;*!*/
+/*!*}*!*/
+/*!*.terms-box ul { margin: 0; padding-left: 18px; }*!*/
+/*!*.terms-box li { margin-bottom: 6px; }*!*/
+
+/*!*.btn-pay.wide:disabled {*!*/
+/*!*  opacity: 0.4;*!*/
+/*!*  cursor: not-allowed;*!*/
+/*!*  filter: grayscale(0.4);*!*/
+/*!*}*!*/
+
+
+
+
+
+/*!* ============================================================*/
+/*   cinema-theme.css*/
+/*   Theme lấy từ cinema-app-frontend, CHỈ áp dụng cho Phim.html*/
+/*   (chỉ có tác dụng khi file này được <link> vào trang này)*/
+/*   ============================================================ *!*/
+
+/*@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap');*/
+
+/*!* --- Ghi đè biến màu gốc bằng bảng màu cinema-app (cả light & dark toggle) --- *!*/
+/*:root,*/
+/*[data-theme="dark"] {*/
+/*  --primary-color: #d4a44c;      !* gold *!*/
+/*  --secondary-color: #c0162e;    !* red *!*/
+/*  --accent-color: #f0c96b;       !* gold light *!*/
+/*  --light-color: #10101c;        !* surface *!*/
+/*  --dark-color: #ede9e4;         !* text chính *!*/
+/*  --text-color: #7a7a90;         !* text phụ / muted *!*/
+/*  --bg-color: #07070e;*/
+/*  --card-bg: #10101c;*/
+/*  --header-bg: #07070ecc;*/
+/*  --footer-bg: #07070e;*/
+/*  --footer-text: #ede9e4;*/
+/*  --footer-link: #7a7a90;*/
+/*  --border-color: rgba(255,255,255,0.07);*/
+/*  --shadow-color: rgba(0,0,0,0.5);*/
+/*  --box-shadow: 0 10px 30px rgba(0,0,0,0.45);*/
+/*  --banner-text-color: #ede9e4;*/
+/*}*/
+
+/*body {*/
+/*  font-family: 'DM Sans', system-ui, sans-serif;*/
+/*}*/
+
+/*h1, h2, h3, .DanhHieu {*/
+/*  font-family: 'Playfair Display', Georgia, serif !important;*/
+/*}*/
+
+/*!* --- Banner đầu trang --- *!*/
+/*.page-banner {*/
+/*  background: linear-gradient(to bottom, rgba(7,7,14,0.4), #07070e), #10101c;*/
+/*}*/
+/*.page-banner h1,*/
+/*.page-banner p {*/
+/*  color: #ede9e4 !important;*/
+/*}*/
+
+/*!* --- Bộ lọc thể loại --- *!*/
+/*.filter-btn {*/
+/*  border-color: rgba(255,255,255,0.15);*/
+/*  color: #ede9e4;*/
+/*}*/
+/*.filter-btn:hover,*/
+/*.filter-btn.active {*/
+/*  color: #fff;*/
+/*}*/
+
+/*!* --- Thẻ phim (product-card) --- *!*/
+/*.product-card {*/
+/*  background-color: #10101c;*/
+/*  border: 1px solid rgba(255,255,255,0.07);*/
+/*}*/
+/*.product-card::before {*/
+/*  background: linear-gradient(to right, #d4a44c, #c0162e);*/
+/*}*/
+/*.product-info h3 {*/
+/*  color: #ede9e4;*/
+/*}*/
+/*.product-info .price {*/
+/*  color: #d4a44c;*/
+/*  font-weight: 600;*/
+/*}*/
+/*.product-info .description {*/
+/*  color: rgba(237,233,228,0.65);*/
+/*}*/
+/*.product-info .btn-secondary {*/
+/*  background: #c0162e;*/
+/*  color: #fff;*/
+/*  border-radius: 999px;*/
+/*  border: none;*/
+/*  padding: 8px 18px;*/
+/*  transition: background 0.2s ease;*/
+/*}*/
+/*.product-info .btn-secondary:hover {*/
+/*  background: #a11226;*/
+/*}*/
+
+/*!* --- Modal đặt vé (booking) --- *!*/
+/*.modal-content,*/
+/*#bookingModal .modal-content {*/
+/*  background-color: #10101c !important;*/
+/*  color: #ede9e4 !important;*/
+/*  border: 1px solid rgba(255,255,255,0.08);*/
+/*}*/
+/*.modal-content h2 {*/
+/*  color: #ede9e4;*/
+/*}*/
+/*.modal-content .close {*/
+/*  color: #7a7a90;*/
+/*}*/
+/*.modal-content .close:hover {*/
+/*  color: #ede9e4;*/
+/*}*/
+
+/*!* Date tabs *!*/
+/*.date-tabs li {*/
+/*  background: #18182a;*/
+/*  color: #ede9e4;*/
+/*  border-color: transparent;*/
+/*}*/
+/*.date-tabs li:hover {*/
+/*  background: #20203a;*/
+/*}*/
+/*.date-tabs li.active {*/
+/*  background: #c0162e;*/
+/*  border-color: #c0162e;*/
+/*  color: #fff;*/
+/*}*/
+
+/*!* Suất chiếu *!*/
+/*.showtime-btn {*/
+/*  background: #18182a;*/
+/*  border: 1px solid rgba(255,255,255,0.08);*/
+/*  color: #ede9e4;*/
+/*}*/
+/*.showtime-btn:hover,*/
+/*.showtime-btn.active,*/
+/*.showtime-btn.selected {*/
+/*  background: rgba(212,164,76,0.15);*/
+/*  border-color: #d4a44c;*/
+/*  color: #d4a44c;*/
+/*}*/
+
+/*!* Sơ đồ ghế *!*/
+/*.seat,*/
+/*#seat-map button {*/
+/*  background: #18182a;*/
+/*  color: #ede9e4;*/
+/*}*/
+/*.seat.free { background: #18182a; }*/
+/*.seat.selected,*/
+/*#seat-map button.selected { background: #d4a44c; color: #07070e; }*/
+/*.seat.booked,*/
+/*#seat-map button.booked { background: #3a3a4a; color: #7a7a90; }*/
+/*.seat:hover:not(.booked):not(.selected) { background: rgba(212,164,76,0.25); }*/
+
+/*!* Form đặt vé *!*/
+/*#booking-form label { color: #ede9e4; }*/
+/*#booking-form input[type="number"],*/
+/*#booking-form input[readonly] {*/
+/*  background: #18182a;*/
+/*  border: 1px solid rgba(255,255,255,0.1);*/
+/*  color: #ede9e4;*/
+/*}*/
+/*#total_price { color: #d4a44c; }*/
+/*#booking-form button {*/
+/*  background: #c0162e;*/
+/*  border-radius: 999px;*/
+/*}*/
+/*#booking-form button:hover { background: #a11226; }*/
+
+/*!* ============================================================*/
+/*   Phần riêng cho index.html (trang chủ)*/
+/*   ============================================================ *!*/
+
+/*!* --- Hero banner đầu trang chủ --- *!*/
+/*.hero {*/
+/*  background: linear-gradient(to bottom, rgba(7,7,14,0.35), #07070e), #10101c;*/
+/*}*/
+/*.hero h2,*/
+/*.hero p {*/
+/*  color: #ede9e4 !important;*/
+/*  text-shadow: none;*/
+/*  font-family: 'Playfair Display', Georgia, serif;*/
+/*}*/
+/*.hero .btn,*/
+/*.hero .btn-secondary {*/
+/*  color: #fff !important;*/
+/*}*/
+
+/*!* --- Panel "Phim nổi bật" (ThongTinSanPhamNoiBat) --- *!*/
+/*.ThongTinSanPhamNoiBat {*/
+/*  background: #07070e;*/
+/*}*/
+/*.SanPhamNoiBat-text {*/
+/*  background: rgba(16,16,28,0.92);*/
+/*  color: #ede9e4;*/
+/*  border: 1px solid rgba(255,255,255,0.07);*/
+/*}*/
+/*.SanPhamNoiBat-text .subtitle {*/
+/*  color: #d4a44c;*/
+/*}*/
+/*.SanPhamNoiBat-text .features li::before {*/
+/*  color: #d4a44c;*/
+/*}*/
+/*.SanPhamNoiBat-text h3 {*/
+/*  color: #d4a44c;*/
+/*}*/
+
+/*!* --- Dấu ngoặc kép trang trí trong testimonial --- *!*/
+/*.testimonial-content::before {*/
+/*  color: rgba(212,164,76,0.25);*/
+/*}*/
+/*.testimonial-content::after {*/
+/*  color: rgba(192,22,46,0.25);*/
+/*}*/
+
+/*!* --- Badge kiểu cinema-app (dùng cho movie-card & hero) --- *!*/
+/*.badge {*/
+/*  display: inline-flex;*/
+/*  align-items: center;*/
+/*  padding: 2px 10px;*/
+/*  border-radius: 4px;*/
+/*  font-size: 0.72rem;*/
+/*  font-weight: 600;*/
+/*  background: rgba(255,255,255,0.08);*/
+/*  color: rgba(237,233,228,0.75);*/
+/*  border: 1px solid rgba(255,255,255,0.1);*/
+/*}*/
+/*.badge-gold {*/
+/*  background: rgba(212,164,76,0.15);*/
+/*  color: #d4a44c;*/
+/*  border-color: rgba(212,164,76,0.3);*/
+/*}*/
+/*.badge-red {*/
+/*  background: rgba(192,22,46,0.2);*/
+/*  color: #f06070;*/
+/*  border-color: rgba(192,22,46,0.3);*/
+/*}*/
+
+/*!* --- Badge thể loại đè lên poster phim --- *!*/
+/*.movie-poster { position: relative; }*/
+/*.movie-badges {*/
+/*  position: absolute;*/
+/*  top: 10px;*/
+/*  left: 10px;*/
+/*  display: flex;*/
+/*  gap: 6px;*/
+/*  flex-wrap: wrap;*/
+/*  max-width: calc(100% - 20px);*/
+/*}*/
+
+/*!* --- Hàng meta (thời lượng / giá) trong movie-card --- *!*/
+/*.movie-meta-row {*/
+/*  display: flex;*/
+/*  align-items: center;*/
+/*  justify-content: space-between;*/
+/*  font-size: 0.85rem;*/
+/*  margin: 6px 0 12px;*/
+/*}*/
+/*.movie-duration { color: #7a7a90; }*/
+/*.movie-price { color: #d4a44c; font-weight: 600; }*/
+
+/*!* --- Tiêu đề section kiểu eyebrow + heading (thay cho .section-title đơn) --- *!*/
+/*.section-heading {*/
+/*  display: flex;*/
+/*  align-items: baseline;*/
+/*  justify-content: space-between;*/
+/*  flex-wrap: wrap;*/
+/*  gap: 10px;*/
+/*  margin-bottom: 40px;*/
+/*}*/
+/*.section-heading .eyebrow {*/
+/*  font-size: 0.75rem;*/
+/*  font-weight: 700;*/
+/*  letter-spacing: 0.12em;*/
+/*  text-transform: uppercase;*/
+/*  color: #d4a44c;*/
+/*  margin-bottom: 6px;*/
+/*}*/
+/*.section-heading .section-title {*/
+/*  margin-bottom: 0;*/
+/*  text-align: left;*/
+/*}*/
+/*.section-heading .section-title::after {*/
+/*  display: none;*/
+/*}*/
+
+/*!* --- Badge + nút CTA trong panel Hot phim (thay cho .subtitle) --- *!*/
+/*.hero-badges {*/
+/*  display: flex;*/
+/*  gap: 8px;*/
+/*  flex-wrap: wrap;*/
+/*  margin-bottom: 16px;*/
+/*}*/
+/*.hero-cta {*/
+/*  display: flex;*/
+/*  align-items: center;*/
+/*  gap: 20px;*/
+/*  flex-wrap: wrap;*/
+/*  margin-top: 10px;*/
+/*}*/
+/*.hero-cta h3 { margin: 0; color: #d4a44c; }*/
+
+/*!* ============================================================*/
+/*   Nav cố định + Hero full-màn-hình (giống HomeView của cinema-app)*/
+/*   Chỉ áp dụng cho index.html qua class .home-page trên <body>*/
+/*   ============================================================ *!*/
+
+/*.home-page header.site-nav {*/
+/*  position: fixed;*/
+/*  top: 0; left: 0; right: 0;*/
+/*  z-index: 1000;*/
+/*  background: linear-gradient(to bottom, rgba(7,7,14,0.95) 0%, rgba(7,7,14,0) 100%);*/
+/*  box-shadow: none;*/
+/*}*/
+/*.home-page header.site-nav .menu a {*/
+/*  color: rgba(237,233,228,0.75);*/
+/*}*/
+/*.home-page header.site-nav .menu a:hover,*/
+/*.home-page header.site-nav .menu a.active {*/
+/*  color: #ede9e4;*/
+/*}*/
+
+/*.movie-hero {*/
+/*  position: relative;*/
+/*  min-height: 100vh;*/
+/*  min-height: 100dvh;*/
+/*  overflow: hidden;*/
+/*  display: flex;*/
+/*  align-items: flex-end;*/
+/*}*/
+/*.movie-hero-bg {*/
+/*  position: absolute;*/
+/*  inset: 0;*/
+/*  width: 100%;*/
+/*  height: 100%;*/
+/*  object-fit: cover;*/
+/*  animation: heroKenBurns 16s ease-out forwards;*/
+/*}*/
+/*@keyframes heroKenBurns {*/
+/*  from { transform: scale(1.12); }*/
+/*  to   { transform: scale(1); }*/
+/*}*/
+/*.movie-hero-overlay {*/
+/*  position: absolute;*/
+/*  inset: 0;*/
+/*  background:*/
+/*          linear-gradient(to right, rgba(7,7,14,0.92) 0%, rgba(7,7,14,0.55) 50%, rgba(7,7,14,0.15) 100%),*/
+/*          linear-gradient(to top, #07070e 0%, transparent 45%);*/
+/*}*/
+/*.movie-hero-content {*/
+/*  position: relative;*/
+/*  z-index: 2;*/
+/*  padding: 0 48px 80px;*/
+/*  max-width: 720px;*/
+/*}*/
+
+/*!* --- Nối dài hệ thống animate-text/delay có sẵn trong styles.css --- *!*/
+/*.delay-3 { animation-delay: 0.9s; }*/
+/*.delay-4 { animation-delay: 1.2s; }*/
+
+/*!* Nav mờ dần vào khi tải trang *!*/
+/*.home-page header.site-nav {*/
+/*  animation: fadeIn 0.8s ease-out both;*/
+/*}*/
+/*.movie-hero-title {*/
+/*  font-family: 'Playfair Display', Georgia, serif;*/
+/*  font-weight: 700;*/
+/*  font-size: clamp(2.4rem, 6vw, 4.5rem);*/
+/*  line-height: 1.1;*/
+/*  color: #ede9e4;*/
+/*  margin: 16px 0;*/
+/*}*/
+/*.movie-hero-meta {*/
+/*  display: flex;*/
+/*  align-items: center;*/
+/*  gap: 12px;*/
+/*  font-size: 0.9rem;*/
+/*  color: #7a7a90;*/
+/*  margin-bottom: 20px;*/
+/*}*/
+/*.movie-hero-desc {*/
+/*  font-size: 1rem;*/
+/*  line-height: 1.7;*/
+/*  color: rgba(237,233,228,0.75);*/
+/*  max-width: 560px;*/
+/*  margin-bottom: 32px;*/
+/*}*/
+/*.movie-hero-cta {*/
+/*  display: flex;*/
+/*  flex-wrap: wrap;*/
+/*  gap: 16px;*/
+/*}*/
+/*.btn-play,*/
+/*.btn-outline {*/
+/*  display: inline-flex;*/
+/*  align-items: center;*/
+/*  gap: 10px;*/
+/*  padding: 14px 32px;*/
+/*  border-radius: 999px;*/
+/*  font-weight: 600;*/
+/*  font-size: 0.9rem;*/
+/*  transition: all 0.2s ease;*/
+/*}*/
+/*.btn-play {*/
+/*  background: #c0162e;*/
+/*  color: #fff;*/
+/*  border: none;*/
+/*}*/
+/*.btn-play:hover {*/
+/*  background: #a11226;*/
+/*  transform: translateY(-2px);*/
+/*}*/
+/*.btn-outline {*/
+/*  background: transparent;*/
+/*  color: #ede9e4;*/
+/*  border: 1px solid rgba(255,255,255,0.2);*/
+/*}*/
+/*.btn-outline:hover {*/
+/*  background: rgba(255,255,255,0.06);*/
+/*}*/
+
+/*@media (max-width: 768px) {*/
+/*  .movie-hero-content { padding: 0 20px 60px; }*/
+/*}*/
+
+/*!* Dots carousel hero (01/02/03) *!*/
+/*.hero-dots {*/
+/*  position: absolute;*/
+/*  z-index: 3;*/
+/*  right: 6%;*/
+/*  bottom: 56px;*/
+/*  display: flex;*/
+/*  flex-direction: column;*/
+/*  gap: 10px;*/
+/*  align-items: flex-end;*/
+/*}*/
+/*.hero-dot {*/
+/*  background: none;*/
+/*  border: none;*/
+/*  cursor: pointer;*/
+/*  font-size: 0.7rem;*/
+/*  font-weight: 600;*/
+/*  font-family: "DM Sans", sans-serif;*/
+/*  color: rgba(255, 255, 255, 0.35);*/
+/*  letter-spacing: 1px;*/
+/*  display: flex;*/
+/*  align-items: center;*/
+/*  padding: 4px 0;*/
+/*  transition: color 0.2s ease;*/
+/*}*/
+/*.hero-dot:hover { color: rgba(255, 255, 255, 0.7); }*/
+/*.hero-dot.active { color: #fff; }*/
+/*.hero-dot::after {*/
+/*  content: "";*/
+/*  display: inline-block;*/
+/*  width: 24px;*/
+/*  height: 2px;*/
+/*  background: rgba(255, 255, 255, 0.2);*/
+/*  margin-left: 8px;*/
+/*  transition: all 0.2s ease;*/
+/*}*/
+/*.hero-dot.active::after {*/
+/*  width: 32px;*/
+/*  background: #d4a44c;*/
+/*}*/
+/*.movie-hero-content.hero-fade-out {*/
+/*  opacity: 0;*/
+/*  transition: opacity 0.2s ease;*/
+/*}*/
+/*.movie-hero-content {*/
+/*  transition: opacity 0.2s ease;*/
+/*}*/
+/*@media (max-width: 768px) {*/
+/*  .hero-dots { display: none; }*/
+/*}*/
+
+/*!* Admin modal *!*/
+/*.admin-btn { background: #c0162e; }*/
+/*.admin-btn:hover { background: #a11226; }*/
+/*#adminModal .modal-content {*/
+/*  background-color: #10101c !important;*/
+/*  color: #ede9e4 !important;*/
+/*}*/
+/*#adminCodeInput {*/
+/*  background: #18182a;*/
+/*  border: 1px solid rgba(255,255,255,0.1);*/
+/*  color: #ede9e4;*/
+/*}*/
+
+/*!* ============================================================*/
+/*   Style bộ nút Admin & Đăng Nhập (Nav Auth)*/
+/*   ============================================================ *!*/
+/*.nav-auth {*/
+/*  display: flex;*/
+/*  align-items: center;*/
+/*  gap: 12px;*/
+/*}*/
+
+/*!* Nút Admin *!*/
+/*.btn-admin-pill {*/
+/*  display: inline-flex;*/
+/*  align-items: center;*/
+/*  gap: 6px;*/
+/*  background: rgba(255, 255, 255, 0.08);*/
+/*  color: #ede9e4;*/
+/*  border: 1px solid rgba(255, 255, 255, 0.15);*/
+/*  padding: 8px 18px;*/
+/*  border-radius: 999px;*/
+/*  font-size: 0.88rem;*/
+/*  font-weight: 500;*/
+/*  cursor: pointer;*/
+/*  transition: all 0.25s ease;*/
+/*  outline: none;*/
+/*}*/
+
+/*.btn-admin-pill i {*/
+/*  font-size: 0.8rem;*/
+/*  color: #d4a44c; !* Icon khóa màu vàng kim *!*/
+/*}*/
+
+/*.btn-admin-pill:hover {*/
+/*  background: rgba(212, 164, 76, 0.15);*/
+/*  border-color: #d4a44c;*/
+/*  color: #d4a44c;*/
+/*  transform: translateY(-2px);*/
+/*}*/
+
+/*!* Nút Đăng Nhập *!*/
+/*.btn-login-pill {*/
+/*  display: inline-flex;*/
+/*  align-items: center;*/
+/*  background: #c0162e; !* Màu đỏ chủ đạo *!*/
+/*  color: #ffffff !important;*/
+/*  padding: 8px 20px;*/
+/*  border-radius: 999px;*/
+/*  font-size: 0.88rem;*/
+/*  font-weight: 600;*/
+/*  text-decoration: none;*/
+/*  transition: all 0.25s ease;*/
+/*  box-shadow: 0 4px 12px rgba(192, 22, 46, 0.35);*/
+/*}*/
+
+/*.btn-login-pill:hover {*/
+/*  background: #e01b35;*/
+/*  transform: translateY(-2px);*/
+/*  box-shadow: 0 6px 16px rgba(192, 22, 46, 0.55);*/
+/*}*/
+
+
+
+/*!*!* ============================================================*!*/
+/*!*   cinema-theme.css*!*/
+/*!*   Theme lấy từ cinema-app-frontend, CHỈ áp dụng cho Phim.html*!*/
+/*!*   (chỉ có tác dụng khi file này được <link> vào trang này)*!*/
+/*!*   ============================================================ *!*!*/
+
+/*!*@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap');*!*/
+
+/*!*!* --- Ghi đè biến màu gốc bằng bảng màu cinema-app (cả light & dark toggle) --- *!*!*/
+/*!*:root,*!*/
+/*!*[data-theme="dark"] {*!*/
+/*!*  --primary-color: #d4a44c;      !* gold *!*!*/
+/*!*  --secondary-color: #c0162e;    !* red *!*!*/
+/*!*  --accent-color: #f0c96b;       !* gold light *!*!*/
+/*!*  --light-color: #10101c;        !* surface *!*!*/
+/*!*  --dark-color: #ede9e4;         !* text chính *!*!*/
+/*!*  --text-color: #7a7a90;         !* text phụ / muted *!*!*/
+/*!*  --bg-color: #07070e;*!*/
+/*!*  --card-bg: #10101c;*!*/
+/*!*  --header-bg: #07070ecc;*!*/
+/*!*  --footer-bg: #07070e;*!*/
+/*!*  --footer-text: #ede9e4;*!*/
+/*!*  --footer-link: #7a7a90;*!*/
+/*!*  --border-color: rgba(255,255,255,0.07);*!*/
+/*!*  --shadow-color: rgba(0,0,0,0.5);*!*/
+/*!*  --box-shadow: 0 10px 30px rgba(0,0,0,0.45);*!*/
+/*!*  --banner-text-color: #ede9e4;*!*/
+/*!*}*!*/
+
+/*!*body {*!*/
+/*!*  font-family: 'DM Sans', system-ui, sans-serif;*!*/
+/*!*}*!*/
+
+/*!*h1, h2, h3, .DanhHieu {*!*/
+/*!*  font-family: 'Playfair Display', Georgia, serif !important;*!*/
+/*!*}*!*/
+
+/*!*!* --- Banner đầu trang --- *!*!*/
+/*!*.page-banner {*!*/
+/*!*  background: linear-gradient(to bottom, rgba(7,7,14,0.4), #07070e), #10101c;*!*/
+/*!*}*!*/
+/*!*.page-banner h1,*!*/
+/*!*.page-banner p {*!*/
+/*!*  color: #ede9e4 !important;*!*/
+/*!*}*!*/
+
+/*!*!* --- Bộ lọc thể loại --- *!*!*/
+/*!*.filter-btn {*!*/
+/*!*  border-color: rgba(255,255,255,0.15);*!*/
+/*!*  color: #ede9e4;*!*/
+/*!*}*!*/
+/*!*.filter-btn:hover,*!*/
+/*!*.filter-btn.active {*!*/
+/*!*  color: #fff;*!*/
+/*!*}*!*/
+
+/*!*!* --- Thẻ phim (product-card) --- *!*!*/
+/*!*.product-card {*!*/
+/*!*  background-color: #10101c;*!*/
+/*!*  border: 1px solid rgba(255,255,255,0.07);*!*/
+/*!*}*!*/
+/*!*.product-card::before {*!*/
+/*!*  background: linear-gradient(to right, #d4a44c, #c0162e);*!*/
+/*!*}*!*/
+/*!*.product-info h3 {*!*/
+/*!*  color: #ede9e4;*!*/
+/*!*}*!*/
+/*!*.product-info .price {*!*/
+/*!*  color: #d4a44c;*!*/
+/*!*  font-weight: 600;*!*/
+/*!*}*!*/
+/*!*.product-info .description {*!*/
+/*!*  color: rgba(237,233,228,0.65);*!*/
+/*!*}*!*/
+/*!*.product-info .btn-secondary {*!*/
+/*!*  background: #c0162e;*!*/
+/*!*  color: #fff;*!*/
+/*!*  border-radius: 999px;*!*/
+/*!*  border: none;*!*/
+/*!*  padding: 8px 18px;*!*/
+/*!*  transition: background 0.2s ease;*!*/
+/*!*}*!*/
+/*!*.product-info .btn-secondary:hover {*!*/
+/*!*  background: #a11226;*!*/
+/*!*}*!*/
+
+/*!*!* --- Modal đặt vé (booking) --- *!*!*/
+/*!*.modal-content,*!*/
+/*!*#bookingModal .modal-content {*!*/
+/*!*  background-color: #10101c !important;*!*/
+/*!*  color: #ede9e4 !important;*!*/
+/*!*  border: 1px solid rgba(255,255,255,0.08);*!*/
+/*!*}*!*/
+/*!*.modal-content h2 {*!*/
+/*!*  color: #ede9e4;*!*/
+/*!*}*!*/
+/*!*.modal-content .close {*!*/
+/*!*  color: #7a7a90;*!*/
+/*!*}*!*/
+/*!*.modal-content .close:hover {*!*/
+/*!*  color: #ede9e4;*!*/
+/*!*}*!*/
+
+/*!*!* Date tabs *!*!*/
+/*!*.date-tabs li {*!*/
+/*!*  background: #18182a;*!*/
+/*!*  color: #ede9e4;*!*/
+/*!*  border-color: transparent;*!*/
+/*!*}*!*/
+/*!*.date-tabs li:hover {*!*/
+/*!*  background: #20203a;*!*/
+/*!*}*!*/
+/*!*.date-tabs li.active {*!*/
+/*!*  background: #c0162e;*!*/
+/*!*  border-color: #c0162e;*!*/
+/*!*  color: #fff;*!*/
+/*!*}*!*/
+
+/*!*!* Suất chiếu *!*!*/
+/*!*.showtime-btn {*!*/
+/*!*  background: #18182a;*!*/
+/*!*  border: 1px solid rgba(255,255,255,0.08);*!*/
+/*!*  color: #ede9e4;*!*/
+/*!*}*!*/
+/*!*.showtime-btn:hover,*!*/
+/*!*.showtime-btn.active,*!*/
+/*!*.showtime-btn.selected {*!*/
+/*!*  background: rgba(212,164,76,0.15);*!*/
+/*!*  border-color: #d4a44c;*!*/
+/*!*  color: #d4a44c;*!*/
+/*!*}*!*/
+
+/*!*!* Sơ đồ ghế *!*!*/
+/*!*.seat,*!*/
+/*!*#seat-map button {*!*/
+/*!*  background: #18182a;*!*/
+/*!*  color: #ede9e4;*!*/
+/*!*}*!*/
+/*!*.seat.free { background: #18182a; }*!*/
+/*!*.seat.selected,*!*/
+/*!*#seat-map button.selected { background: #d4a44c; color: #07070e; }*!*/
+/*!*.seat.booked,*!*/
+/*!*#seat-map button.booked { background: #3a3a4a; color: #7a7a90; }*!*/
+/*!*.seat:hover:not(.booked):not(.selected) { background: rgba(212,164,76,0.25); }*!*/
+
+/*!*!* Form đặt vé *!*!*/
+/*!*#booking-form label { color: #ede9e4; }*!*/
+/*!*#booking-form input[type="number"],*!*/
+/*!*#booking-form input[readonly] {*!*/
+/*!*  background: #18182a;*!*/
+/*!*  border: 1px solid rgba(255,255,255,0.1);*!*/
+/*!*  color: #ede9e4;*!*/
+/*!*}*!*/
+/*!*#total_price { color: #d4a44c; }*!*/
+/*!*#booking-form button {*!*/
+/*!*  background: #c0162e;*!*/
+/*!*  border-radius: 999px;*!*/
+/*!*}*!*/
+/*!*#booking-form button:hover { background: #a11226; }*!*/
+
+/*!*!* ============================================================*!*/
+/*!*   Phần riêng cho index.html (trang chủ)*!*/
+/*!*   ============================================================ *!*!*/
+
+/*!*!* --- Hero banner đầu trang chủ --- *!*!*/
+/*!*.hero {*!*/
+/*!*  background: linear-gradient(to bottom, rgba(7,7,14,0.35), #07070e), #10101c;*!*/
+/*!*}*!*/
+/*!*.hero h2,*!*/
+/*!*.hero p {*!*/
+/*!*  color: #ede9e4 !important;*!*/
+/*!*  text-shadow: none;*!*/
+/*!*  font-family: 'Playfair Display', Georgia, serif;*!*/
+/*!*}*!*/
+/*!*.hero .btn,*!*/
+/*!*.hero .btn-secondary {*!*/
+/*!*  color: #fff !important;*!*/
+/*!*}*!*/
+
+/*!*!* --- Panel "Phim nổi bật" (ThongTinSanPhamNoiBat) --- *!*!*/
+/*!*.ThongTinSanPhamNoiBat {*!*/
+/*!*  background: #07070e;*!*/
+/*!*}*!*/
+/*!*.SanPhamNoiBat-text {*!*/
+/*!*  background: rgba(16,16,28,0.92);*!*/
+/*!*  color: #ede9e4;*!*/
+/*!*  border: 1px solid rgba(255,255,255,0.07);*!*/
+/*!*}*!*/
+/*!*.SanPhamNoiBat-text .subtitle {*!*/
+/*!*  color: #d4a44c;*!*/
+/*!*}*!*/
+/*!*.SanPhamNoiBat-text .features li::before {*!*/
+/*!*  color: #d4a44c;*!*/
+/*!*}*!*/
+/*!*.SanPhamNoiBat-text h3 {*!*/
+/*!*  color: #d4a44c;*!*/
+/*!*}*!*/
+
+/*!*!* --- Dấu ngoặc kép trang trí trong testimonial --- *!*!*/
+/*!*.testimonial-content::before {*!*/
+/*!*  color: rgba(212,164,76,0.25);*!*/
+/*!*}*!*/
+/*!*.testimonial-content::after {*!*/
+/*!*  color: rgba(192,22,46,0.25);*!*/
+/*!*}*!*/
+
+/*!*!* --- Badge kiểu cinema-app (dùng cho movie-card & hero) --- *!*!*/
+/*!*.badge {*!*/
+/*!*  display: inline-flex;*!*/
+/*!*  align-items: center;*!*/
+/*!*  padding: 2px 10px;*!*/
+/*!*  border-radius: 4px;*!*/
+/*!*  font-size: 0.72rem;*!*/
+/*!*  font-weight: 600;*!*/
+/*!*  background: rgba(255,255,255,0.08);*!*/
+/*!*  color: rgba(237,233,228,0.75);*!*/
+/*!*  border: 1px solid rgba(255,255,255,0.1);*!*/
+/*!*}*!*/
+/*!*.badge-gold {*!*/
+/*!*  background: rgba(212,164,76,0.15);*!*/
+/*!*  color: #d4a44c;*!*/
+/*!*  border-color: rgba(212,164,76,0.3);*!*/
+/*!*}*!*/
+/*!*.badge-red {*!*/
+/*!*  background: rgba(192,22,46,0.2);*!*/
+/*!*  color: #f06070;*!*/
+/*!*  border-color: rgba(192,22,46,0.3);*!*/
+/*!*}*!*/
+
+/*!*!* --- Badge thể loại đè lên poster phim --- *!*!*/
+/*!*.movie-poster { position: relative; }*!*/
+/*!*.movie-badges {*!*/
+/*!*  position: absolute;*!*/
+/*!*  top: 10px;*!*/
+/*!*  left: 10px;*!*/
+/*!*  display: flex;*!*/
+/*!*  gap: 6px;*!*/
+/*!*  flex-wrap: wrap;*!*/
+/*!*  max-width: calc(100% - 20px);*!*/
+/*!*}*!*/
+
+/*!*!* --- Hàng meta (thời lượng / giá) trong movie-card --- *!*!*/
+/*!*.movie-meta-row {*!*/
+/*!*  display: flex;*!*/
+/*!*  align-items: center;*!*/
+/*!*  justify-content: space-between;*!*/
+/*!*  font-size: 0.85rem;*!*/
+/*!*  margin: 6px 0 12px;*!*/
+/*!*}*!*/
+/*!*.movie-duration { color: #7a7a90; }*!*/
+/*!*.movie-price { color: #d4a44c; font-weight: 600; }*!*/
+
+/*!*!* --- Tiêu đề section kiểu eyebrow + heading (thay cho .section-title đơn) --- *!*!*/
+/*!*.section-heading {*!*/
+/*!*  display: flex;*!*/
+/*!*  align-items: baseline;*!*/
+/*!*  justify-content: space-between;*!*/
+/*!*  flex-wrap: wrap;*!*/
+/*!*  gap: 10px;*!*/
+/*!*  margin-bottom: 40px;*!*/
+/*!*}*!*/
+/*!*.section-heading .eyebrow {*!*/
+/*!*  font-size: 0.75rem;*!*/
+/*!*  font-weight: 700;*!*/
+/*!*  letter-spacing: 0.12em;*!*/
+/*!*  text-transform: uppercase;*!*/
+/*!*  color: #d4a44c;*!*/
+/*!*  margin-bottom: 6px;*!*/
+/*!*}*!*/
+/*!*.section-heading .section-title {*!*/
+/*!*  margin-bottom: 0;*!*/
+/*!*  text-align: left;*!*/
+/*!*}*!*/
+/*!*.section-heading .section-title::after {*!*/
+/*!*  display: none;*!*/
+/*!*}*!*/
+
+/*!*!* --- Badge + nút CTA trong panel Hot phim (thay cho .subtitle) --- *!*!*/
+/*!*.hero-badges {*!*/
+/*!*  display: flex;*!*/
+/*!*  gap: 8px;*!*/
+/*!*  flex-wrap: wrap;*!*/
+/*!*  margin-bottom: 16px;*!*/
+/*!*}*!*/
+/*!*.hero-cta {*!*/
+/*!*  display: flex;*!*/
+/*!*  align-items: center;*!*/
+/*!*  gap: 20px;*!*/
+/*!*  flex-wrap: wrap;*!*/
+/*!*  margin-top: 10px;*!*/
+/*!*}*!*/
+/*!*.hero-cta h3 { margin: 0; color: #d4a44c; }*!*/
+
+/*!*!* ============================================================*!*/
+/*!*   Nav cố định + Hero full-màn-hình (giống HomeView của cinema-app)*!*/
+/*!*   Chỉ áp dụng cho index.html qua class .home-page trên <body>*!*/
+/*!*   ============================================================ *!*!*/
+
+/*!*.home-page header.site-nav {*!*/
+/*!*  position: fixed;*!*/
+/*!*  top: 0; left: 0; right: 0;*!*/
+/*!*  z-index: 1000;*!*/
+/*!*  background: linear-gradient(to bottom, rgba(7,7,14,0.95) 0%, rgba(7,7,14,0) 100%);*!*/
+/*!*  box-shadow: none;*!*/
+/*!*}*!*/
+/*!*.home-page header.site-nav .menu a {*!*/
+/*!*  color: rgba(237,233,228,0.75);*!*/
+/*!*}*!*/
+/*!*.home-page header.site-nav .menu a:hover,*!*/
+/*!*.home-page header.site-nav .menu a.active {*!*/
+/*!*  color: #ede9e4;*!*/
+/*!*}*!*/
+
+/*!*.movie-hero {*!*/
+/*!*  position: relative;*!*/
+/*!*  min-height: 100vh;*!*/
+/*!*  min-height: 100dvh;*!*/
+/*!*  overflow: hidden;*!*/
+/*!*  display: flex;*!*/
+/*!*  align-items: flex-end;*!*/
+/*!*}*!*/
+/*!*.movie-hero-bg {*!*/
+/*!*  position: absolute;*!*/
+/*!*  inset: 0;*!*/
+/*!*  width: 100%;*!*/
+/*!*  height: 100%;*!*/
+/*!*  object-fit: cover;*!*/
+/*!*  animation: heroKenBurns 16s ease-out forwards;*!*/
+/*!*}*!*/
+/*!*@keyframes heroKenBurns {*!*/
+/*!*  from { transform: scale(1.12); }*!*/
+/*!*  to   { transform: scale(1); }*!*/
+/*!*}*!*/
+/*!*.movie-hero-overlay {*!*/
+/*!*  position: absolute;*!*/
+/*!*  inset: 0;*!*/
+/*!*  background:*!*/
+/*!*    linear-gradient(to right, rgba(7,7,14,0.92) 0%, rgba(7,7,14,0.55) 50%, rgba(7,7,14,0.15) 100%),*!*/
+/*!*    linear-gradient(to top, #07070e 0%, transparent 45%);*!*/
+/*!*}*!*/
+/*!*.movie-hero-content {*!*/
+/*!*  position: relative;*!*/
+/*!*  z-index: 2;*!*/
+/*!*  padding: 0 48px 80px;*!*/
+/*!*  max-width: 720px;*!*/
+/*!*}*!*/
+
+/*!*!* --- Nối dài hệ thống animate-text/delay có sẵn trong styles.css --- *!*!*/
+/*!*.delay-3 { animation-delay: 0.9s; }*!*/
+/*!*.delay-4 { animation-delay: 1.2s; }*!*/
+
+/*!*!* Nav mờ dần vào khi tải trang *!*!*/
+/*!*.home-page header.site-nav {*!*/
+/*!*  animation: fadeIn 0.8s ease-out both;*!*/
+/*!*}*!*/
+/*!*.movie-hero-title {*!*/
+/*!*  font-family: 'Playfair Display', Georgia, serif;*!*/
+/*!*  font-weight: 700;*!*/
+/*!*  font-size: clamp(2.4rem, 6vw, 4.5rem);*!*/
+/*!*  line-height: 1.1;*!*/
+/*!*  color: #ede9e4;*!*/
+/*!*  margin: 16px 0;*!*/
+/*!*}*!*/
+/*!*.movie-hero-meta {*!*/
+/*!*  display: flex;*!*/
+/*!*  align-items: center;*!*/
+/*!*  gap: 12px;*!*/
+/*!*  font-size: 0.9rem;*!*/
+/*!*  color: #7a7a90;*!*/
+/*!*  margin-bottom: 20px;*!*/
+/*!*}*!*/
+/*!*.movie-hero-desc {*!*/
+/*!*  font-size: 1rem;*!*/
+/*!*  line-height: 1.7;*!*/
+/*!*  color: rgba(237,233,228,0.75);*!*/
+/*!*  max-width: 560px;*!*/
+/*!*  margin-bottom: 32px;*!*/
+/*!*}*!*/
+/*!*.movie-hero-cta {*!*/
+/*!*  display: flex;*!*/
+/*!*  flex-wrap: wrap;*!*/
+/*!*  gap: 16px;*!*/
+/*!*}*!*/
+/*!*.btn-play,*!*/
+/*!*.btn-outline {*!*/
+/*!*  display: inline-flex;*!*/
+/*!*  align-items: center;*!*/
+/*!*  gap: 10px;*!*/
+/*!*  padding: 14px 32px;*!*/
+/*!*  border-radius: 999px;*!*/
+/*!*  font-weight: 600;*!*/
+/*!*  font-size: 0.9rem;*!*/
+/*!*  transition: all 0.2s ease;*!*/
+/*!*}*!*/
+/*!*.btn-play {*!*/
+/*!*  background: #c0162e;*!*/
+/*!*  color: #fff;*!*/
+/*!*  border: none;*!*/
+/*!*}*!*/
+/*!*.btn-play:hover {*!*/
+/*!*  background: #a11226;*!*/
+/*!*  transform: translateY(-2px);*!*/
+/*!*}*!*/
+/*!*.btn-outline {*!*/
+/*!*  background: transparent;*!*/
+/*!*  color: #ede9e4;*!*/
+/*!*  border: 1px solid rgba(255,255,255,0.2);*!*/
+/*!*}*!*/
+/*!*.btn-outline:hover {*!*/
+/*!*  background: rgba(255,255,255,0.06);*!*/
+/*!*}*!*/
+
+/*!*@media (max-width: 768px) {*!*/
+/*!*  .movie-hero-content { padding: 0 20px 60px; }*!*/
+/*!*}*!*/
+
+/*!*!* Admin modal *!*!*/
+/*!*.admin-btn { background: #c0162e; }*!*/
+/*!*.admin-btn:hover { background: #a11226; }*!*/
+/*!*#adminModal .modal-content {*!*/
+/*!*  background-color: #10101c !important;*!*/
+/*!*  color: #ede9e4 !important;*!*/
+/*!*}*!*/
+/*!*#adminCodeInput {*!*/
+/*!*  background: #18182a;*!*/
+/*!*  border: 1px solid rgba(255,255,255,0.1);*!*/
+/*!*  color: #ede9e4;*!*/
+/*!*}*!*/
+
+/*!*!* ============================================================*!*/
+/*!*   Style bộ nút Admin & Đăng Nhập (Nav Auth)*!*/
+/*!*   ============================================================ *!*!*/
+/*!*.nav-auth {*!*/
+/*!*  display: flex;*!*/
+/*!*  align-items: center;*!*/
+/*!*  gap: 12px;*!*/
+/*!*}*!*/
+
+/*!*!* Nút Admin *!*!*/
+/*!*.btn-admin-pill {*!*/
+/*!*  display: inline-flex;*!*/
+/*!*  align-items: center;*!*/
+/*!*  gap: 6px;*!*/
+/*!*  background: rgba(255, 255, 255, 0.08);*!*/
+/*!*  color: #ede9e4;*!*/
+/*!*  border: 1px solid rgba(255, 255, 255, 0.15);*!*/
+/*!*  padding: 8px 18px;*!*/
+/*!*  border-radius: 999px;*!*/
+/*!*  font-size: 0.88rem;*!*/
+/*!*  font-weight: 500;*!*/
+/*!*  cursor: pointer;*!*/
+/*!*  transition: all 0.25s ease;*!*/
+/*!*  outline: none;*!*/
+/*!*}*!*/
+
+/*!*.btn-admin-pill i {*!*/
+/*!*  font-size: 0.8rem;*!*/
+/*!*  color: #d4a44c; !* Icon khóa màu vàng kim *!*!*/
+/*!*}*!*/
+
+/*!*.btn-admin-pill:hover {*!*/
+/*!*  background: rgba(212, 164, 76, 0.15);*!*/
+/*!*  border-color: #d4a44c;*!*/
+/*!*  color: #d4a44c;*!*/
+/*!*  transform: translateY(-2px);*!*/
+/*!*}*!*/
+
+/*!*!* Nút Đăng Nhập *!*!*/
+/*!*.btn-login-pill {*!*/
+/*!*  display: inline-flex;*!*/
+/*!*  align-items: center;*!*/
+/*!*  background: #c0162e; !* Màu đỏ chủ đạo *!*!*/
+/*!*  color: #ffffff !important;*!*/
+/*!*  padding: 8px 20px;*!*/
+/*!*  border-radius: 999px;*!*/
+/*!*  font-size: 0.88rem;*!*/
+/*!*  font-weight: 600;*!*/
+/*!*  text-decoration: none;*!*/
+/*!*  transition: all 0.25s ease;*!*/
+/*!*  box-shadow: 0 4px 12px rgba(192, 22, 46, 0.35);*!*/
+/*!*}*!*/
+
+/*!*.btn-login-pill:hover {*!*/
+/*!*  background: #e01b35;*!*/
+/*!*  transform: translateY(-2px);*!*/
+/*!*  box-shadow: 0 6px 16px rgba(192, 22, 46, 0.55);*!*/
+/*!*}*!*/
+
+/*!* ============================================================*/
+/*   cinema-theme.css*/
+/*   Theme lấy từ cinema-app-frontend, CHỈ áp dụng cho Phim.html*/
+/*   (chỉ có tác dụng khi file này được <link> vào trang này)*/
+/*   ============================================================ *!*/
+
+
+
+
+/*@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap');*/
+
+/*!* --- Ghi đè biến màu gốc bằng bảng màu cinema-app (cả light & dark toggle) --- *!*/
+/*:root,*/
+/*[data-theme="dark"] {*/
+/*  --primary-color: #d4a44c;      !* gold *!*/
+/*  --secondary-color: #c0162e;    !* red *!*/
+/*  --accent-color: #f0c96b;       !* gold light *!*/
+/*  --light-color: #10101c;        !* surface *!*/
+/*  --dark-color: #ede9e4;         !* text chính *!*/
+/*  --text-color: #7a7a90;         !* text phụ / muted *!*/
+/*  --bg-color: #07070e;*/
+/*  --card-bg: #10101c;*/
+/*  --header-bg: #07070ecc;*/
+/*  --footer-bg: #07070e;*/
+/*  --footer-text: #ede9e4;*/
+/*  --footer-link: #7a7a90;*/
+/*  --border-color: rgba(255,255,255,0.07);*/
+/*  --shadow-color: rgba(0,0,0,0.5);*/
+/*  --box-shadow: 0 10px 30px rgba(0,0,0,0.45);*/
+/*  --banner-text-color: #ede9e4;*/
+/*}*/
+
+/*body {*/
+/*  font-family: 'DM Sans', system-ui, sans-serif;*/
+/*}*/
+
+/*h1, h2, h3, .DanhHieu {*/
+/*  font-family: 'Playfair Display', Georgia, serif !important;*/
+/*}*/
+
+/*!* --- Banner đầu trang --- *!*/
+/*.page-banner {*/
+/*  background: linear-gradient(to bottom, rgba(7,7,14,0.4), #07070e), #10101c;*/
+/*}*/
+/*.page-banner h1,*/
+/*.page-banner p {*/
+/*  color: #ede9e4 !important;*/
+/*}*/
+
+/*!* --- Bộ lọc thể loại --- *!*/
+/*.filter-btn {*/
+/*  border-color: rgba(255,255,255,0.15);*/
+/*  color: #ede9e4;*/
+/*}*/
+/*.filter-btn:hover,*/
+/*.filter-btn.active {*/
+/*  color: #fff;*/
+/*}*/
+
+/*!* --- Thẻ phim (product-card) --- *!*/
+/*.product-card {*/
+/*  background-color: #10101c;*/
+/*  border: 1px solid rgba(255,255,255,0.07);*/
+/*}*/
+/*.product-card::before {*/
+/*  background: linear-gradient(to right, #d4a44c, #c0162e);*/
+/*}*/
+/*.product-info h3 {*/
+/*  color: #ede9e4;*/
+/*}*/
+/*.product-info .price {*/
+/*  color: #d4a44c;*/
+/*  font-weight: 600;*/
+/*}*/
+/*.product-info .description {*/
+/*  color: rgba(237,233,228,0.65);*/
+/*}*/
+/*.product-info .btn-secondary {*/
+/*  background: #c0162e;*/
+/*  color: #fff;*/
+/*  border-radius: 999px;*/
+/*  border: none;*/
+/*  padding: 8px 18px;*/
+/*  transition: background 0.2s ease;*/
+/*}*/
+/*.product-info .btn-secondary:hover {*/
+/*  background: #a11226;*/
+/*}*/
+
+/*!* --- Modal đặt vé (booking) --- *!*/
+/*.modal-content,*/
+/*#bookingModal .modal-content {*/
+/*  background-color: #10101c !important;*/
+/*  color: #ede9e4 !important;*/
+/*  border: 1px solid rgba(255,255,255,0.08);*/
+/*}*/
+/*.modal-content h2 {*/
+/*  color: #ede9e4;*/
+/*}*/
+/*.modal-content .close {*/
+/*  color: #7a7a90;*/
+/*}*/
+/*.modal-content .close:hover {*/
+/*  color: #ede9e4;*/
+/*}*/
+
+/*!* Date tabs *!*/
+/*.date-tabs li {*/
+/*  background: #18182a;*/
+/*  color: #ede9e4;*/
+/*  border-color: transparent;*/
+/*}*/
+/*.date-tabs li:hover {*/
+/*  background: #20203a;*/
+/*}*/
+/*.date-tabs li.active {*/
+/*  background: #c0162e;*/
+/*  border-color: #c0162e;*/
+/*  color: #fff;*/
+/*}*/
+
+/*!* Suất chiếu *!*/
+/*.showtime-btn {*/
+/*  background: #18182a;*/
+/*  border: 1px solid rgba(255,255,255,0.08);*/
+/*  color: #ede9e4;*/
+/*}*/
+/*.showtime-btn:hover,*/
+/*.showtime-btn.active,*/
+/*.showtime-btn.selected {*/
+/*  background: rgba(212,164,76,0.15);*/
+/*  border-color: #d4a44c;*/
+/*  color: #d4a44c;*/
+/*}*/
+
+/*!* Sơ đồ ghế *!*/
+/*.seat,*/
+/*#seat-map button {*/
+/*  background: #18182a;*/
+/*  color: #ede9e4;*/
+/*}*/
+/*.seat.free { background: #18182a; }*/
+/*.seat.selected,*/
+/*#seat-map button.selected { background: #d4a44c; color: #07070e; }*/
+/*.seat.booked,*/
+/*#seat-map button.booked { background: #3a3a4a; color: #7a7a90; }*/
+/*.seat:hover:not(.booked):not(.selected) { background: rgba(212,164,76,0.25); }*/
+
+/*!* Form đặt vé *!*/
+/*#booking-form label { color: #ede9e4; }*/
+/*#booking-form input[type="number"],*/
+/*#booking-form input[readonly] {*/
+/*  background: #18182a;*/
+/*  border: 1px solid rgba(255,255,255,0.1);*/
+/*  color: #ede9e4;*/
+/*}*/
+/*#total_price { color: #d4a44c; }*/
+/*#booking-form button {*/
+/*  background: #c0162e;*/
+/*  border-radius: 999px;*/
+/*}*/
+/*#booking-form button:hover { background: #a11226; }*/
+
+/*!* ============================================================*/
+/*   Phần riêng cho index.html (trang chủ)*/
+/*   ============================================================ *!*/
+
+/*!* --- Hero banner đầu trang chủ --- *!*/
+/*.hero {*/
+/*  background: linear-gradient(to bottom, rgba(7,7,14,0.35), #07070e), #10101c;*/
+/*}*/
+/*.hero h2,*/
+/*.hero p {*/
+/*  color: #ede9e4 !important;*/
+/*  text-shadow: none;*/
+/*  font-family: 'Playfair Display', Georgia, serif;*/
+/*}*/
+/*.hero .btn,*/
+/*.hero .btn-secondary {*/
+/*  color: #fff !important;*/
+/*}*/
+
+/*!* --- Panel "Phim nổi bật" (ThongTinSanPhamNoiBat) --- *!*/
+/*.ThongTinSanPhamNoiBat {*/
+/*  background: #07070e;*/
+/*}*/
+/*.SanPhamNoiBat-text {*/
+/*  background: rgba(16,16,28,0.92);*/
+/*  color: #ede9e4;*/
+/*  border: 1px solid rgba(255,255,255,0.07);*/
+/*}*/
+/*.SanPhamNoiBat-text .subtitle {*/
+/*  color: #d4a44c;*/
+/*}*/
+/*.SanPhamNoiBat-text .features li::before {*/
+/*  color: #d4a44c;*/
+/*}*/
+/*.SanPhamNoiBat-text h3 {*/
+/*  color: #d4a44c;*/
+/*}*/
+
+/*!* --- Dấu ngoặc kép trang trí trong testimonial --- *!*/
+/*.testimonial-content::before {*/
+/*  color: rgba(212,164,76,0.25);*/
+/*}*/
+/*.testimonial-content::after {*/
+/*  color: rgba(192,22,46,0.25);*/
+/*}*/
+
+/*!* --- Badge kiểu cinema-app (dùng cho movie-card & hero) --- *!*/
+/*.badge {*/
+/*  display: inline-flex;*/
+/*  align-items: center;*/
+/*  padding: 2px 10px;*/
+/*  border-radius: 4px;*/
+/*  font-size: 0.72rem;*/
+/*  font-weight: 600;*/
+/*  background: rgba(255,255,255,0.08);*/
+/*  color: rgba(237,233,228,0.75);*/
+/*  border: 1px solid rgba(255,255,255,0.1);*/
+/*}*/
+/*.badge-gold {*/
+/*  background: rgba(212,164,76,0.15);*/
+/*  color: #d4a44c;*/
+/*  border-color: rgba(212,164,76,0.3);*/
+/*}*/
+/*.badge-red {*/
+/*  background: rgba(192,22,46,0.2);*/
+/*  color: #f06070;*/
+/*  border-color: rgba(192,22,46,0.3);*/
+/*}*/
+
+/*!* --- Badge thể loại đè lên poster phim --- *!*/
+/*.movie-poster { position: relative; }*/
+/*.movie-badges {*/
+/*  position: absolute;*/
+/*  top: 10px;*/
+/*  left: 10px;*/
+/*  display: flex;*/
+/*  gap: 6px;*/
+/*  flex-wrap: wrap;*/
+/*  max-width: calc(100% - 20px);*/
+/*}*/
+
+/*!* --- Hàng meta (thời lượng / giá) trong movie-card --- *!*/
+/*.movie-meta-row {*/
+/*  display: flex;*/
+/*  align-items: center;*/
+/*  justify-content: space-between;*/
+/*  font-size: 0.85rem;*/
+/*  margin: 6px 0 12px;*/
+/*}*/
+/*.movie-duration { color: #7a7a90; }*/
+/*.movie-price { color: #d4a44c; font-weight: 600; }*/
+
+/*!* --- Tiêu đề section kiểu eyebrow + heading (thay cho .section-title đơn) --- *!*/
+/*.section-heading {*/
+/*  display: flex;*/
+/*  align-items: baseline;*/
+/*  justify-content: space-between;*/
+/*  flex-wrap: wrap;*/
+/*  gap: 10px;*/
+/*  margin-bottom: 40px;*/
+/*}*/
+/*.section-heading .eyebrow {*/
+/*  font-size: 0.75rem;*/
+/*  font-weight: 700;*/
+/*  letter-spacing: 0.12em;*/
+/*  text-transform: uppercase;*/
+/*  color: #d4a44c;*/
+/*  margin-bottom: 6px;*/
+/*}*/
+/*.section-heading .section-title {*/
+/*  margin-bottom: 0;*/
+/*  text-align: left;*/
+/*}*/
+/*.section-heading .section-title::after {*/
+/*  display: none;*/
+/*}*/
+
+/*!* --- Badge + nút CTA trong panel Hot phim (thay cho .subtitle) --- *!*/
+/*.hero-badges {*/
+/*  display: flex;*/
+/*  gap: 8px;*/
+/*  flex-wrap: wrap;*/
+/*  margin-bottom: 16px;*/
+/*}*/
+/*.hero-cta {*/
+/*  display: flex;*/
+/*  align-items: center;*/
+/*  gap: 20px;*/
+/*  flex-wrap: wrap;*/
+/*  margin-top: 10px;*/
+/*}*/
+/*.hero-cta h3 { margin: 0; color: #d4a44c; }*/
+
+/*!* ============================================================*/
+/*   Nav cố định + Hero full-màn-hình (giống HomeView của cinema-app)*/
+/*   Chỉ áp dụng cho index.html qua class .home-page trên <body>*/
+/*   ============================================================ *!*/
+
+/*.home-page header.site-nav {*/
+/*  position: fixed;*/
+/*  top: 0; left: 0; right: 0;*/
+/*  z-index: 1000;*/
+/*  background: linear-gradient(to bottom, rgba(7,7,14,0.95) 0%, rgba(7,7,14,0) 100%);*/
+/*  box-shadow: none;*/
+/*}*/
+/*.home-page header.site-nav .menu a {*/
+/*  color: rgba(237,233,228,0.75);*/
+/*}*/
+/*.home-page header.site-nav .menu a:hover,*/
+/*.home-page header.site-nav .menu a.active {*/
+/*  color: #ede9e4;*/
+/*}*/
+
+/*.movie-hero {*/
+/*  position: relative;*/
+/*  min-height: 100vh;*/
+/*  min-height: 100dvh;*/
+/*  overflow: hidden;*/
+/*  display: flex;*/
+/*  align-items: flex-end;*/
+/*}*/
+/*.movie-hero-bg {*/
+/*  position: absolute;*/
+/*  inset: 0;*/
+/*  width: 100%;*/
+/*  height: 100%;*/
+/*  object-fit: cover;*/
+/*  animation: heroKenBurns 16s ease-out forwards;*/
+/*}*/
+/*@keyframes heroKenBurns {*/
+/*  from { transform: scale(1.12); }*/
+/*  to   { transform: scale(1); }*/
+/*}*/
+/*.movie-hero-overlay {*/
+/*  position: absolute;*/
+/*  inset: 0;*/
+/*  background:*/
+/*          linear-gradient(to right, rgba(7,7,14,0.92) 0%, rgba(7,7,14,0.55) 50%, rgba(7,7,14,0.15) 100%),*/
+/*          linear-gradient(to top, #07070e 0%, transparent 45%);*/
+/*}*/
+/*.movie-hero-content {*/
+/*  position: relative;*/
+/*  z-index: 2;*/
+/*  padding: 0 48px 80px;*/
+/*  max-width: 720px;*/
+/*}*/
+
+/*!* --- Nối dài hệ thống animate-text/delay có sẵn trong styles.css --- *!*/
+/*.delay-3 { animation-delay: 0.9s; }*/
+/*.delay-4 { animation-delay: 1.2s; }*/
+
+/*!* Nav mờ dần vào khi tải trang *!*/
+/*.home-page header.site-nav {*/
+/*  animation: fadeIn 0.8s ease-out both;*/
+/*}*/
+/*.movie-hero-title {*/
+/*  font-family: 'Playfair Display', Georgia, serif;*/
+/*  font-weight: 700;*/
+/*  font-size: clamp(2.4rem, 6vw, 4.5rem);*/
+/*  line-height: 1.1;*/
+/*  color: #ede9e4;*/
+/*  margin: 16px 0;*/
+/*}*/
+/*.movie-hero-meta {*/
+/*  display: flex;*/
+/*  align-items: center;*/
+/*  gap: 12px;*/
+/*  font-size: 0.9rem;*/
+/*  color: #7a7a90;*/
+/*  margin-bottom: 20px;*/
+/*}*/
+/*.movie-hero-desc {*/
+/*  font-size: 1rem;*/
+/*  line-height: 1.7;*/
+/*  color: rgba(237,233,228,0.75);*/
+/*  max-width: 560px;*/
+/*  margin-bottom: 32px;*/
+/*}*/
+/*.movie-hero-cta {*/
+/*  display: flex;*/
+/*  flex-wrap: wrap;*/
+/*  gap: 16px;*/
+/*}*/
+/*.btn-play,*/
+/*.btn-outline {*/
+/*  display: inline-flex;*/
+/*  align-items: center;*/
+/*  gap: 10px;*/
+/*  padding: 14px 32px;*/
+/*  border-radius: 999px;*/
+/*  font-weight: 600;*/
+/*  font-size: 0.9rem;*/
+/*  transition: all 0.2s ease;*/
+/*}*/
+/*.btn-play {*/
+/*  background: #c0162e;*/
+/*  color: #fff;*/
+/*  border: none;*/
+/*}*/
+/*.btn-play:hover {*/
+/*  background: #a11226;*/
+/*  transform: translateY(-2px);*/
+/*}*/
+/*.btn-outline {*/
+/*  background: transparent;*/
+/*  color: #ede9e4;*/
+/*  border: 1px solid rgba(255,255,255,0.2);*/
+/*}*/
+/*.btn-outline:hover {*/
+/*  background: rgba(255,255,255,0.06);*/
+/*}*/
+
+/*@media (max-width: 768px) {*/
+/*  .movie-hero-content { padding: 0 20px 60px; }*/
+/*}*/
+
+/*!* Dots carousel hero (01/02/03) *!*/
+/*.hero-dots {*/
+/*  position: absolute;*/
+/*  z-index: 3;*/
+/*  right: 6%;*/
+/*  bottom: 56px;*/
+/*  display: flex;*/
+/*  flex-direction: column;*/
+/*  gap: 10px;*/
+/*  align-items: flex-end;*/
+/*}*/
+/*.hero-dot {*/
+/*  background: none;*/
+/*  border: none;*/
+/*  cursor: pointer;*/
+/*  font-size: 0.7rem;*/
+/*  font-weight: 600;*/
+/*  font-family: "DM Sans", sans-serif;*/
+/*  color: rgba(255, 255, 255, 0.35);*/
+/*  letter-spacing: 1px;*/
+/*  display: flex;*/
+/*  align-items: center;*/
+/*  padding: 4px 0;*/
+/*  transition: color 0.2s ease;*/
+/*}*/
+/*.hero-dot:hover { color: rgba(255, 255, 255, 0.7); }*/
+/*.hero-dot.active { color: #fff; }*/
+/*.hero-dot::after {*/
+/*  content: "";*/
+/*  display: inline-block;*/
+/*  width: 24px;*/
+/*  height: 2px;*/
+/*  background: rgba(255, 255, 255, 0.2);*/
+/*  margin-left: 8px;*/
+/*  transition: all 0.2s ease;*/
+/*}*/
+/*.hero-dot.active::after {*/
+/*  width: 32px;*/
+/*  background: #d4a44c;*/
+/*}*/
+/*.movie-hero-content.hero-fade-out {*/
+/*  opacity: 0;*/
+/*  transition: opacity 0.2s ease;*/
+/*}*/
+/*.movie-hero-content {*/
+/*  transition: opacity 0.2s ease;*/
+/*}*/
+/*@media (max-width: 768px) {*/
+/*  .hero-dots { display: none; }*/
+/*}*/
+
+/*!* Admin modal *!*/
+/*.admin-btn { background: #c0162e; }*/
+/*.admin-btn:hover { background: #a11226; }*/
+/*#adminModal .modal-content {*/
+/*  background-color: #10101c !important;*/
+/*  color: #ede9e4 !important;*/
+/*}*/
+/*#adminCodeInput {*/
+/*  background: #18182a;*/
+/*  border: 1px solid rgba(255,255,255,0.1);*/
+/*  color: #ede9e4;*/
+/*}*/
+
+/*!* ============================================================*/
+/*   Style bộ nút Admin & Đăng Nhập (Nav Auth)*/
+/*   ============================================================ *!*/
+/*.nav-auth {*/
+/*  display: flex;*/
+/*  align-items: center;*/
+/*  gap: 12px;*/
+/*}*/
+
+/*!* Nút Admin *!*/
+/*.btn-admin-pill {*/
+/*  display: inline-flex;*/
+/*  align-items: center;*/
+/*  gap: 6px;*/
+/*  background: rgba(255, 255, 255, 0.08);*/
+/*  color: #ede9e4;*/
+/*  border: 1px solid rgba(255, 255, 255, 0.15);*/
+/*  padding: 8px 18px;*/
+/*  border-radius: 999px;*/
+/*  font-size: 0.88rem;*/
+/*  font-weight: 500;*/
+/*  cursor: pointer;*/
+/*  transition: all 0.25s ease;*/
+/*  outline: none;*/
+/*}*/
+
+/*.btn-admin-pill i {*/
+/*  font-size: 0.8rem;*/
+/*  color: #d4a44c; !* Icon khóa màu vàng kim *!*/
+/*}*/
+
+/*.btn-admin-pill:hover {*/
+/*  background: rgba(212, 164, 76, 0.15);*/
+/*  border-color: #d4a44c;*/
+/*  color: #d4a44c;*/
+/*  transform: translateY(-2px);*/
+/*}*/
+
+/*!* Nút Đăng Nhập *!*/
+/*.btn-login-pill {*/
+/*  display: inline-flex;*/
+/*  align-items: center;*/
+/*  background: #c0162e; !* Màu đỏ chủ đạo *!*/
+/*  color: #ffffff !important;*/
+/*  padding: 8px 20px;*/
+/*  border-radius: 999px;*/
+/*  font-size: 0.88rem;*/
+/*  font-weight: 600;*/
+/*  text-decoration: none;*/
+/*  transition: all 0.25s ease;*/
+/*  box-shadow: 0 4px 12px rgba(192, 22, 46, 0.35);*/
+/*}*/
+
+/*.btn-login-pill:hover {*/
+/*  background: #e01b35;*/
+/*  transform: translateY(-2px);*/
+/*  box-shadow: 0 6px 16px rgba(192, 22, 46, 0.55);*/
+/*}*/
+/*!* ============================================================*/
+/*   HỆ THỐNG CHỌN GHẾ MỚI (seat-engine.js + booking-flow.js)*/
+/*   ============================================================ *!*/
+
+/*!* ----- Bộ chọn số vé ----- *!*/
+/*.qty-picker {*/
+/*  display: flex;*/
+/*  align-items: center;*/
+/*  justify-content: space-between;*/
+/*  gap: 12px;*/
+/*  padding: 12px 14px;*/
+/*  background: #10101c;*/
+/*  border: 1px solid rgba(255,255,255,0.08);*/
+/*  border-radius: 10px;*/
+/*  margin: 14px 0;*/
+/*}*/
+/*.qty-picker .qty-label { font-size: 0.85rem; color: #a8a8ba; }*/
+/*.qty-stepper { display: flex; align-items: center; gap: 14px; }*/
+/*.qty-stepper button {*/
+/*  width: 30px; height: 30px;*/
+/*  border-radius: 50%;*/
+/*  border: 1px solid rgba(255,255,255,0.15);*/
+/*  background: transparent;*/
+/*  color: #ede9e4;*/
+/*  font-size: 1rem;*/
+/*  cursor: pointer;*/
+/*  transition: background 0.15s ease;*/
+/*}*/
+/*.qty-stepper button:hover { background: rgba(255,255,255,0.08); }*/
+/*.qty-stepper span { min-width: 16px; text-align: center; font-weight: 700; color: #d4a44c; }*/
+
+/*!* ----- Danh sách lựa chọn ghế (option) ----- *!*/
+/*.seat-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }*/
+/*.seat-options-empty { font-size: 0.82rem; color: #7a7a90; margin: 8px 0; }*/
+/*.seat-option-btn {*/
+/*  display: flex;*/
+/*  align-items: center;*/
+/*  gap: 10px;*/
+/*  padding: 10px 14px;*/
+/*  background: #10101c;*/
+/*  border: 1px solid rgba(255,255,255,0.08);*/
+/*  border-radius: 10px;*/
+/*  color: #ede9e4;*/
+/*  font-family: inherit;*/
+/*  font-size: 0.85rem;*/
+/*  cursor: pointer;*/
+/*  text-align: left;*/
+/*  transition: all 0.15s ease;*/
+/*}*/
+/*.seat-option-btn:hover { border-color: rgba(212,164,76,0.4); }*/
+/*.seat-option-btn.active {*/
+/*  border-color: #d4a44c;*/
+/*  background: rgba(212,164,76,0.1);*/
+/*}*/
+/*.seat-option-tag {*/
+/*  flex-shrink: 0;*/
+/*  font-size: 0.7rem;*/
+/*  font-weight: 700;*/
+/*  color: #0d0d16;*/
+/*  background: #d4a44c;*/
+/*  padding: 3px 8px;*/
+/*  border-radius: 999px;*/
+/*}*/
+/*.seat-option-btn.active .seat-option-tag { background: #c0162e; color: #fff; }*/
+
+/*!* ----- Sơ đồ ghế dạng cụm 2-4-2-4 ----- *!*/
+/*#seat-map-wrapper { margin: 10px 0; }*/
+/*.seat-grid-2424 {*/
+/*  display: flex;*/
+/*  flex-direction: column;*/
+/*  align-items: center;*/
+/*  gap: 6px;*/
+/*  padding: 16px 10px;*/
+/*  background: #0a0a12;*/
+/*  border-radius: 12px;*/
+/*  border: 1px solid rgba(255,255,255,0.06);*/
+/*  overflow-x: auto;*/
+/*}*/
+/*.seat-row { display: flex; align-items: center; gap: 4px; }*/
+/*.seat-row-label {*/
+/*  width: 18px;*/
+/*  text-align: center;*/
+/*  font-size: 0.7rem;*/
+/*  color: #7a7a90;*/
+/*  flex-shrink: 0;*/
+/*}*/
+/*.seat-aisle { width: 14px; flex-shrink: 0; }*/
+
+/*.seat2 {*/
+/*  width: 26px;*/
+/*  height: 26px;*/
+/*  border-radius: 6px;*/
+/*  display: flex;*/
+/*  align-items: center;*/
+/*  justify-content: center;*/
+/*  font-size: 0.65rem;*/
+/*  font-weight: 600;*/
+/*  flex-shrink: 0;*/
+/*}*/
+/*.seat2.is-free {*/
+/*  background: #16162a;*/
+/*  border: 1px solid rgba(255,255,255,0.1);*/
+/*  color: #7a7a90;*/
+/*}*/
+/*.seat2.is-selected {*/
+/*  background: #c0162e;*/
+/*  border: 1px solid #c0162e;*/
+/*  color: #fff;*/
+/*}*/
+/*.seat2.is-booked {*/
+/*  background: repeating-linear-gradient(45deg, #1c1c2e, #1c1c2e 3px, #26263c 3px, #26263c 6px);*/
+/*  border: 1px solid rgba(255,255,255,0.05);*/
+/*  color: transparent;*/
+/*  position: relative;*/
+/*}*/
+/*.seat2.is-booked::before,*/
+/*.seat2.is-booked::after {*/
+/*  content: "";*/
+/*  position: absolute;*/
+/*  width: 60%;*/
+/*  height: 1.5px;*/
+/*  background: rgba(255,255,255,0.3);*/
+/*  top: 50%; left: 50%;*/
+/*}*/
+/*.seat2.is-booked::before { transform: translate(-50%, -50%) rotate(45deg); }*/
+/*.seat2.is-booked::after { transform: translate(-50%, -50%) rotate(-45deg); }*/
+
+/*.legend { display: flex; gap: 16px; align-items: center; margin-top: 12px; font-size: 0.75rem; color: #a8a8ba; flex-wrap: wrap; }*/
+/*.legend .seat2 { width: 16px; height: 16px; margin-right: 4px; }*/
+
+/*!* ----- Bảng thông tin vé ----- *!*/
+/*.booking-info-panel {*/
+/*  margin: 16px 0;*/
+/*  padding: 14px 16px;*/
+/*  background: rgba(212,164,76,0.06);*/
+/*  border: 1px solid rgba(212,164,76,0.2);*/
+/*  border-radius: 10px;*/
+/*}*/
+/*.booking-info-panel .info-row {*/
+/*  display: flex;*/
+/*  justify-content: space-between;*/
+/*  gap: 12px;*/
+/*  padding: 6px 0;*/
+/*  border-bottom: 1px dashed rgba(255,255,255,0.08);*/
+/*  font-size: 0.82rem;*/
+/*}*/
+/*.booking-info-panel .info-row:last-child { border-bottom: none; }*/
+/*.booking-info-panel .info-row span { color: #7a7a90; }*/
+/*.booking-info-panel .info-row b { color: #ede9e4; text-align: right; font-weight: 600; }*/
+
+/*!* ----- Điều khoản ----- *!*/
+/*.terms-check {*/
+/*  display: flex;*/
+/*  align-items: flex-start;*/
+/*  gap: 8px;*/
+/*  font-size: 0.8rem;*/
+/*  color: #a8a8ba;*/
+/*  margin: 14px 0 6px;*/
+/*  cursor: pointer;*/
+/*}*/
+/*.terms-check input { margin-top: 3px; accent-color: #d4a44c; }*/
+/*.terms-check a { color: #d4a44c; text-decoration: underline; }*/
+/*.terms-box {*/
+/*  background: #10101c;*/
+/*  border: 1px solid rgba(255,255,255,0.08);*/
+/*  border-radius: 8px;*/
+/*  padding: 12px 16px;*/
+/*  margin-bottom: 12px;*/
+/*  font-size: 0.78rem;*/
+/*  color: #a8a8ba;*/
+/*}*/
+/*.terms-box ul { margin: 0; padding-left: 18px; }*/
+/*.terms-box li { margin-bottom: 6px; }*/
+
+/*.btn-pay.wide:disabled {*/
+/*  opacity: 0.4;*/
+/*  cursor: not-allowed;*/
+/*  filter: grayscale(0.4);*/
+/*}*/
+
+
+
+
+
+/* ============================================================
+   cinema-theme.css
+   Theme lấy từ cinema-app-frontend, CHỈ áp dụng cho Phim.html
+   (chỉ có tác dụng khi file này được <link> vào trang này)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap');
+
+/* --- Ghi đè biến màu gốc bằng bảng màu cinema-app (cả light & dark toggle) --- */
+:root,
+[data-theme="dark"] {
+  --primary-color: #d4a44c;      /* gold */
+  --secondary-color: #c0162e;    /* red */
+  --accent-color: #f0c96b;       /* gold light */
+  --light-color: #10101c;        /* surface */
+  --dark-color: #ede9e4;         /* text chính */
+  --text-color: #7a7a90;         /* text phụ / muted */
+  --bg-color: #07070e;
+  --card-bg: #10101c;
+  --header-bg: #07070ecc;
+  --footer-bg: #07070e;
+  --footer-text: #ede9e4;
+  --footer-link: #7a7a90;
+  --border-color: rgba(255,255,255,0.07);
+  --shadow-color: rgba(0,0,0,0.5);
+  --box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+  --banner-text-color: #ede9e4;
+}
+
+body {
+  font-family: var(--app-font);
+}
+
+h1, h2, h3, .DanhHieu {
+  font-family: var(--app-font) !important;
+}
+
+/* --- Banner đầu trang --- */
+.page-banner {
+  background: linear-gradient(to bottom, rgba(7,7,14,0.4), #07070e), #10101c;
+}
+.page-banner h1,
+.page-banner p {
+  color: #ede9e4 !important;
+}
+
+/* --- Bộ lọc thể loại --- */
+.filter-btn {
+  border-color: rgba(255,255,255,0.15);
+  color: #ede9e4;
+}
+.filter-btn:hover,
+.filter-btn.active {
+  color: #fff;
+}
+
+/* --- Thẻ phim (product-card) --- */
+.product-card {
+  background-color: #10101c;
+  border: 1px solid rgba(255,255,255,0.07);
+}
+.product-card::before {
+  background: linear-gradient(to right, #d4a44c, #c0162e);
+}
+.product-info h3 {
+  color: #ede9e4;
+}
+.product-info .price {
+  color: #d4a44c;
+  font-weight: 600;
+}
+.product-info .description {
+  color: rgba(237,233,228,0.65);
+}
+.product-info .btn-secondary {
+  background: #c0162e;
+  color: #fff;
+  border-radius: 999px;
+  border: none;
+  padding: 8px 18px;
+  transition: background 0.2s ease;
+}
+.product-info .btn-secondary:hover {
+  background: #a11226;
+}
+
+/* --- Modal đặt vé (booking) --- */
+.modal-content,
+#bookingModal .modal-content {
+  background-color: #10101c !important;
+  color: #ede9e4 !important;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.modal-content h2 {
+  color: #ede9e4;
+}
+.modal-content .close {
+  color: #7a7a90;
+}
+.modal-content .close:hover {
+  color: #ede9e4;
+}
+
+/* Date tabs */
+.date-tabs li {
+  background: #18182a;
+  color: #ede9e4;
+  border-color: transparent;
+}
+.date-tabs li:hover {
+  background: #20203a;
+}
+.date-tabs li.active {
+  background: #c0162e;
+  border-color: #c0162e;
+  color: #fff;
+}
+
+/* Suất chiếu */
+.showtime-btn {
+  background: #18182a;
+  border: 1px solid rgba(255,255,255,0.08);
+  color: #ede9e4;
+}
+.showtime-btn:hover,
+.showtime-btn.active,
+.showtime-btn.selected {
+  background: rgba(212,164,76,0.15);
+  border-color: #d4a44c;
+  color: #d4a44c;
+}
+
+/* Sơ đồ ghế */
+.seat,
+#seat-map button {
+  background: #18182a;
+  color: #ede9e4;
+}
+.seat.free { background: #18182a; }
+.seat.selected,
+#seat-map button.selected { background: #d4a44c; color: #07070e; }
+.seat.booked,
+#seat-map button.booked { background: #3a3a4a; color: #7a7a90; }
+.seat:hover:not(.booked):not(.selected) { background: rgba(212,164,76,0.25); }
+
+/* Form đặt vé */
+#booking-form label { color: #ede9e4; }
+#booking-form input[type="number"],
+#booking-form input[readonly] {
+  background: #18182a;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #ede9e4;
+}
+#total_price { color: #d4a44c; }
+#booking-form button {
+  background: #c0162e;
+  border-radius: 999px;
+}
+#booking-form button:hover { background: #a11226; }
+
+/* ============================================================
+   Phần riêng cho index.html (trang chủ)
+   ============================================================ */
+
+/* --- Hero banner đầu trang chủ --- */
+.hero {
+  background: linear-gradient(to bottom, rgba(7,7,14,0.35), #07070e), #10101c;
+}
+.hero h2,
+.hero p {
+  color: #ede9e4 !important;
+  text-shadow: none;
+  font-family: var(--app-font);
+}
+.hero .btn,
+.hero .btn-secondary {
+  color: #fff !important;
+}
+
+/* --- Panel "Phim nổi bật" (ThongTinSanPhamNoiBat) --- */
+.ThongTinSanPhamNoiBat {
+  background: #07070e;
+}
+.SanPhamNoiBat-text {
+  background: rgba(16,16,28,0.92);
+  color: #ede9e4;
+  border: 1px solid rgba(255,255,255,0.07);
+}
+.SanPhamNoiBat-text .subtitle {
+  color: #d4a44c;
+}
+.SanPhamNoiBat-text .features li::before {
+  color: #d4a44c;
+}
+.SanPhamNoiBat-text h3 {
+  color: #d4a44c;
+}
+
+/* --- Dấu ngoặc kép trang trí trong testimonial --- */
+.testimonial-content::before {
+  color: rgba(212,164,76,0.25);
+}
+.testimonial-content::after {
+  color: rgba(192,22,46,0.25);
+}
+
+/* --- Badge kiểu cinema-app (dùng cho movie-card & hero) --- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: rgba(255,255,255,0.08);
+  color: rgba(237,233,228,0.75);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.badge-gold {
+  background: rgba(212,164,76,0.15);
+  color: #d4a44c;
+  border-color: rgba(212,164,76,0.3);
+}
+.badge-red {
+  background: rgba(192,22,46,0.2);
+  color: #f06070;
+  border-color: rgba(192,22,46,0.3);
+}
+
+/* --- Badge thể loại đè lên poster phim --- */
+.movie-poster { position: relative; }
+.movie-badges {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  max-width: calc(100% - 20px);
+}
+
+/* --- Hàng meta (thời lượng / giá) trong movie-card --- */
+.movie-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  margin: 6px 0 12px;
+}
+.movie-duration { color: #7a7a90; }
+.movie-price { color: #d4a44c; font-weight: 600; }
+
+/* --- Tiêu đề section kiểu eyebrow + heading (thay cho .section-title đơn) --- */
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+.section-heading .eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #d4a44c;
+  margin-bottom: 6px;
+}
+.section-heading .section-title {
+  margin-bottom: 0;
+  text-align: left;
+}
+.section-heading .section-title::after {
+  display: none;
+}
+
+/* --- Badge + nút CTA trong panel Hot phim (thay cho .subtitle) --- */
+.hero-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.hero-cta {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.hero-cta h3 { margin: 0; color: #d4a44c; }
+
+/* ============================================================
+   Nav cố định + Hero full-màn-hình (giống HomeView của cinema-app)
+   Chỉ áp dụng cho index.html qua class .home-page trên <body>
+   ============================================================ */
+
+.home-page header.site-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: linear-gradient(to bottom, rgba(7,7,14,0.95) 0%, rgba(7,7,14,0) 100%);
+  box-shadow: none;
+}
+.home-page header.site-nav .menu a {
+  color: rgba(237,233,228,0.75);
+}
+.home-page header.site-nav .menu a:hover,
+.home-page header.site-nav .menu a.active {
+  color: #ede9e4;
+}
+
+.movie-hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+.movie-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: heroKenBurns 16s ease-out forwards;
+}
+@keyframes heroKenBurns {
+  from { transform: scale(1.12); }
+  to   { transform: scale(1); }
+}
+.movie-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+          linear-gradient(to right, rgba(7,7,14,0.92) 0%, rgba(7,7,14,0.55) 50%, rgba(7,7,14,0.15) 100%),
+          linear-gradient(to top, #07070e 0%, transparent 45%);
+}
+.movie-hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 48px 80px;
+  max-width: 720px;
+}
+
+/* --- Nối dài hệ thống animate-text/delay có sẵn trong styles.css --- */
+.delay-3 { animation-delay: 0.9s; }
+.delay-4 { animation-delay: 1.2s; }
+
+/* Nav mờ dần vào khi tải trang */
+.home-page header.site-nav {
+  animation: fadeIn 0.8s ease-out both;
+}
+.movie-hero-title {
+  font-family: var(--app-font);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  line-height: 1.1;
+  color: #ede9e4;
+  margin: 16px 0;
+}
+.movie-hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+  color: #7a7a90;
+  margin-bottom: 20px;
+}
+.movie-hero-desc {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(237,233,228,0.75);
+  max-width: 560px;
+  margin-bottom: 32px;
+}
+.movie-hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.btn-play,
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 32px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+.btn-play {
+  background: #c0162e;
+  color: #fff;
+  border: none;
+}
+.btn-play:hover {
+  background: #a11226;
+  transform: translateY(-2px);
+}
+.btn-outline {
+  background: transparent;
+  color: #ede9e4;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+.btn-outline:hover {
+  background: rgba(255,255,255,0.06);
+}
+
+@media (max-width: 768px) {
+  .movie-hero-content { padding: 0 20px 60px; }
+}
+
+/* Dots carousel hero (01/02/03) */
+.hero-dots {
+  position: absolute;
+  z-index: 3;
+  right: 6%;
+  bottom: 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end;
+}
+.hero-dot {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-family: var(--app-font);
+  color: rgba(255, 255, 255, 0.35);
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  padding: 4px 0;
+  transition: color 0.2s ease;
+}
+.hero-dot:hover { color: rgba(255, 255, 255, 0.7); }
+.hero-dot.active { color: #fff; }
+.hero-dot::after {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  margin-left: 8px;
+  transition: all 0.2s ease;
+}
+.hero-dot.active::after {
+  width: 32px;
+  background: #d4a44c;
+}
+.movie-hero-content.hero-fade-out {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.movie-hero-content {
+  transition: opacity 0.2s ease;
+}
+@media (max-width: 768px) {
+  .hero-dots { display: none; }
+}
+
+/* Admin modal */
+.admin-btn { background: #c0162e; }
+.admin-btn:hover { background: #a11226; }
+#adminModal .modal-content {
+  background-color: #10101c !important;
+  color: #ede9e4 !important;
+}
+#adminCodeInput {
+  background: #18182a;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #ede9e4;
+}
+
+/* ============================================================
+   Style bộ nút Admin & Đăng Nhập (Nav Auth)
+   ============================================================ */
+.nav-auth {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Nút Admin */
+.btn-admin-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ede9e4;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  outline: none;
+}
+
+.btn-admin-pill i {
+  font-size: 0.8rem;
+  color: #d4a44c; /* Icon khóa màu vàng kim */
+}
+
+.btn-admin-pill:hover {
+  background: rgba(212, 164, 76, 0.15);
+  border-color: #d4a44c;
+  color: #d4a44c;
+  transform: translateY(-2px);
+}
+
+/* Nút Lịch Sử (chỉ hiện khi đã đăng nhập) */
+.btn-history-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ede9e4 !important;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-history-pill i {
+  font-size: 0.8rem;
+  color: #d4a44c;
+}
+
+.btn-history-pill:hover {
+  background: rgba(212, 164, 76, 0.15);
+  border-color: #d4a44c;
+  color: #d4a44c !important;
+  transform: translateY(-2px);
+}
+
+/* Nút Đăng Nhập */
+.btn-login-pill {
+  display: inline-flex;
+  align-items: center;
+  background: #c0162e; /* Màu đỏ chủ đạo */
+  color: #ffffff !important;
+  padding: 8px 20px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 12px rgba(192, 22, 46, 0.35);
+}
+
+.btn-login-pill:hover {
+  background: #e01b35;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(192, 22, 46, 0.55);
+}
+
+/* .profile-trigger { display:inline-flex; align-items:center; gap:8px; border:0; background:transparent; color:#ede9e4; font:inherit; cursor:pointer; }
+.profile-avatar { width:32px; height:32px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; background:#c0162e; color:#fff; font-weight:700; }
+.profile-modal { position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(0,0,0,.7); }
+.profile-panel { width:min(430px,100%); max-height:90vh; overflow:auto; position:relative; padding:26px; border-radius:12px; background:#10101c; color:#ede9e4; box-shadow:0 18px 60px rgba(0,0,0,.45); }
+.profile-panel h2,.profile-panel h3 { margin-top:0; }
+.profile-panel label { display:block; margin:12px 0; font-size:.85rem; color:#b8b4b0; }
+.profile-panel input { display:block; width:100%; margin-top:5px; padding:10px; border:1px solid rgba(255,255,255,.15); border-radius:6px; background:#18182a; color:#fff; }
+.profile-close { position:absolute; top:10px; right:14px; border:0; background:transparent; color:#fff; font-size:24px; cursor:pointer; }
+.profile-save { width:100%; padding:10px; border:0; border-radius:6px; background:#c0162e; color:#fff; cursor:pointer; }
+.profile-history,.profile-logout { margin-top:14px; } */
+
+/* =========================
+   PROFILE
+========================= */
+
+.profile-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    border: 0;
+    background: transparent;
+    color: #ede9e4;
+    font: inherit;
+    cursor: pointer;
+    transition: color .2s ease;
+}
+
+.profile-trigger:hover {
+    color: #fff;
+}
+
+.profile-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(135deg, #d41436, #9f1029);
+    color: #fff;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    box-shadow: 0 4px 12px rgba(212, 20, 54, .25);
+}
+
+
+/* =========================
+   PROFILE MODAL
+========================= */
+
+.profile-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(0, 0, 0, .78);
+
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+}
+
+
+/* =========================
+   PROFILE PANEL
+========================= */
+
+.profile-panel {
+    position: relative;
+
+    width: min(430px, calc(100vw - 32px));
+    max-height: calc(100vh - 40px);
+
+    overflow-y: auto;
+
+    padding: 30px;
+
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(27, 27, 42, .98),
+            rgba(13, 13, 23, .98)
+        );
+
+    color: #ede9e4;
+
+    box-shadow:
+        0 25px 80px rgba(0, 0, 0, .65),
+        0 0 0 1px rgba(255, 255, 255, .02);
+
+    animation: profileModalIn .22s ease-out;
+}
+
+@keyframes profileModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* =========================
+   TITLE
+========================= */
+
+.profile-panel h2 {
+    margin: 0 0 5px;
+
+    color: #fff;
+
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.profile-panel h2::after {
+    content: "";
+    display: block;
+
+    width: 42px;
+    height: 3px;
+
+    margin-top: 10px;
+
+    border-radius: 3px;
+
+    background: #d41436;
+}
+
+.profile-panel h3 {
+    margin: 0 0 15px;
+
+    color: #fff;
+
+    font-size: 18px;
+    font-weight: 650;
+}
+
+
+/* =========================
+   STATUS
+========================= */
+
+#profileStatus {
+    min-height: 18px;
+
+    margin: 10px 0 18px;
+
+    color: #aaa;
+
+    font-size: 12px;
+}
+
+
+/* =========================
+   FORM LABEL
+========================= */
+
+.profile-panel label {
+    display: block;
+
+    margin: 0 0 15px;
+
+    color: #aaa;
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+
+/* =========================
+   INPUT
+========================= */
+
+.profile-panel input {
+    display: block;
+
+    width: 100%;
+    height: 44px;
+
+    box-sizing: border-box;
+
+    margin-top: 7px;
+    padding: 0 13px;
+
+    border: 1px solid rgba(255, 255, 255, .10);
+    border-radius: 9px;
+
+    outline: none;
+
+    background: #191927;
+    color: #fff;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    transition:
+        border-color .2s ease,
+        background .2s ease,
+        box-shadow .2s ease;
+}
+
+.profile-panel input:hover {
+    border-color: rgba(255, 255, 255, .18);
+}
+
+.profile-panel input:focus {
+    border-color: #d41436;
+
+    background: #1d1d2d;
+
+    box-shadow:
+        0 0 0 3px rgba(212, 20, 54, .12);
+}
+
+.profile-panel input::placeholder {
+    color: #666;
+}
+
+
+/* Username readonly */
+
+#profileUsername {
+    color: #999;
+    background: #14141f;
+    cursor: not-allowed;
+}
+
+
+/* =========================
+   SAVE BUTTON
+========================= */
+
+.profile-save {
+    width: 100%;
+    height: 44px;
+
+    margin-top: 3px;
+
+    border: 0;
+    border-radius: 9px;
+
+    background: linear-gradient(
+        135deg,
+        #d41436,
+        #b30f2c
+    );
+
+    color: #fff;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        background .2s ease;
+}
+
+.profile-save:hover {
+    background: linear-gradient(
+        135deg,
+        #e01b3f,
+        #c31332
+    );
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 8px 20px rgba(212, 20, 54, .25);
+}
+
+.profile-save:active {
+    transform: translateY(0);
+}
+
+
+/* =========================
+   DIVIDER
+========================= */
+
+.profile-panel hr {
+    border: 0;
+
+    height: 1px;
+
+    margin: 24px 0;
+
+    background: rgba(255, 255, 255, .08);
+}
+
+
+/* =========================
+   HISTORY BUTTON
+========================= */
+
+.profile-history {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 42px;
+
+    box-sizing: border-box;
+
+    margin-top: 12px;
+
+    border: 1px solid rgba(255, 255, 255, .10);
+    border-radius: 9px;
+
+    background: rgba(255, 255, 255, .04);
+
+    color: #ddd;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    text-decoration: none;
+
+    transition: .2s ease;
+}
+
+.profile-history:hover {
+    background: rgba(255, 255, 255, .08);
+    border-color: rgba(255, 255, 255, .18);
+    color: #fff;
+}
+
+
+/* =========================
+   CLOSE BUTTON
+========================= */
+
+.profile-close {
+    position: absolute;
+
+    top: 15px;
+    right: 15px;
+
+    width: 31px;
+    height: 31px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 0;
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, .06);
+
+    color: #ccc;
+
+    font-size: 20px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition: .2s ease;
+}
+
+.profile-close:hover {
+    background: #d41436;
+    color: #fff;
+
+    transform: rotate(90deg);
+}
+
+
+/* =========================
+   LOGOUT
+========================= */
+
+.profile-logout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 40px;
+
+    box-sizing: border-box;
+
+    margin-top: 18px;
+
+    border: 1px solid rgba(212, 20, 54, .35);
+    border-radius: 9px;
+
+    background: transparent;
+
+    color: #e05a70;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: .2s ease;
+}
+
+.profile-logout:hover {
+    border-color: #d41436;
+    background: rgba(212, 20, 54, .10);
+    color: #ff7188;
+}
+
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+.profile-panel::-webkit-scrollbar {
+    width: 5px;
+}
+
+.profile-panel::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.profile-panel::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .15);
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 480px) {
+
+    .profile-modal {
+        padding: 12px;
+    }
+
+    .profile-panel {
+        width: 100%;
+        max-height: calc(100vh - 24px);
+
+        padding: 24px 20px;
+
+        border-radius: 15px;
+    }
+
+    .profile-panel h2 {
+        font-size: 22px;
+    }
+
+    .profile-panel input {
+        height: 42px;
+    }
+
+    .profile-save {
+        height: 42px;
+    }
+}
+
+
+.profile-panel {
+    width: min(780px, calc(100vw - 40px));
+}
+
+.profile-header {
+    margin-bottom: 24px;
+}
+
+.profile-header h2 {
+    margin-bottom: 5px;
+}
+
+.profile-header p {
+    margin: 0;
+    color: #888;
+    font-size: 12px;
+}
+
+.profile-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+}
+
+.profile-info {
+    min-width: 0;
+}
+
+.profile-security {
+    min-width: 0;
+    padding-left: 28px;
+    border-left: 1px solid rgba(255, 255, 255, .08);
+}
+
+.profile-security input {
+    display: block;
+    width: 100%;
+    height: 44px;
+    box-sizing: border-box;
+    margin-bottom: 12px;
+    padding: 0 13px;
+}
+
+.profile-security .profile-history {
+    margin-top: 12px;
+}
+
+.profile-security .profile-logout {
+    margin-top: 12px;
+}
+
+#profileStatus {
+    margin-top: 18px;
+}
+
+@media (max-width: 700px) {
+
+    .profile-panel {
+        width: calc(100vw - 24px);
+    }
+
+    .profile-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .profile-security {
+        padding-left: 0;
+        padding-top: 20px;
+        border-left: 0;
+        border-top: 1px solid rgba(255, 255, 255, .08);
+    }
+}
+
+/* Phân trang danh sách phim. */
+#productsContainer {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.movie-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 42px auto 0;
+}
+
+.movie-pagination[hidden] {
+  display: none;
+}
+
+.movie-pagination__button {
+  min-width: 40px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  color: #ede9e4;
+  background: rgba(255, 255, 255, 0.07);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.movie-pagination__button:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.14);
+  transform: translateY(-2px);
+}
+
+.movie-pagination__button.is-active {
+  border-color: #e50914;
+  color: #fff;
+  background: #e50914;
+  box-shadow: 0 8px 20px rgba(229, 9, 20, 0.32);
+}
+
+.movie-pagination__button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.movie-pagination__ellipsis {
+  min-width: 24px;
+  color: rgba(237, 233, 228, 0.58);
+  text-align: center;
+}
+
+@media (max-width: 1023px) {
+  #productsContainer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  #productsContainer {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .movie-pagination {
+    gap: 6px;
+    margin-top: 32px;
+  }
+
+  .movie-pagination__button {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 10px;
+  }
+}

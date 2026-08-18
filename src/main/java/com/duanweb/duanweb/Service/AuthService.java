@@ -117,6 +117,9 @@ public class AuthService {
         old.setFullName(account.getFullName());
         old.setEmail(account.getEmail());
         old.setRole(account.getRole());
+        if (account.getPassword() != null && !account.getPassword().isBlank()) {
+            old.setPassword(passwordEncoder.encode(account.getPassword()));
+        }
 
         return adminAccountRepository.save(old);
     }
@@ -135,6 +138,9 @@ public class AuthService {
         old.setFullName(user.getFullName());
         old.setEmail(user.getEmail());
         old.setRole(user.getRole());
+        if (user.getPassword() != null && !user.getPassword().isBlank()) {
+            old.setPassword(passwordEncoder.encode(user.getPassword()));
+        }
 
         return authRepository.save(old);
     }

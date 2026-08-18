@@ -292,7 +292,7 @@
 * { box-sizing: border-box; }
 
 body {
-  font-family: "DM Sans", system-ui, sans-serif;
+  font-family: var(--app-font);
   background: var(--a-bg);
   color: var(--a-text);
   margin: 0;
@@ -306,7 +306,7 @@ body {
   padding: 24px 16px; border-right: 1px solid var(--a-border);
 }
 .sidebar h2 {
-  margin: 0 0 4px; font-size: 1.1rem; font-family: "Playfair Display", Georgia, serif;
+  margin: 0 0 4px; font-size: 1.1rem; font-family: var(--app-font);
   font-weight: 900; color: var(--a-text); padding: 0 8px;
 }
 .sidebar ul { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-direction: column; gap: 4px; }
@@ -323,11 +323,11 @@ body {
 /* ===== Nội dung chính ===== */
 .main-content { flex: 1; background: var(--a-bg); padding: 32px; overflow-y: auto; }
 .main-content header h1 {
-  margin: 0 0 28px; font-family: "Playfair Display", Georgia, serif;
+  margin: 0 0 28px; font-family: var(--app-font);
   font-weight: 900; font-size: 2rem; color: var(--a-text);
 }
 .main-content h3 {
-  font-family: "Playfair Display", Georgia, serif; font-weight: 700;
+  font-family: var(--app-font); font-weight: 700;
   color: var(--a-text); margin: 24px 0 14px; font-size: 1.3rem;
 }
 
@@ -375,7 +375,7 @@ body {
 @keyframes pop { from { transform: scale(0.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
 .modal-content h2, .modal-content h3 {
-  font-family: "Playfair Display", Georgia, serif; color: var(--a-text);
+  font-family: var(--app-font); color: var(--a-text);
   margin-top: 0; margin-bottom: 18px; font-weight: 900;
 }
 .modal-content label { display: block; font-size: 0.8rem; color: var(--a-muted); margin-bottom: 14px; font-weight: 500; }

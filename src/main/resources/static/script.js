@@ -659,7 +659,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   // Products Page
   const productsContainer = document.getElementById("productsContainer");
+  const moviePagination = document.getElementById("moviePagination");
   const filterBtns = document.querySelectorAll(".filter-btn");
+  const MOVIES_PER_PAGE = 9;
+  let currentMoviePage = 1;
 
   const products = [];
   let movieLoadFailed = false;
@@ -1015,8 +1018,61 @@ document.addEventListener("DOMContentLoaded", async () => {
   //   observeVisibleCards();
   // }
 
+  function shuffleArray(items) {
+    const shuffledItems = [...items];
+
+    for (let currentIndex = shuffledItems.length - 1; currentIndex > 0; currentIndex -= 1) {
+      const randomIndex = Math.floor(Math.random() * (currentIndex + 1));
+      [shuffledItems[currentIndex], shuffledItems[randomIndex]] = [shuffledItems[randomIndex], shuffledItems[currentIndex]];
+    }
+
+    if (shuffledItems.length > 1 && shuffledItems.every((item, index) => item === items[index])) {
+      [shuffledItems[0], shuffledItems[1]] = [shuffledItems[1], shuffledItems[0]];
+    }
+
+    return shuffledItems;
+  }
+
+  function moveSecondHalfToFront(items) {
+    const midpoint = Math.ceil(items.length / 2);
+    return [...items.slice(midpoint), ...items.slice(0, midpoint)];
+  }
+
+  function repeatMoviesForCarousel(items) {
+    if (items.length === 0) return [];
+
+    const repeatCount = Math.max(3, Math.ceil(12 / items.length));
+    return Array.from({ length: repeatCount }, () => items).flat();
+  }
+
+  function renderMoviePagination(totalPages) {
+    if (!moviePagination) return;
+
+    if (totalPages <= 1) {
+      moviePagination.hidden = true;
+      moviePagination.innerHTML = "";
+      return;
+    }
+
+    moviePagination.hidden = false;
+    const pageButtons = Array.from({ length: totalPages }, (_, index) => {
+      const page = index + 1;
+      const isActive = page === currentMoviePage;
+      return `
+        <button type="button" class="movie-pagination__button${isActive ? " is-active" : ""}"
+                data-movie-page="${page}"${isActive ? ' aria-current="page"' : ""}
+                aria-label="Trang ${page}">${page}</button>`;
+    }).join("");
+
+    moviePagination.innerHTML = `
+      <button type="button" class="movie-pagination__button" data-movie-page="${currentMoviePage - 1}"
+              aria-label="Trang trước"${currentMoviePage === 1 ? " disabled" : ""}>Trước</button>
+      ${pageButtons}
+      <button type="button" class="movie-pagination__button" data-movie-page="${currentMoviePage + 1}"
+              aria-label="Trang sau"${currentMoviePage === totalPages ? " disabled" : ""}>Sau</button>`;
+  }
+
   function displayProducts(items) {
-    const productsContainer = document.getElementById("productsContainer");
     const homeMovieRows = Array.from(document.querySelectorAll("[data-home-movie-row]"));
     if (!productsContainer && homeMovieRows.length === 0) return;
 
@@ -1058,16 +1114,31 @@ document.addEventListener("DOMContentLoaded", async () => {
     };
 
     if (productsContainer) {
-      renderMovieCards(productsContainer, items, false);
+      const totalPages = Math.ceil(items.length / MOVIES_PER_PAGE);
+      currentMoviePage = totalPages > 0
+        ? Math.min(Math.max(currentMoviePage, 1), totalPages)
+        : 1;
+
+      const pageStart = (currentMoviePage - 1) * MOVIES_PER_PAGE;
+      const pageMovies = items.slice(pageStart, pageStart + MOVIES_PER_PAGE);
+      renderMovieCards(productsContainer, pageMovies, false);
+      renderMoviePagination(totalPages);
     }
 
     if (homeMovieRows.length > 0) {
-      // One shared mock array for all four Home carousels; do not mutate `products`.
-      const carouselRepeatCount = Math.max(3, Math.ceil(12 / Math.max(items.length, 1)));
-      const carouselMovies = Array.from({ length: carouselRepeatCount }, () => items).flat();
+      const homeMovieCollections = {
+        hot: [...items],
+        new: [...items].reverse(),
+        action: shuffleArray(items),
+        romance: moveSecondHalfToFront(items)
+      };
+
       homeMovieRows.forEach((row) => {
         const track = row.querySelector("[data-home-movie-track]");
-        if (track) renderMovieCards(track, carouselMovies, true);
+        const order = row.dataset.homeMovieOrder;
+        const rowMovies = homeMovieCollections[order] || [...items];
+
+        if (track) renderMovieCards(track, repeatMoviesForCarousel(rowMovies), true);
       });
     }
 
@@ -1083,6 +1154,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     containers.forEach((container) => {
       container.innerHTML = '<p class="movie-load-error" role="alert">Không thể tải danh sách phim. Vui lòng thử lại.</p>';
     });
+
+    if (moviePagination) {
+      moviePagination.hidden = true;
+      moviePagination.innerHTML = "";
+    }
   }
 
   function parseMoviePremiere(value) {
@@ -1170,8 +1246,10 @@ document.addEventListener("DOMContentLoaded", async () => {
   let activeGenre = "all";
   let searchTerm = "";
 
-  function applyMovieFilters() {
+  function applyMovieFilters({ resetPage = true } = {}) {
     if (movieLoadFailed) return;
+
+    if (resetPage && productsContainer) currentMoviePage = 1;
 
     const query = searchTerm.trim().toLocaleLowerCase("vi");
     const filtered = products.filter(product => {
@@ -1209,6 +1287,25 @@ document.addEventListener("DOMContentLoaded", async () => {
       applyMovieFilters();
     });
   }
+
+  if (moviePagination) {
+    moviePagination.addEventListener("click", (event) => {
+      const pageButton = event.target instanceof Element
+        ? event.target.closest("[data-movie-page]")
+        : null;
+      if (!pageButton || pageButton.disabled) return;
+
+      const requestedPage = Number(pageButton.dataset.moviePage);
+      if (!Number.isInteger(requestedPage) || requestedPage < 1) return;
+
+      currentMoviePage = requestedPage;
+      applyMovieFilters({ resetPage: false });
+
+      const movieListTop = productsContainer.getBoundingClientRect().top + window.scrollY - 96;
+      window.scrollTo({ top: Math.max(0, movieListTop), behavior: "smooth" });
+    });
+  }
+
   applyMovieFilters();
   if (filterBtns.length > 0) {
     filterBtns.forEach((btn) => {

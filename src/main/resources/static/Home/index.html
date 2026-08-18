@@ -19,6 +19,8 @@
           href="https://fonts.googleapis.com/css2?family=Playwrite+DK+Loopet:wght@100..400&display=swap"
           rel="stylesheet"
   />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/global.css" />
 </head>
 <body id="top" class="home-page">
 <header class="site-nav">
@@ -32,7 +34,7 @@
     <nav>
       <ul class="menu">
         <li><a href="/Home/index.html" class="active">Trang Chủ</a></li>
-        <li><a href="/Home/GioiThieu.html">Top Phim</a></li>
+        <li><a href="/Home/GioiThieu.html">Giới Thiệu</a></li>
         <li><a href="/Home/Phim.html">Phim</a></li>
       </ul>
     </nav>
@@ -92,24 +94,10 @@
   </div>
 </section>
 
-<section class="home-interest" aria-labelledby="homeInterestTitle">
-  <div class="container">
-    <h2 id="homeInterestTitle" class="home-interest__title">Bạn đang quan tâm gì?</h2>
-    <div class="home-interest__list" role="list" aria-label="Thể loại phim phổ biến">
-      <a class="home-interest__chip" role="listitem" href="/Home/Phim.html" aria-label="Xem phim Hành Động">Hành Động</a>
-      <a class="home-interest__chip" role="listitem" href="/Home/Phim.html" aria-label="Xem phim Tình Cảm">Tình Cảm</a>
-      <a class="home-interest__chip" role="listitem" href="/Home/Phim.html" aria-label="Xem phim Kinh Dị">Kinh Dị</a>
-      <a class="home-interest__chip" role="listitem" href="/Home/Phim.html" aria-label="Xem phim Viễn Tưởng">Viễn Tưởng</a>
-      <a class="home-interest__chip" role="listitem" href="/Home/Phim.html" aria-label="Xem phim Hoạt Hình">Hoạt Hình</a>
-      <a class="home-interest__chip" role="listitem" href="/Home/Phim.html" aria-label="Xem phim Hài Hước">Hài Hước</a>
-    </div>
-  </div>
-</section>
-
 <section class="featured-products">
   <div class="container">
     <!-- Hàng 1: Phim Hot -->
-    <section class="home-movie-row" data-home-movie-row aria-labelledby="homeMoviesHotTitle">
+    <section class="home-movie-row" data-home-movie-row data-home-movie-order="hot" aria-labelledby="homeMoviesHotTitle">
       <div class="section-heading home-movie-row__heading">
         <p class="eyebrow">Được Yêu Thích</p>
         <h2 class="section-title" id="homeMoviesHotTitle">Phim Hot</h2>
@@ -128,7 +116,7 @@
     </section>
 
     <!-- Hàng 2: Mới Cập Nhật -->
-    <section class="home-movie-row" data-home-movie-row aria-labelledby="homeMoviesNewTitle">
+    <section class="home-movie-row" data-home-movie-row data-home-movie-order="new" aria-labelledby="homeMoviesNewTitle">
       <div class="section-heading home-movie-row__heading">
         <p class="eyebrow">Vừa Lên Sóng</p>
         <h2 class="section-title" id="homeMoviesNewTitle">Mới Cập Nhật</h2>
@@ -147,7 +135,7 @@
     </section>
 
     <!-- Hàng 3: Hành Động -->
-    <section class="home-movie-row" data-home-movie-row aria-labelledby="homeMoviesActionTitle">
+    <section class="home-movie-row" data-home-movie-row data-home-movie-order="action" aria-labelledby="homeMoviesActionTitle">
       <div class="section-heading home-movie-row__heading">
         <p class="eyebrow">Nhịp Độ Cao</p>
         <h2 class="section-title" id="homeMoviesActionTitle">Hành Động</h2>
@@ -166,7 +154,7 @@
     </section>
 
     <!-- Hàng 4: Tình Cảm -->
-    <section class="home-movie-row" data-home-movie-row aria-labelledby="homeMoviesRomanceTitle">
+    <section class="home-movie-row" data-home-movie-row data-home-movie-order="romance" aria-labelledby="homeMoviesRomanceTitle">
       <div class="section-heading home-movie-row__heading">
         <p class="eyebrow">Cảm Xúc</p>
         <h2 class="section-title" id="homeMoviesRomanceTitle">Tình Cảm</h2>
@@ -220,7 +208,7 @@
         <h3>Liên Kết</h3>
         <ul>
           <li><a href="/Home/index.html">Trang Chủ</a></li>
-          <li><a href="/Home/GioiThieu.html">Trung Tâm Dịch Vụ</a></li>
+          <li><a href="/Home/GioiThieu.html">Giới Thiệu</a></li>
           <li><a href="/Home/Phim.html">Phim</a></li>
         </ul>
       </div>

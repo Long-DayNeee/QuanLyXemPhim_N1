@@ -71,7 +71,7 @@ html {
 }
 
 body {
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: var(--app-font);
   line-height: 1.6;
   color: var(--text-color);
   background-color: var(--bg-color);
@@ -289,7 +289,7 @@ header .container {
 .hero p {
   color: #ffffff !important;
   text-shadow: 2px 2px 4px rgba(196, 196, 196, 0.5);
-  font-family: "Playwrite DK Loopet", cursive; 
+  font-family: var(--app-font);
 }
 
 /* Đảm bảo tất cả các button trong hero, page-banner và contact-cta luôn có màu đen */
@@ -695,7 +695,7 @@ header .container {
   top: 10px;
   left: 20px;
   color: rgba(182, 255, 200, 0.3);
-  font-family: Georgia, serif;
+  font-family: var(--app-font);
   line-height: 1;
 }
 
@@ -706,7 +706,7 @@ header .container {
   bottom: -20px;
   right: 20px;
   color: rgba(0, 145, 19, 0.3);
-  font-family: Georgia, serif;
+  font-family: var(--app-font);
   line-height: 1;
 }
 
@@ -1023,7 +1023,7 @@ header .container {
   margin-bottom: 20px;
   color: #ffffff;
   /* font-family: "Playwrite DK Loopet", cursive; */
-  font-family: 'Playfair Display', serif;
+  font-family: var(--app-font);
 }
 
 .cta-content p {
@@ -1299,7 +1299,7 @@ footer::before {
   text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
   position: relative;
   z-index: 1;
-  font-family: "Playwrite DK Loopet", cursive; 
+  font-family: var(--app-font);
 }
 
 .page-banner h1{
@@ -1388,7 +1388,7 @@ footer::before {
   position: relative;
   display: inline-block;
   /* font-family: "Playwrite DK Loopet", cursive; */
-  font-family: 'Playfair Display', serif;
+  font-family: var(--app-font);
 }
 
 .about-text h2::after {
@@ -2000,7 +2000,7 @@ footer::before {
   top: -20px;
   left: -10px;
   color: rgba(182, 227, 255, 0.3);
-  font-family: Georgia, serif;
+  font-family: var(--app-font);
   line-height: 1;
 }
 
@@ -2979,7 +2979,7 @@ body.modal-open { overflow:hidden; }
 .ThoatQuanLy{
   padding: 3px 20px;
   color: #000000;
-  font-family: Georgia, serif;
+  font-family: var(--app-font);
   font-size: large;
   border-radius: 15px;
   border: solid #ff9562 2px;
@@ -2988,7 +2988,7 @@ body.modal-open { overflow:hidden; }
 .ThoatDangNhap{
   padding: 3px 20px;
   color: #000000;
-  font-family: Georgia, serif;
+  font-family: var(--app-font);
   font-size: large;
   border-radius: 15px;
   border: solid #ff9562 2px;
