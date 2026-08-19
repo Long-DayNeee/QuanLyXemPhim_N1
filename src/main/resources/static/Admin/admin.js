@@ -79,10 +79,146 @@ document.addEventListener('DOMContentLoaded', () => {
   const addMovieBtn = document.getElementById('addMovieBtn');
   const movieCancel = document.getElementById('movieCancel');
 
+  const movieTextFieldLabels = new Map([
+    ['title', 'Tiêu đề'],
+    ['TheLoai', 'Thể loại'],
+    ['language', 'Ngôn ngữ'],
+    ['director', 'Đạo diễn'],
+    ['cast', 'Diễn viên'],
+    ['description', 'Mô tả'],
+    ['Trailer_ID', 'Link trailer']
+  ]);
+  const movieFieldOrder = [
+    'title', 'duration', 'ageRate', 'premiere', 'price',
+    'TheLoai', 'language', 'director', 'cast', 'description', 'Trailer_ID'
+  ];
+  const movieErrorElements = new Map();
+
+  function getMovieField(fieldName) {
+    return movieForm?.elements.namedItem(fieldName) || null;
+  }
+
+  function ensureMovieErrorElement(fieldName) {
+    if (movieErrorElements.has(fieldName)) return movieErrorElements.get(fieldName);
+
+    const field = getMovieField(fieldName);
+    if (!field) return null;
+
+    const errorElement = document.createElement('span');
+    const errorId = `movie-error-${fieldName.toLowerCase().replace(/[^a-z0-9_-]/g, '-')}`;
+    errorElement.id = errorId;
+    errorElement.className = 'movie-field-error';
+    errorElement.dataset.movieErrorFor = fieldName;
+    errorElement.setAttribute('aria-live', 'polite');
+    field.insertAdjacentElement('afterend', errorElement);
+
+    const describedBy = (field.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
+    if (!describedBy.includes(errorId)) {
+      describedBy.push(errorId);
+      field.setAttribute('aria-describedby', describedBy.join(' '));
+    }
+
+    movieErrorElements.set(fieldName, errorElement);
+    return errorElement;
+  }
+
+  function setMovieFieldError(fieldName, message) {
+    const field = getMovieField(fieldName);
+    const errorElement = ensureMovieErrorElement(fieldName);
+    if (!field || !errorElement) return;
+
+    field.setCustomValidity(message);
+    errorElement.textContent = message;
+    if (message) {
+      field.setAttribute('aria-invalid', 'true');
+    } else {
+      field.removeAttribute('aria-invalid');
+    }
+  }
+
+  function isValidIsoDate(value) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const [year, month, day] = value.split('-').map(Number);
+    const date = new Date(Date.UTC(year, month - 1, day));
+    return date.getUTCFullYear() === year
+        && date.getUTCMonth() === month - 1
+        && date.getUTCDate() === day;
+  }
+
+  function validateMovieField(fieldName) {
+    const field = getMovieField(fieldName);
+    if (!field) return true;
+
+    const rawValue = String(field.value ?? '');
+    const value = rawValue.trim();
+    let message = '';
+
+    if (movieTextFieldLabels.has(fieldName)) {
+      if (!value) {
+        message = `${movieTextFieldLabels.get(fieldName)} không được để trống hoặc chỉ chứa khoảng trắng.`;
+      }
+    } else if (fieldName === 'duration') {
+      const duration = Number(value);
+      if (!/^\d+$/.test(value) || !Number.isFinite(duration) || !Number.isInteger(duration) || duration < 1 || duration > 600) {
+        message = 'Thời lượng phải là số nguyên từ 1 đến 600 phút.';
+      }
+    } else if (fieldName === 'price') {
+      const price = Number(value);
+      if (!value || !Number.isFinite(price) || !Number.isInteger(price) || price <= 0 || price > 100000000) {
+        message = 'Giá vé phải là số nguyên lớn hơn 0 và không vượt quá 100.000.000 đ.';
+      }
+    } else if (fieldName === 'ageRate') {
+      if (!['0', '16', '18'].includes(value)) {
+        message = 'Vui lòng chọn độ tuổi phù hợp.';
+      }
+    } else if (fieldName === 'premiere') {
+      if (!isValidIsoDate(value)) {
+        message = 'Vui lòng chọn ngày khởi chiếu hợp lệ.';
+      }
+    }
+
+    setMovieFieldError(fieldName, message);
+    return !message;
+  }
+
+  function validateMovieForm() {
+    let firstInvalidField = null;
+
+    movieFieldOrder.forEach(fieldName => {
+      if (!validateMovieField(fieldName) && !firstInvalidField) {
+        firstInvalidField = getMovieField(fieldName);
+      }
+    });
+
+    if (firstInvalidField) firstInvalidField.focus();
+    return !firstInvalidField;
+  }
+
+  function clearMovieFormErrors() {
+    movieFieldOrder.forEach(fieldName => setMovieFieldError(fieldName, ''));
+  }
+
+  if (movieForm) {
+    movieFieldOrder.forEach(ensureMovieErrorElement);
+
+    const revalidateMovieField = e => {
+      if (movieFieldOrder.includes(e.target.name)) validateMovieField(e.target.name);
+    };
+
+    movieForm.addEventListener('input', revalidateMovieField);
+    movieForm.addEventListener('change', revalidateMovieField);
+    movieForm.addEventListener('invalid', e => {
+      if (movieFieldOrder.includes(e.target.name)) validateMovieField(e.target.name);
+    }, true);
+    movieForm.addEventListener('reset', () => requestAnimationFrame(clearMovieFormErrors));
+  }
+
   /* ====== SUBMIT FORM PHIM (THÊM / SỬA) DUY NHẤT ====== */
   if (movieForm) {
     movieForm.addEventListener('submit', async e => {
       e.preventDefault();
+
+      if (!validateMovieForm()) return;
 
       const isEdit = !!movieForm.dataset.editing;
       const fd = new FormData(movieForm);
@@ -309,15 +445,29 @@ document.addEventListener('DOMContentLoaded', () => {
     const m = await res.json();
 
     if (movieForm) {
+      clearMovieFormErrors();
       movieForm.title.value = m.TieuDe || '';
       movieForm.duration.value = m.ThoiLuong || '';
       movieForm.ageRate.value = m.DoTuoi || '';
       if (premiereInp) {
         premiereInp.value = m.NgayKhoiChieu ? m.NgayKhoiChieu.split('T')[0] : '';
       }
-      movieForm.TheLoai.value = m.TheLoai || '';
+      const genreInput = getMovieField('TheLoai');
+      const languageInput = getMovieField('language');
+      const firstMovieValue = (...keys) => {
+        for (const key of keys) {
+          if (m[key] !== undefined && m[key] !== null) return m[key];
+        }
+        return '';
+      };
+
+      if (genreInput) {
+        genreInput.value = firstMovieValue('TheLoai', 'theLoai', 'theloai', 'genre', 'Genre');
+      }
       movieForm.price.value = m.GiaVe || '';
-      movieForm.language.value = m.NgonNgu || '';
+      if (languageInput) {
+        languageInput.value = firstMovieValue('NgonNgu', 'ngonNgu', 'ngonngu', 'language', 'Language');
+      }
       movieForm.director.value = m.DaoDien || '';
       movieForm.cast.value = m.DienVien || '';
       movieForm.description.value = m.MieuTa || '';

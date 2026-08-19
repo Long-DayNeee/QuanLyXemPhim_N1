@@ -387,6 +387,20 @@ body {
 .modal-content input:focus, .modal-content select:focus, .modal-content textarea:focus { border-color: rgba(212,164,76,0.6); }
 .modal-content input::placeholder, .modal-content textarea::placeholder { color: var(--a-muted); }
 
+#movieForm [aria-invalid="true"] {
+  border-color: rgba(240, 96, 112, 0.9);
+  box-shadow: 0 0 0 3px rgba(240, 96, 112, 0.12);
+}
+#movieForm .movie-field-error {
+  display: none;
+  margin-top: 6px;
+  color: #f06070;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+#movieForm .movie-field-error:not(:empty) { display: block; }
+
 .modal-poster { max-width: 140px; border-radius: 10px; border: 1px solid var(--a-border); margin-bottom: 14px; }
 
 .btn-close {

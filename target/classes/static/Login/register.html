@@ -99,13 +99,14 @@
                         <svg class="login-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7a7a90" stroke-width="1.8">
                             <rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" />
                         </svg>
-                        <input type="password" name="password" placeholder="••••••••" class="pass-input" required />
+                        <input id="registerPassword" type="password" name="password" placeholder="••••••••" class="pass-input" autocomplete="new-password" inputmode="numeric" pattern="\d{8,}" title="Mật khẩu phải gồm ít nhất 8 chữ số và chỉ chứa chữ số." aria-describedby="registerPasswordError" required />
                         <button type="button" class="login-eye-btn" data-toggle-pass>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                                 <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" stroke-linecap="round" stroke-linejoin="round" />
                             </svg>
                         </button>
                     </div>
+                    <p id="registerPasswordError" class="login-field-error" role="alert" aria-live="polite" hidden></p>
                 </div>
 
                 <div class="login-field">
@@ -114,7 +115,7 @@
                         <svg class="login-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7a7a90" stroke-width="1.8">
                             <rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" />
                         </svg>
-                        <input type="password" name="password2" placeholder="••••••••" class="pass-input" required />
+                        <input id="registerPasswordConfirm" type="password" name="password2" placeholder="••••••••" class="pass-input" autocomplete="new-password" inputmode="numeric" pattern="\d{8,}" title="Mật khẩu xác nhận phải gồm ít nhất 8 chữ số và chỉ chứa chữ số." required />
                         <button type="button" class="login-eye-btn" data-toggle-pass>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                                 <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" stroke-linecap="round" stroke-linejoin="round" />
@@ -155,14 +156,43 @@
         banner.style.display = 'flex';
     }
 
-    document.getElementById('registerForm').addEventListener('submit', e => {
-        const pass = document.querySelector('input[name="password"]').value;
-        const pass2 = document.querySelector('input[name="password2"]').value;
-        if (pass !== pass2) {
+    const registerForm = document.getElementById('registerForm');
+    const passwordInput = document.getElementById('registerPassword');
+    const passwordConfirmInput = document.getElementById('registerPasswordConfirm');
+    const passwordError = document.getElementById('registerPasswordError');
+    const numericPasswordRule = /^\d{8,}$/;
+
+    function validateRegistrationPassword() {
+        const isValid = numericPasswordRule.test(passwordInput.value);
+        const errorMessage = isValid
+            ? ''
+            : 'Mật khẩu phải gồm ít nhất 8 chữ số và chỉ chứa chữ số.';
+
+        passwordInput.setCustomValidity(errorMessage);
+        passwordInput.classList.toggle('is-invalid', !isValid);
+        passwordInput.setAttribute('aria-invalid', String(!isValid));
+        passwordError.textContent = errorMessage;
+        passwordError.hidden = isValid;
+
+        return isValid;
+    }
+
+    passwordInput.addEventListener('input', validateRegistrationPassword);
+    passwordInput.addEventListener('invalid', validateRegistrationPassword);
+
+    registerForm.addEventListener('submit', e => {
+        if (!validateRegistrationPassword()) {
+            e.preventDefault();
+            passwordInput.focus();
+            return;
+        }
+
+        if (passwordInput.value !== passwordConfirmInput.value) {
             e.preventDefault();
             banner.textContent = 'Mật khẩu nhập lại không khớp';
             banner.className = 'login-banner login-banner-error';
             banner.style.display = 'flex';
+            passwordConfirmInput.focus();
         }
     });
 </script>

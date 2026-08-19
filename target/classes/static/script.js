@@ -1081,6 +1081,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       movies.forEach((product) => {
         const productElement = document.createElement("div");
+        const detailHref = `/ChiTietSanPham.html?movieId=${product.id}`;
         productElement.classList.add("product-card");
         productElement.setAttribute("data-aos", "fade-up");
         productElement.setAttribute("data-category", product.category.join(" "));
@@ -1090,22 +1091,24 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
 
         productElement.innerHTML = `
-                  <div class="product-image">
-                      <img src="${product.image}" alt="${product.name}" loading="lazy" decoding="async">
-                      ${isHomeMovieCarousel ? `
-                        <span class="movie-card-subtitle">SUB</span>
-                        <div class="movie-card-hover-info" aria-hidden="true">
-                          <strong>${product.name}</strong>
-                          <span>${product.description}</span>
-                          <span class="movie-card-hover-info__action">Xem chi tiết</span>
-                        </div>` : ""}
-                  </div>
+                  <a href="${detailHref}" class="movie-poster-link">
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}" loading="lazy" decoding="async">
+                        ${isHomeMovieCarousel ? `
+                          <span class="movie-card-subtitle" aria-hidden="true">SUB</span>
+                          <div class="movie-card-hover-info" aria-hidden="true">
+                            <strong>${product.name}</strong>
+                            <span>${product.description}</span>
+                            <span class="movie-card-hover-info__action">Xem chi tiết</span>
+                          </div>` : ""}
+                    </div>
+                  </a>
                   <div class="product-info">
                       <h3>${product.name}</h3>
                       ${isHomeMovieCarousel ? `<p class="movie-card-origin">${product.origin}</p>` : ""}
                       <p class="price">${product.price}</p>
                       <p class="description">${product.description}</p>
-                      <a href="/ChiTietSanPham.html?movieId=${product.id}" class="btn-secondary">Xem Chi Tiết</a>
+                      <a href="${detailHref}" class="btn-secondary">Xem Chi Tiết</a>
                   </div>
               `;
 

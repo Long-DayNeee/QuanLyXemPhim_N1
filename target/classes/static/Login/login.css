@@ -2,6 +2,7 @@
 html, body {
     margin: 0;
     height: 100%;
+    overflow-x: hidden;
     font-family: var(--app-font);
     background: #07070e;
     color: #ede9e4;
@@ -9,12 +10,10 @@ html, body {
 
 .login-page {
     position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     min-height: 100vh;
-    padding: 32px;
-    overflow: hidden;
+    padding: 0;
+    overflow-x: hidden;
+    overflow-y: hidden;
 }
 
 /* ===== CỘT TRÁI ===== */
@@ -51,22 +50,32 @@ html, body {
 
 /* ===== CỘT PHẢI ===== */
 .login-form-panel {
-    width: min(100%, 480px);
-    max-height: calc(100vh - 64px);
-    min-height: 0;
-    flex: 0 1 480px;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 100;
+    width: clamp(380px, 35vw, 480px);
+    min-width: 380px;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    padding: 48px 0 0;
-    position: relative;
+    padding: 72px 40px 40px;
     overflow-y: auto;
-    z-index: 1;
-    background: transparent;
+    overflow-x: hidden;
+    background: rgba(18, 18, 18, 0.65);
+    border: 0;
+    border-left: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
 }
 .login-close {
-    position: absolute; top: 0; right: 0; display: flex; align-items: center; gap: 6px;
+    position: absolute; top: 24px; right: 24px; display: flex; align-items: center; gap: 6px;
     padding: 8px 10px;
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 8px;
@@ -84,15 +93,16 @@ html, body {
 .login-mobile-brand .login-brand-icon { width: 32px; height: 32px; }
 
 .login-form-inner {
-    width: min(100%, 380px);
-    margin: auto;
-    padding: 32px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
-    background: rgba(0, 0, 0, 0.65);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
+    width: 100%;
+    max-width: 410px;
+    margin: auto 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
 }
 
 .login-title { font-family: var(--app-font); font-weight: 900; font-size: 1.9rem; color: #ede9e4; margin: 0 0 8px; }
@@ -134,6 +144,8 @@ html, body {
 }
 .login-input-wrap input::placeholder { color: rgba(255,255,255,0.46); }
 .login-input-wrap input:focus { border-color: rgba(229, 9, 20, 0.88); box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.16); }
+.login-input-wrap input.is-invalid { border-color: rgba(240, 96, 112, 0.9); box-shadow: 0 0 0 3px rgba(240, 96, 112, 0.14); }
+.login-field-error { margin: 8px 0 0; color: #ff9da7; font-size: 0.78rem; line-height: 1.4; }
 .login-eye-btn {
     position: absolute; right: 10px; top: 50%; transform: translateY(-50%); padding: 6px;
     border: 1px solid transparent; border-radius: 6px; background: transparent; color: #b3b3b3; cursor: pointer;
@@ -179,19 +191,30 @@ html, body {
 }
 
 @media (max-width: 1024px) {
-    .login-visual { display: block; }
     .login-visual .login-brand,
     .login-visual .login-poster-stack,
     .login-visual .login-tagline,
     .login-visual .login-filmstrip { display: none; }
-    .login-form-panel { width: min(100%, 480px); padding-top: 48px; }
     .login-mobile-brand { display: flex; }
 }
 
+@media (max-width: 767px) {
+    .login-page { min-height: 100dvh; }
+    .login-form-panel {
+        inset: 0;
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        height: 100dvh;
+        min-height: 100vh;
+        padding: 72px clamp(20px, 6vw, 40px) 28px;
+        border-left: 0;
+        box-shadow: none;
+    }
+    .login-close { top: 20px; right: 20px; }
+}
+
 @media (max-width: 560px) {
-    .login-page { padding: 18px; }
-    .login-form-panel { max-height: calc(100vh - 36px); padding-top: 48px; }
-    .login-close { top: 0; right: 0; }
-    .login-form-inner { padding: 24px 20px; }
+    .login-form-panel { padding: 72px 20px 24px; }
     .login-title { font-size: 1.65rem; }
 }

@@ -466,6 +466,19 @@ header .container {
   position: relative;
 }
 
+.movie-poster-link {
+  display: block;
+  width: 100%;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.movie-poster-link:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: -3px;
+}
+
 .product-image::after {
   content: "";
   position: absolute;
@@ -474,17 +487,29 @@ header .container {
   width: 100%;
   height: 30%;
   background: linear-gradient(to top, rgba(255, 255, 255, 0.8), transparent);
+  pointer-events: none;
 }
 
 .product-image img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s ease;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.product-card:hover .product-image img {
-  transform: scale(1.1);
+.movie-poster-link:hover .product-image img,
+.movie-poster-link:focus-visible .product-image img {
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .movie-poster-link:hover .product-image img,
+  .movie-poster-link:focus-visible .product-image img {
+    transform: none;
+  }
 }
 
 .product-info p.meta { margin-bottom: 6px; }

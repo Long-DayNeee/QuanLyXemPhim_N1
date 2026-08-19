@@ -333,13 +333,32 @@
   <form id="movieForm" class="modal-content large" enctype="multipart/form-data">
     <h2>Thêm / Sửa Phim</h2>
 
+    <datalist id="movieGenreOptions">
+      <option value="Hành động"></option>
+      <option value="Tình cảm"></option>
+      <option value="Hài hước"></option>
+      <option value="Kinh dị"></option>
+      <option value="Khoa học viễn tưởng"></option>
+      <option value="Hoạt hình"></option>
+      <option value="Tâm lý"></option>
+    </datalist>
+
+    <datalist id="movieLanguageOptions">
+      <option value="Phụ đề tiếng Việt"></option>
+      <option value="Lồng tiếng Việt"></option>
+      <option value="Tiếng Anh"></option>
+      <option value="Tiếng Hàn"></option>
+      <option value="Tiếng Trung"></option>
+      <option value="Tiếng Nhật"></option>
+    </datalist>
+
     <div class="grid-2">
       <label>Tiêu đề
         <input name="title" type="text" required>
       </label>
 
       <label>Thời lượng (phút)
-        <input name="duration" type="number" min="1" required>
+        <input name="duration" type="number" min="1" max="600" required>
       </label>
 
       <label class="age-full">Độ tuổi
@@ -357,15 +376,15 @@
 
       <!-- 1. THÊM required VÀO GIÁ VÉ -->
       <label>Giá vé (đ)
-        <input name="price" type="number" min="0" value="200000" placeholder="Nhập giá vé tại đây..." required>
+        <input name="price" type="number" min="1" max="100000000" value="200000" placeholder="Nhập giá vé tại đây..." required>
       </label>
 
       <label>Thể loại
-        <input name="TheLoai" required>
+        <input name="TheLoai" list="movieGenreOptions" autocomplete="off" required>
       </label>
 
       <label>Ngôn ngữ
-        <input name="language" required>
+        <input name="language" list="movieLanguageOptions" autocomplete="off" required>
       </label>
 
       <label>Đạo diễn

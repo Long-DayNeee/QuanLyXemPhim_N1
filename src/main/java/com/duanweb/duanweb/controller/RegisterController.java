@@ -50,6 +50,11 @@ public class RegisterController {
                     + encode("Vui lòng nhập đầy đủ thông tin!");
         }
 
+        if (!password.matches("^\\d{8,}$")) {
+            return "redirect:/Login/register.html?error="
+                    + encode("Mật khẩu phải gồm ít nhất 8 chữ số và chỉ chứa chữ số!");
+        }
+
         // Kiểm tra tên đăng nhập hoặc email đã tồn tại
         if (authService.checkUserExists(username)
                 || authService.checkUserExists(email)) {
